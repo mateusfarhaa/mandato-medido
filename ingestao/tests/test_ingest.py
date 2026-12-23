@@ -24,6 +24,12 @@ class TestNormalizacao(unittest.TestCase):
         linhas = ingest.ler_csv_oficial(bruto)
         self.assertEqual([l["siglaTipo"] for l in linhas], ["PL", "REQ"])
 
+    def test_csv_com_cr_solto_em_campo_sem_aspas(self):
+        # CSV oficial de proposições traz \r dentro da ementa sem aspas.
+        bruto = "id;ementa\r\n1;linha um\rlinha dois\r\n2;outra\r\n".encode()
+        linhas = ingest.ler_csv_oficial(bruto)
+        self.assertEqual([l["id"] for l in linhas], ["1", "2"])
+
     def test_referencia_e_percentil(self):
         ref = ingest.referencia([10, 20, 30, 40])
         self.assertEqual(ref["media"], 25.0)

@@ -154,9 +154,15 @@ def numero(valor) -> float:
 
 def ler_csv_oficial(bruto: bytes) -> list[dict]:
     texto = bruto.decode("utf-8-sig", errors="replace")
+    # Os CSVs oficiais trazem \r solto dentro de campos sem aspas (ementas),
+    # o que quebra o leitor padrão. Normaliza quebras antes de ler; o
+    # snapshot bruto guardado continua sendo o arquivo oficial intocado.
+    texto = texto.replace("\r\n", "\n").replace("\r", " ")
     amostra = texto[:4096]
     delimitador = ";" if amostra.count(";") >= amostra.count(",") else ","
-    return list(csv.DictReader(io.StringIO(texto), delimiter=delimitador))
+    csv.field_size_limit(10_000_000)
+    return list(csv.DictReader(io.StringIO(texto, newline=""),
+                               delimiter=delimitador))
 
 
 # --------------------------------------------------------------------------
