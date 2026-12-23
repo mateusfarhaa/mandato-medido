@@ -287,6 +287,109 @@ function telaComparar(){
   document.getElementById("b").selectedIndex=1; desenhar();
 }
 
+
+const NOMES_UF={AC:"Acre",AL:"Alagoas",AP:"Amapá",AM:"Amazonas",BA:"Bahia",CE:"Ceará",
+DF:"Distrito Federal",ES:"Espírito Santo",GO:"Goiás",MA:"Maranhão",MT:"Mato Grosso",
+MS:"Mato Grosso do Sul",MG:"Minas Gerais",PA:"Pará",PB:"Paraíba",PR:"Paraná",
+PE:"Pernambuco",PI:"Piauí",RJ:"Rio de Janeiro",RN:"Rio Grande do Norte",
+RS:"Rio Grande do Sul",RO:"Rondônia",RR:"Roraima",SC:"Santa Catarina",SP:"São Paulo",
+SE:"Sergipe",TO:"Tocantins"};
+// posição aproximada da sigla dentro de cada estado (viewBox 760x757)
+const SIGLA_XY={"RO": [210, 310], "AC": [64, 284], "AM": [185, 165], "RR": [236, 59], "PA": [421, 149], "AP": [423, 72], "TO": [504, 287], "MA": [557, 194], "PI": [604, 240], "CE": [667, 207], "RN": [720, 220], "PB": [718, 240], "PE": [699, 263], "AL": [724, 285], "SE": [708, 306], "BA": [624, 345], "MG": [558, 469], "ES": [641, 483], "RJ": [598, 535], "SP": [498, 535], "PR": [438, 580], "SC": [448, 631], "RS": [408, 683], "MS": [372, 496], "MT": [350, 360], "GO": [481, 411], "DF": [507, 410]};
+
+function corMapa(t){ // 0..1 : verde-azulado -> verde -> amarelo -> vermelho
+  const paradas=[[18,60,58],[45,212,191],[251,191,36],[248,113,113]];
+  const x=Math.min(.999,Math.max(0,t))*3, i=Math.floor(x), f=x-i;
+  const c=paradas[i].map((v,j)=>Math.round(v+(paradas[i+1][j]-v)*f));
+  return `rgb(${c.join(",")})`;
+}
+
+async function telaMapa(){
+  evento("mapa");
+  if(!window.MAPA_BRASIL){
+    await new Promise(ok=>{ const sc=document.createElement("script");
+      sc.src="assets/mapa.js"; sc.onload=ok; document.head.appendChild(sc); });
+  }
+  const metricas={
+    "Quanto custa um deputado típico em 2026":[custo2026,fmtR$],
+    "Cota típica no mandato":[d=>d.ceap_total,fmtR$],
+    "Fundo eleitoral típico em 2022":[d=>d.fundo_eleitoral ?? null,fmtR$],
+    "Faltas em comissões (média)":[d=>(d.comissoes||[])[2] ?? null,v=>v.toFixed(1).replace(".",",")],
+    "Projetos apresentados (típico)":[meritoTotal,fmtN],
+  };
+  app.innerHTML=`<h1>O Brasil no mapa</h1>
+    <p class="sub">Escolha o que medir e clique num estado. A cor mostra o
+    deputado típico de cada estado — quanto mais vermelho, maior o número.</p>
+    <div class="abas">${Object.keys(metricas).map((c,i)=>
+      `<button data-c="${esc(c)}" class="${i===0?"ativa":""}">${esc(c)}</button>`).join("")}</div>
+    <div class="mapa-wrap">
+      <div><div id="mapa"></div>
+        <div class="legenda-mapa"><span>menor</span><div class="gradiente"></div><span>maior</span></div></div>
+      <div class="painel-uf" id="painel"></div>
+    </div>`;
+  let metricaAtual=Object.keys(metricas)[0], ufAtual=null;
+  const valoresUF=()=>{
+    const [fn]=metricas[metricaAtual], porUF={};
+    for(const d of DEPUTADOS){
+      if(!d.em_exercicio) continue;
+      const v=fn(d); if(v==null) continue;
+      (porUF[d.uf]=porUF[d.uf]||[]).push(v);
+    }
+    const saida={};
+    for(const [uf,xs] of Object.entries(porUF))
+      saida[uf]={valor:metricaAtual.includes("média")
+        ? xs.reduce((a,b)=>a+b,0)/xs.length : mediana(xs), n:xs.length};
+    return saida;
+  };
+  const desenharPainel=()=>{
+    const painel=document.getElementById("painel");
+    if(!ufAtual){ painel.innerHTML=`<h2>Clique num estado</h2>
+      <p class="nota">Você vê os números dos deputados de lá e quem são eles.</p>`; return; }
+    const deps=DEPUTADOS.filter(d=>d.uf===ufAtual&&d.em_exercicio);
+    const tipico=fn=>{ const xs=deps.map(fn).filter(v=>v!=null);
+      return xs.length?mediana(xs):null; };
+    const linhas=[
+      ["Deputados em exercício",deps.length,fmtN],
+      ["Custo típico em 2026",tipico(custo2026),fmtR$],
+      ["Cota típica no mandato",tipico(d=>d.ceap_total),fmtR$],
+      ["Fundo eleitoral típico 2022",tipico(d=>d.fundo_eleitoral ?? null),fmtR$],
+      ["Faltas em comissões (típico)",tipico(d=>(d.comissoes||[])[2] ?? null),fmtN],
+      ["Projetos apresentados (típico)",tipico(meritoTotal),fmtN],
+    ];
+    painel.innerHTML=`<h2>${NOMES_UF[ufAtual]} <span class="nota">(${ufAtual})</span></h2>
+      ${linhas.map(([r,v,fmt])=>`<div class="linha"><span>${r}</span><b>${fmt(v)}</b></div>`).join("")}
+      <p style="margin:16px 0 8px"><b>Quem são</b></p>
+      ${deps.sort((a,b)=>a.nome.localeCompare(b.nome)).map(d=>
+        `<div class="linha"><a href="#/deputado/${d.id}">${esc(d.nome)}</a>
+         <span class="nota">${esc(d.partido)}</span></div>`).join("")}`;
+  };
+  const desenharMapa=()=>{
+    const valores=valoresUF();
+    const xs=Object.values(valores).map(v=>v.valor);
+    const min=Math.min(...xs), max=Math.max(...xs);
+    const [,fmt]=metricas[metricaAtual];
+    document.getElementById("mapa").innerHTML=`
+      <svg class="mapa-svg" viewBox="0 0 ${MAPA_BRASIL.largura} ${MAPA_BRASIL.altura}"
+           role="img" aria-label="Mapa do Brasil por estado">
+      ${Object.entries(MAPA_BRASIL.caminhos).map(([uf,d])=>{
+        const v=valores[uf];
+        const t=v?(v.valor-min)/((max-min)||1):0;
+        return `<path d="${d}" data-uf="${uf}" fill="${v?corMapa(t):"#1c2636"}"
+          class="${uf===ufAtual?"selecionado":""}">
+          <title>${NOMES_UF[uf]}: ${v?fmt(v.valor):"sem dados"}</title></path>`;}).join("")}
+      ${Object.entries(SIGLA_XY).map(([uf,[x,y]])=>
+        `<text x="${x}" y="${y}">${uf}</text>`).join("")}
+      </svg>`;
+    document.querySelectorAll("#mapa path").forEach(p=>p.onclick=()=>{
+      ufAtual=p.dataset.uf; evento("mapa-estado"); desenharMapa(); desenharPainel();});
+  };
+  document.querySelectorAll(".abas button").forEach(b=>b.onclick=()=>{
+    document.querySelectorAll(".abas button").forEach(x=>x.classList.remove("ativa"));
+    b.classList.add("ativa"); metricaAtual=b.dataset.c; evento("mapa-metrica");
+    desenharMapa();});
+  desenharMapa(); desenharPainel();
+}
+
 function telaMetodologia(){
   evento("metodologia");
   app.innerHTML=`<h1>Como a gente mede</h1>
@@ -323,6 +426,7 @@ function rotear(){
   else if (rota.startsWith("/deputado/")) telaPerfil(rota.split("/")[2]);
   else if (rota==="/rankings") telaRankings();
   else if (rota==="/comparar") telaComparar();
+  else if (rota==="/mapa") telaMapa();
   else if (rota==="/metodologia") telaMetodologia();
   else telaLista();
   window.scrollTo(0,0);

@@ -99,3 +99,21 @@ td .mini i{display:block;height:100%;background:var(--alerta);border-radius:999p
   .comp .frase{margin-left:96px}
   .topo{padding:12px 16px}.topo nav{gap:14px;font-size:13px}
 }
+
+/* mapa do Brasil */
+.mapa-wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:start}
+.mapa-svg{width:100%;height:auto}
+.mapa-svg path{stroke:#0a0e14;stroke-width:1.1;cursor:pointer;transition:filter .12s}
+.mapa-svg path:hover{filter:brightness(1.35)}
+.mapa-svg path.selecionado{stroke:#fff;stroke-width:2}
+.mapa-svg text{fill:rgba(255,255,255,.85);font-size:12px;font-weight:700;
+  text-anchor:middle;pointer-events:none}
+.legenda-mapa{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);margin-top:8px}
+.legenda-mapa .gradiente{flex:1;height:10px;border-radius:999px;
+  background:linear-gradient(90deg,#123c3a,#2dd4bf,#fbbf24,#f87171)}
+.painel-uf{background:var(--card);border:1px solid var(--borda);border-radius:var(--raio);padding:20px}
+.painel-uf h2{font-size:26px}
+.painel-uf .linha{display:flex;justify-content:space-between;padding:8px 0;
+  border-bottom:1px solid var(--borda);font-size:14px}
+.painel-uf .linha b{font-variant-numeric:tabular-nums}
+@media(max-width:820px){.mapa-wrap{grid-template-columns:1fr}}
