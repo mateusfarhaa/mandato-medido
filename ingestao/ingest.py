@@ -162,8 +162,10 @@ def ler_csv_oficial(bruto: bytes) -> list[dict]:
     # o que quebra o leitor padrão. Normaliza quebras antes de ler; o
     # snapshot bruto guardado continua sendo o arquivo oficial intocado.
     texto = texto.replace("\r\n", "\n").replace("\r", " ")
-    amostra = texto[:4096]
-    delimitador = ";" if amostra.count(";") >= amostra.count(",") else ","
+    # Delimitador decidido só pelo cabeçalho: nas ementas há vírgulas de
+    # sobra e a amostra inteira já fez o leitor escolher errado (2024).
+    cabecalho = texto.split("\n", 1)[0]
+    delimitador = ";" if cabecalho.count(";") >= cabecalho.count(",") else ","
     csv.field_size_limit(10_000_000)
     linhas = csv.DictReader(io.StringIO(texto, newline=""),
                             delimiter=delimitador)
@@ -301,7 +303,8 @@ def coletar_producao(coletor: Coletor, ano: int) -> dict:
         if pid:
             proposicoes[pid] = {
                 "tipo": str(campo(p, "siglaTipo", padrao="")).upper(),
-                "situacao": campo(p, "statusProposicao_descricaoSituacao",
+                "situacao": campo(p, "ultimoStatus_descricaoSituacao",
+                                  "statusProposicao_descricaoSituacao",
                                   "descricaoSituacao", "situacao", padrao=""),
             }
 
@@ -416,8 +419,15 @@ def analisar_pagina_deputado(html: str) -> dict:
             "ativas_atualmente": int(pessoal.group(2)) if pessoal else None,
         },
         "verba_gabinete": verba or None,
-        "relatadas": (int(buscar(r"relatadas Sobre Relatadas\s*\??\s*(\d+)"))
-                      if buscar(r"relatadas Sobre Relatadas\s*\??\s*(\d+)") else None),
+        # Contadores da página oficial são totais históricos do deputado
+        # (informações desde 2003), não do ano/legislatura. Nomear assim
+        # para ninguém publicar como produção do período.
+        "propostas_autoria_total_pagina_oficial": (
+            int(buscar(r"Propostas legislativas de sua autoria\s*(\d+)"))
+            if buscar(r"Propostas legislativas de sua autoria\s*(\d+)") else None),
+        "relatadas_total_pagina_oficial": (
+            int(buscar(r"relatadas Sobre Relatadas\s*\??\s*(\d+)"))
+            if buscar(r"relatadas Sobre Relatadas\s*\??\s*(\d+)") else None),
         "atualizado_em": buscar(r"Informa[çc][õo]es de recursos atualizadas em\s+([\d/]+\s+[\d:]+)"),
     }
 

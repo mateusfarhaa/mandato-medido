@@ -35,6 +35,15 @@ class TestNormalizacao(unittest.TestCase):
         linhas = ingest.ler_csv_oficial(bruto)
         self.assertEqual(ingest.campo(linhas[0], "id"), "1")
 
+    def test_delimitador_pelo_cabecalho_nao_pelas_ementas(self):
+        # proposicoes-2024: ementas com muitas vírgulas faziam o leitor
+        # escolher vírgula e a produção do ano vinha vazia.
+        bruto = ('"id";"siglaTipo";"ementa"\n'
+                  '"1";"PL";"dispõe sobre a, b, c, d, e, f, g"\n').encode()
+        linhas = ingest.ler_csv_oficial(bruto)
+        self.assertEqual(ingest.campo(linhas[0], "id"), "1")
+        self.assertEqual(ingest.campo(linhas[0], "siglaTipo"), "PL")
+
     def test_referencia_e_percentil(self):
         ref = ingest.referencia([10, 20, 30, 40])
         self.assertEqual(ref["media"], 25.0)
