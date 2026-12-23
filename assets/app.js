@@ -390,6 +390,111 @@ async function telaMapa(){
   desenharMapa(); desenharPainel();
 }
 
+
+const normalizar=t=>(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+let ESTADUAL=null;
+async function carregarEstadual(){
+  if(ESTADUAL) return ESTADUAL;
+  try{ ESTADUAL=await (await fetch("ingestao/dados/estadual.json")).json(); }
+  catch(e){ ESTADUAL={}; }
+  return ESTADUAL;
+}
+const seletorEsfera=ativa=>`<div class="esferas">
+  <a href="#/" class="${ativa==="federal"?"ativa":""}">Deputados federais</a>
+  <a href="#/estadual" class="${ativa==="estadual"?"ativa":""}">Deputados estaduais</a>
+</div>`;
+
+async function telaEstadual(){
+  evento("estadual");
+  const dados=await carregarEstadual();
+  const ligados=Object.values(dados);
+  app.innerHTML=`${seletorEsfera("estadual")}
+    <h1>Deputados estaduais, estado a estado</h1>
+    <p class="sub">Cada assembleia publica do seu jeito. A gente liga um estado
+    de cada vez, só com fonte oficial — onde a assembleia não publica em
+    formato utilizável, a gente diz isso em vez de inventar número.</p>
+    <div class="grade">
+    ${ligados.map(e=>`<a class="estado-card" href="#/estadual/${e.uf}">
+      <h3>${NOMES_UF[e.uf]} <span class="nota">(${e.uf})</span></h3>
+      <p class="nota">${e.casa}</p>
+      <p><b>${e.deputados.length}</b> deputados medidos</p>
+      <p class="nota">${esc(e.rotulo_verba)}: deputado típico
+        <b>${fmtR$(mediana(e.deputados.map(d=>d.verba_total)))}</b> no mandato</p>
+    </a>`).join("")}
+    </div>
+    <p class="nota" style="margin-top:20px">Os outros estados entram um a um,
+    conforme a qualidade dos dados que cada assembleia publica.</p>`;
+}
+
+async function telaEstado(uf){
+  evento("estadual-estado");
+  const dados=await carregarEstadual();
+  const e=dados[uf];
+  if(!e){ app.innerHTML=`${seletorEsfera("estadual")}<h1>${NOMES_UF[uf]||uf}</h1>
+    <p class="sub">Este estado ainda não está ligado: ou a assembleia não
+    publica os dados em formato utilizável, ou a gente ainda não chegou nele.</p>`; return; }
+  const tipico=mediana(e.deputados.map(d=>d.verba_total));
+  const ordenados=[...e.deputados].sort((a,b)=>b.verba_total-a.verba_total);
+  const max=ordenados[0]?.verba_total||1;
+  app.innerHTML=`${seletorEsfera("estadual")}
+    <h1>Deputados estaduais de ${NOMES_UF[uf]}</h1>
+    <p class="sub">${e.casa}. ${esc(e.rotulo_verba)} de 2023 a 2026,
+    do maior pro menor. O deputado típico usou <b>${fmtR$(tipico)}</b>.
+    Fonte: ${esc(e.fonte)}.</p>
+    <input class="busca" id="busca-est" type="search" placeholder="Buscar pelo nome…">
+    <div id="lista-est"></div>`;
+  const desenhar=q=>{
+    const lista=ordenados.filter(d=>normalizar(d.nome).includes(normalizar(q||"")));
+    document.getElementById("lista-est").innerHTML=lista.map((d,i)=>`
+      <a class="linha-ranking" href="#/estadual/${uf}/${d.id}">
+        <span class="pos">${ordenados.indexOf(d)+1}</span>
+        <span class="nome">${esc(d.nome)} <span class="nota">${esc(d.partido||"")}</span>
+          <span class="mini-barra"><span style="width:${Math.max(2,d.verba_total/max*100)}%"></span></span></span>
+        <b>${fmtR$(d.verba_total)}</b>
+      </a>`).join("")||`<p class="nota">Ninguém com esse nome.</p>`;
+  };
+  desenhar("");
+  document.getElementById("busca-est").oninput=ev=>desenhar(ev.target.value);
+}
+
+async function telaDeputadoEstadual(uf,id){
+  evento("estadual-perfil");
+  const dados=await carregarEstadual();
+  const e=dados[uf]; const d=e?.deputados.find(x=>String(x.id)===String(id));
+  if(!d){ app.innerHTML=`<p>Deputado não localizado.</p>`; return; }
+  const valores=e.deputados.map(x=>x.verba_total);
+  const tipico=mediana(valores);
+  const acima=valores.filter(v=>v<d.verba_total).length;
+  const deCada10=Math.round(acima/valores.length*10);
+  const anos=Object.entries(d.verba_ano).sort();
+  const maxAno=Math.max(...anos.map(([,v])=>v),1);
+  app.innerHTML=`${seletorEsfera("estadual")}
+    <p><a href="#/estadual/${uf}">← Deputados de ${NOMES_UF[uf]}</a></p>
+    <h1>${esc(d.nome)}</h1>
+    <p class="sub">Deputado estadual · ${esc(d.partido||"")} · ${NOMES_UF[uf]} (${uf})</p>
+    <div class="cartao">
+      <h2>${esc(e.rotulo_verba)} no mandato</h2>
+      <p class="numero-grande">${fmtR$(d.verba_total)}</p>
+      <p>Usou mais que <b>${deCada10} de cada 10</b> deputados estaduais de
+      ${NOMES_UF[uf]}. O típico usou ${fmtR$(tipico)}.</p>
+      <div class="grafico">
+        <div class="barra-linha"><span>${esc(d.nome.split(" ")[0])}</span>
+          <div class="barra"><div style="width:${Math.min(100,d.verba_total/Math.max(...valores)*100)}%"></div></div>
+          <b>${fmtR$(d.verba_total)}</b></div>
+        <div class="barra-linha"><span>Deputado típico</span>
+          <div class="barra cinza"><div style="width:${Math.min(100,tipico/Math.max(...valores)*100)}%"></div></div>
+          <b>${fmtR$(tipico)}</b></div>
+      </div>
+      <h3 style="margin-top:20px">Ano a ano</h3>
+      <div class="colunas">${anos.map(([ano,v])=>`
+        <div class="coluna"><span class="coluna-valor">${fmtR$(v)}</span>
+        <div class="coluna-barra" style="height:${Math.max(4,v/maxAno*120)}px"></div>
+        <span class="nota">${ano}</span></div>`).join("")}</div>
+      <p class="nota">Fonte oficial: ${esc(e.fonte)}.
+      <a href="${d.fonte}" target="_blank" rel="noopener">Página na assembleia</a></p>
+    </div>`;
+}
+
 function telaMetodologia(){
   evento("metodologia");
   app.innerHTML=`<h1>Como a gente mede</h1>
@@ -427,6 +532,11 @@ function rotear(){
   else if (rota==="/rankings") telaRankings();
   else if (rota==="/comparar") telaComparar();
   else if (rota==="/mapa") telaMapa();
+  else if (rota==="/estadual") telaEstadual();
+  else if (rota.startsWith("/estadual/")){
+    const [, , uf, id]=rota.split("/");
+    if(id) telaDeputadoEstadual(uf,id); else telaEstado(uf);
+  }
   else if (rota==="/metodologia") telaMetodologia();
   else telaLista();
   window.scrollTo(0,0);

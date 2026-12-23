@@ -117,3 +117,26 @@ td .mini i{display:block;height:100%;background:var(--alerta);border-radius:999p
   border-bottom:1px solid var(--borda);font-size:14px}
 .painel-uf .linha b{font-variant-numeric:tabular-nums}
 @media(max-width:820px){.mapa-wrap{grid-template-columns:1fr}}
+
+/* seletor de esfera */
+.esferas{display:flex;gap:10px;margin:18px 0 6px;flex-wrap:wrap}
+.esferas a{padding:12px 20px;border:1px solid var(--borda);border-radius:999px;
+  color:var(--texto);text-decoration:none;font-weight:700;background:var(--card)}
+.esferas a.ativa{background:var(--destaque);color:#06231f;border-color:var(--destaque)}
+.esferas a:hover{border-color:var(--destaque)}
+.estado-card{display:block;background:var(--card);border:1px solid var(--borda);
+  border-radius:var(--raio);padding:20px;color:var(--texto);text-decoration:none}
+.estado-card:hover{border-color:var(--destaque)}
+.estado-card h3{font-size:22px;margin-bottom:6px}
+.linha-ranking{display:flex;align-items:center;gap:14px;background:var(--card);
+  border:1px solid var(--borda);border-radius:12px;padding:12px 16px;margin:8px 0;
+  color:var(--texto);text-decoration:none}
+.linha-ranking:hover{border-color:var(--destaque)}
+.linha-ranking .nome{flex:1}
+.linha-ranking .mini-barra{display:block;height:7px;background:#0c121c;
+  border-radius:999px;margin-top:6px}
+.linha-ranking .mini-barra span{display:block;height:100%;background:var(--alerta);
+  border-radius:999px}
+.numero-grande{font-size:40px;font-weight:800;margin:6px 0}
+.busca{width:100%;padding:13px 16px;border-radius:12px;border:1px solid var(--borda);
+  background:var(--card);color:var(--texto);font-size:16px;margin:14px 0}
