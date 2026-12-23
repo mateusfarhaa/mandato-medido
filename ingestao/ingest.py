@@ -64,7 +64,7 @@ class Coletor:
         self.pausa = pausa
         self.manifesto: list[dict] = []
 
-    def baixar(self, url: str, nome: str, tentativas: int = 4) -> bytes:
+    def baixar(self, url: str, nome: str, tentativas: int = 8) -> bytes:
         destino = self.pasta / nome
         if destino.exists():  # retomada: não baixa de novo o que já tem
             dados = destino.read_bytes()
@@ -74,7 +74,7 @@ class Coletor:
         for tentativa in range(tentativas):
             try:
                 req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-                with urllib.request.urlopen(req, timeout=60) as resp:
+                with urllib.request.urlopen(req, timeout=90) as resp:
                     dados = resp.read()
                 destino.parent.mkdir(parents=True, exist_ok=True)
                 destino.write_bytes(dados)
@@ -84,7 +84,10 @@ class Coletor:
             except (urllib.error.URLError, TimeoutError, ConnectionError,
                     http.client.HTTPException) as exc:  # rede/servidor
                 erro = exc
-                time.sleep(2 ** tentativa)
+                espera = min(60, 5 * 2 ** tentativa)
+                print(f"  tentativa {tentativa + 1}/{tentativas} falhou "
+                      f"({exc}); nova em {espera}s: {url}", flush=True)
+                time.sleep(espera)
         raise RuntimeError(f"falha ao baixar fonte oficial {url}: {erro}")
 
     def _registrar(self, url: str, nome: str, dados: bytes, reutilizado: bool = False):
