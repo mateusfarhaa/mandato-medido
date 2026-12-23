@@ -50,7 +50,7 @@ jobs:
         run: |
           git config user.name "mandato-medido-bot"
           git config user.email "bot@mandato-medido.local"
-          git add ingestao/dados/deputados.json ingestao/dados/metricas.json ingestao/dados/coleta.json
+          git add ingestao/dados/deputados.json ingestao/dados/metricas.json ingestao/dados/coleta.json ingestao/dados/site.json
           if git diff --cached --quiet; then
             echo "Sem mudanças nos dados."
           else
