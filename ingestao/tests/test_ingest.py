@@ -68,6 +68,8 @@ class TestNormalizacao(unittest.TestCase):
         relatadas Sobre Relatadas ? 0 Votações nominais
         Presença em Plenário Sobre Presença em Plenário ? Presenças na Câmara
         95 dias Ausências justificadas 0 dias Ausências não justificadas 3 dias
+        Presença em Comissões Sobre Presença em Comissões ? Presenças em Comissões
+        85 reuniões Ausências justificadas 5 reuniões Ausências não justificadas 38 reuniões
         Pessoal de gabinete ? 26 pessoas neste ano, sendo 17 ativas atualmente
         Salário mensal bruto ? R$ 46.366,19
         Imóvel funcional ? Faz uso desde 20/08/2025
@@ -81,6 +83,8 @@ class TestNormalizacao(unittest.TestCase):
         d = ingest.analisar_pagina_deputado(html)
         self.assertEqual(d["presenca_plenario"]["presencas_dias"], 95)
         self.assertEqual(d["presenca_plenario"]["faltas_nao_justificadas_dias"], 3)
+        self.assertEqual(d["presenca_comissoes"]["presencas_reunioes"], 85)
+        self.assertEqual(d["presenca_comissoes"]["faltas_nao_justificadas_reunioes"], 38)
         self.assertEqual(d["salario_mensal_bruto"], 46366.19)
         self.assertTrue(d["imovel_funcional"]["faz_uso"])
         self.assertEqual(d["imovel_funcional"]["desde"], "20/08/2025")
