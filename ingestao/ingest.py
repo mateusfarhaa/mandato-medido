@@ -364,6 +364,11 @@ def analisar_pagina_deputado(html: str) -> dict:
     just = buscar(r"Presen[çc]a em Plen[áa]rio.*?Aus[êe]ncias justificadas\s+(\d+)\s+dias")
     nao_just = buscar(r"Presen[çc]a em Plen[áa]rio.*?Aus[êe]ncias n[ãa]o justificadas\s+(\d+)\s+dias")
 
+    # Comissões: mesma estrutura do plenário, unidade em reuniões.
+    com_pres = buscar(r"Presen[çc]a em Comiss[õo]es.*?Presen[çc]as[^0-9]{0,30}(\d+)\s+(?:dias|reuni[õo]es)")
+    com_just = buscar(r"Presen[çc]a em Comiss[õo]es.*?Aus[êe]ncias justificadas\s+(\d+)\s+(?:dias|reuni[õo]es)")
+    com_nao = buscar(r"Presen[çc]a em Comiss[õo]es.*?Aus[êe]ncias n[ãa]o justificadas\s+(\d+)\s+(?:dias|reuni[õo]es)")
+
     salario = buscar(r"Sal[áa]rio mensal bruto\s*\??\s*R\$\s*([\d.]+,\d{2})")
     imovel_desde = buscar(r"Im[óo]vel funcional\s*\??\s*Faz uso desde\s+(\d{2}/\d{2}/\d{4})")
     imovel_texto = buscar(r"Im[óo]vel funcional\s*\??\s*([^A]{0,60}?)(?=Aux[íi]lio-moradia)")
@@ -400,6 +405,13 @@ def analisar_pagina_deputado(html: str) -> dict:
             "presencas_dias": int(presencas) if presencas else None,
             "faltas_justificadas_dias": int(just) if just else None,
             "faltas_nao_justificadas_dias": int(nao_just) if nao_just else None,
+        },
+        "presenca_comissoes": {
+            "status": "ok" if None not in (com_pres, com_just, com_nao)
+                      else "nao_localizado_na_pagina_oficial",
+            "presencas_reunioes": int(com_pres) if com_pres else None,
+            "faltas_justificadas_reunioes": int(com_just) if com_just else None,
+            "faltas_nao_justificadas_reunioes": int(com_nao) if com_nao else None,
         },
         "salario_mensal_bruto": _reais(salario),
         "imovel_funcional": {
@@ -491,6 +503,7 @@ def dados_site(deputados, metricas):
         m = metricas.get(str(dep["id"])) or {}
         pag = m.get("pagina_oficial") or {}
         pres = pag.get("presenca_plenario") or {}
+        com = pag.get("presenca_comissoes") or {}
         prod, situacoes = {}, {}
         for ano, v in (m.get("producao_por_ano") or {}).items():
             if not v:
@@ -510,6 +523,9 @@ def dados_site(deputados, metricas):
             "presenca": [pres.get("presencas_dias"),
                          pres.get("faltas_justificadas_dias"),
                          pres.get("faltas_nao_justificadas_dias")],
+            "comissoes": [com.get("presencas_reunioes"),
+                          com.get("faltas_justificadas_reunioes"),
+                          com.get("faltas_nao_justificadas_reunioes")],
             "salario": pag.get("salario_mensal_bruto"),
             "verba_gabinete": (pag.get("verba_gabinete") or {}).get("gasto_total_ano"),
             "imovel_funcional": pag.get("imovel_funcional"),
