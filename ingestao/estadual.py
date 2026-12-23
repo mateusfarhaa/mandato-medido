@@ -109,6 +109,20 @@ def _somar_despesa_sp(el, deputados):
         dep["verba_ano"][ano] = round(dep["verba_ano"].get(ano, 0) + v, 2)
         dep["verba_total"] = round(dep["verba_total"] + v, 2)
 
+def _somar_despesas_sp(fluxo, deputados):
+    """Lê despesas.xml em fluxo somando por matrícula.
+
+    Só limpa a <despesa> já somada (e a raiz, para não acumular as
+    vazias): limpar todo elemento no evento "end" apaga ano/matrícula/
+    valor dos filhos antes de a <despesa> fechar, e a soma zera."""
+    contexto = ET.iterparse(fluxo, events=("start", "end"))
+    _, raiz = next(contexto)
+    for evento, el in contexto:
+        if evento == "end" and el.tag.rsplit("}", 1)[-1] == "despesa":
+            _somar_despesa_sp(el, deputados)
+            el.clear()
+            raiz.clear()
+
 def coletar_sp():
     base = "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml"
     deputados = _deputados_sp(ET.fromstring(baixar(f"{base}/deputados.xml")))
@@ -122,10 +136,7 @@ def coletar_sp():
         try:
             req = urllib.request.Request(f"{base}/despesas.xml", headers=UA)
             with urllib.request.urlopen(req, timeout=120) as r:
-                for _, el in ET.iterparse(r, events=("end",)):
-                    if el.tag.rsplit("}", 1)[-1] == "despesa":
-                        _somar_despesa_sp(el, deputados)
-                    el.clear()
+                _somar_despesas_sp(r, deputados)
             erro = None
             break
         except Exception as e:
