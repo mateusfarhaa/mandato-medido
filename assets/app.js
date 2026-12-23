@@ -90,7 +90,7 @@ function telaLista(){
   desenhar();
 }
 
-function graficoComparativo(titulo, valor, ref, nome){
+function graficoComparativo(titulo, valor, ref, nome, verbo="Gasta"){
   if (valor==null) return `<div class="comp"><div class="titulo"><b>${titulo}</b>
     <span class="nota">não localizado na fonte oficial</span></div></div>`;
   const teto = Math.max(valor, ref.tipico)*1.08;
@@ -105,8 +105,8 @@ function graficoComparativo(titulo, valor, ref, nome){
     <p class="frase">${acima
       ? `<span class="mais">${fmtR$(dif)} a mais</span> que o deputado típico (${fmtR$(ref.tipico)}).`
       : `<span class="menos">${fmtR$(dif)} a menos</span> que o deputado típico (${fmtR$(ref.tipico)}).`}
-      Gasta mais que <b>${deCada10(ref,valor)} de cada 10</b> deputados —
-      é o <b>${ref.posicao(valor)}º</b> que mais gasta, de ${ref.total}.</p></div>`;
+      ${verbo} mais que <b>${deCada10(ref,valor)} de cada 10</b> deputados —
+      é o <b>${ref.posicao(valor)}º</b> da lista, de ${ref.total}.</p></div>`;
 }
 
 function barraPresenca(titulo, valores, unidade){
@@ -132,7 +132,8 @@ function telaPerfil(id){
   const d=DEPUTADOS.find(x=>String(x.id)===id);
   if(!d){ app.innerHTML="<p>Deputado não encontrado.</p>"; return; }
   const [presencas, just, naoJust] = d.presenca;
-  const refCusto=refDe(custo2026), refCeap=refDe(x=>x.ceap_total), refVerba=refDe(verba);
+  const refCusto=refDe(custo2026), refCeap=refDe(x=>x.ceap_total), refVerba=refDe(verba),
+        refFundo=refDe(x=>x.fundo_eleitoral ?? null);
   const prod=Object.entries(d.producao).sort();
   const merito=prod.reduce((a,[,v])=>a+v[0],0);
   const coautoria=prod.reduce((a,[,v])=>a+v[1],0);
@@ -174,6 +175,16 @@ function telaPerfil(id){
       O gasto com a equipe cobre os meses que a Câmara já publicou em 2026 (pode estar parcial).
       Mostramos o valor cheio, sem desconto por estado: quem gasta mais, aparece gastando mais.</p></div>
 
+    <div class="cartao"><h2>Dinheiro da campanha de 2022</h2>
+      <p class="explica">Quanto recebeu do fundo eleitoral (dinheiro público que
+      o partido repassa pra campanha), segundo a prestação de contas oficial no TSE.</p>
+      ${graficoComparativo("Fundo eleitoral recebido em 2022", d.fundo_eleitoral ?? null, refFundo, d.nome, "Recebeu")}
+      ${d.total_campanha!=null?`<p class="nota">A campanha inteira arrecadou
+        ${fmtR$(d.total_campanha)}${d.fundo_eleitoral!=null&&d.total_campanha>0
+          ? ` — o fundo eleitoral foi ${Math.round(100*d.fundo_eleitoral/d.total_campanha)}% disso` : ""}.
+        Fonte: TSE, prestação de contas eleitorais 2022.</p>`:""}
+    </div>
+
     <div class="cartao"><h2>Presença em 2026: plenário e comissões</h2>
       <p class="explica">Atenção ao truque: no plenário, a Câmara só conta os dias
       com votação — em 2026 foram ${totalDias||98} dias no ano inteiro, e basta
@@ -208,6 +219,8 @@ function telaRankings(){
     "Quem menos gastou da cota no mandato": [d=>d.ceap_total,"asc"],
     "Quem mais faltou sem justificativa": [d=>d.presenca[2] ?? null,"desc"],
     "Quem mais faltou em comissões": [d=>(d.comissoes||[])[2] ?? null,"desc"],
+    "Quem mais recebeu do fundo eleitoral": [d=>d.fundo_eleitoral ?? null,"desc"],
+    "Quem menos recebeu do fundo eleitoral": [d=>d.fundo_eleitoral ?? null,"asc"],
     "Quem mais apresentou projetos": [meritoTotal,"desc"],
     "Quem menos apresentou projetos": [meritoTotal,"asc"],
   };
@@ -220,7 +233,7 @@ function telaRankings(){
     const linhas=DEPUTADOS.filter(d=>EM_EXERCICIO.has(String(d.id)))
       .map(d=>[d,fn(d)]).filter(([,v])=>v!=null)
       .sort((a,b)=>ordem==="desc"?b[1]-a[1]:a[1]-b[1]).slice(0,50);
-    const dinheiro = nome.includes("custa")||nome.includes("cota");
+    const dinheiro = nome.includes("custa")||nome.includes("cota")||nome.includes("fundo");
     const teto = Math.max(1,...linhas.map(([,v])=>v));
     document.getElementById("tabela").innerHTML=`<table>
       <tr><th></th><th>Deputado</th><th>Partido/UF</th><th class="num">Total</th></tr>
@@ -257,6 +270,8 @@ function telaComparar(){
       ["Reuniões de comissão presente",d=>(d.comissoes||[])[0] ?? null,fmtN],
       ["Faltas em comissões com justificativa",d=>(d.comissoes||[])[1] ?? null,fmtN],
       ["Faltas em comissões sem justificativa",d=>(d.comissoes||[])[2] ?? null,fmtN],
+      ["Fundo eleitoral recebido em 2022",d=>d.fundo_eleitoral ?? null,fmtR$],
+      ["Total arrecadado na campanha 2022",d=>d.total_campanha ?? null,fmtR$],
       ["Projetos apresentados",meritoTotal,fmtN],
     ];
     document.getElementById("resultado").innerHTML=`<table>
@@ -292,6 +307,10 @@ function telaMetodologia(){
     <p><strong>“Deputado típico”</strong> é o do meio: metade dos deputados
     em exercício gasta menos que ele, metade gasta mais. É com ele que cada
     barra cinza compara.</p>
+    <p><strong>Fundo eleitoral</strong> vem da prestação de contas oficial do
+    TSE da eleição de 2022 (a que elegeu esta legislatura): é quanto cada
+    deputado declarou ter recebido do fundo público de campanha. Quem não
+    casamos com segurança no cadastro do TSE aparece como “não localizado”.</p>
     <p>Os dados são recolhidos todo dia, direto da fonte, e guardamos a cópia
     original com data para qualquer um conferir.
     Última coleta: ${esc(COLETA.coletado_em||"")}.</p>
