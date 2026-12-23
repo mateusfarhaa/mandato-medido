@@ -1,3 +1,4 @@
+import io
 import unittest
 import xml.etree.ElementTree as ET
 
@@ -30,6 +31,15 @@ class TestSP(unittest.TestCase):
         estadual._somar_despesa_sp(ET.fromstring(DESPESA), deps)
         self.assertEqual(deps["300607"]["verba_ano"], {"2026": 425.89})
         self.assertEqual(deps["300607"]["verba_total"], 425.89)
+
+    def test_despesas_em_fluxo_nao_zeram(self):
+        # Regressão da execução #9: limpar todo elemento no "end"
+        # apagava os filhos antes de a <despesa> fechar -> soma zero.
+        deps = estadual._deputados_sp(ET.fromstring(DEPUTADOS))
+        xml = f"<despesas>{DESPESA}{DESPESA}</despesas>".encode()
+        estadual._somar_despesas_sp(io.BytesIO(xml), deps)
+        self.assertEqual(deps["300607"]["verba_ano"], {"2026": 851.78})
+        self.assertEqual(deps["300607"]["verba_total"], 851.78)
 
 
 if __name__ == "__main__":
