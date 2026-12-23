@@ -36,7 +36,7 @@ jobs:
         working-directory: ingestao
         run: |
           ANOS="${{ github.event.inputs.anos }}"
-          if [ -z "$ANOS" ]; then ANOS="$(date +%Y)"; fi
+          if [ -z "$ANOS" ]; then ANOS="2023 2024 2025 2026"; fi
           echo "Coletando anos: $ANOS"
           python3 ingest.py --legislatura 57 --anos $ANOS
       - name: Guardar snapshot bruto como artefato (auditoria)
