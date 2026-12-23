@@ -109,6 +109,24 @@ function graficoComparativo(titulo, valor, ref, nome){
       é o <b>${ref.posicao(valor)}º</b> que mais gasta, de ${ref.total}.</p></div>`;
 }
 
+function barraPresenca(titulo, valores, unidade){
+  const [pres, just, naoJust] = valores||[];
+  const total=(pres||0)+(just||0)+(naoJust||0);
+  if(!total) return "";
+  const pct=n=>100*(n||0)/total;
+  return `<p style="margin:16px 0 8px"><b>${titulo}</b>
+    <span class="nota">— ${pres} de ${total} ${unidade}</span></p>
+    <div class="empilhada">
+      <i style="width:${pct(pres)}%;background:var(--destaque)"></i>
+      <i style="width:${pct(just)}%;background:var(--ambar)"></i>
+      <i style="width:${pct(naoJust)}%;background:var(--alerta)"></i></div>
+    <div class="legenda">
+      <span><i class="ponto" style="background:var(--destaque)"></i>presente <b>${pres}</b></span>
+      <span><i class="ponto" style="background:var(--ambar)"></i>faltou com justificativa <b>${just}</b></span>
+      <span><i class="ponto" style="background:var(--alerta)"></i>faltou sem justificativa <b>${naoJust}</b></span>
+    </div>`;
+}
+
 function telaPerfil(id){
   evento("perfil-deputado");
   const d=DEPUTADOS.find(x=>String(x.id)===id);
@@ -156,17 +174,15 @@ function telaPerfil(id){
       O gasto com a equipe cobre os meses que a Câmara já publicou em 2026 (pode estar parcial).
       Mostramos o valor cheio, sem desconto por estado: quem gasta mais, aparece gastando mais.</p></div>
 
-    ${totalDias?`<div class="cartao"><h2>Presença no plenário em 2026</h2>
-      <p class="explica">De cada dia de sessão, onde ${esc(d.nome.split(" ")[0])} estava:</p>
-      <div class="empilhada">
-        <i style="width:${pct(presencas)}%;background:var(--destaque)"></i>
-        <i style="width:${pct(just)}%;background:var(--ambar)"></i>
-        <i style="width:${pct(naoJust)}%;background:var(--alerta)"></i></div>
-      <div class="legenda">
-        <span><i class="ponto" style="background:var(--destaque)"></i>presente <b>${presencas} dias</b></span>
-        <span><i class="ponto" style="background:var(--ambar)"></i>faltou com justificativa <b>${just} dias</b></span>
-        <span><i class="ponto" style="background:var(--alerta)"></i>faltou sem justificativa <b>${naoJust} dias</b></span>
-      </div></div>`:""}
+    <div class="cartao"><h2>Presença em 2026: plenário e comissões</h2>
+      <p class="explica">Atenção ao truque: no plenário, a Câmara só conta os dias
+      com votação — em 2026 foram ${totalDias||98} dias no ano inteiro, e basta
+      registrar presença naquele dia. Nas comissões é onde o trabalho de verdade
+      acontece toda semana, então olhe os dois juntos.</p>
+      ${barraPresenca("Plenário (dias de votação)", d.presenca, "dias")}
+      ${barraPresenca("Comissões (reuniões)", d.comissoes, "reuniões")}
+      ${!(d.comissoes||[]).some(v=>v!=null)?'<p class="nota">Presença em comissões entra na próxima coleta diária.</p>':""}
+    </div>
 
     <div class="cartao"><h2>Projetos por ano</h2>
       <p class="explica">Só projetos de verdade (lei, PEC…), sem contar requerimento e homenagem.</p>
@@ -188,6 +204,7 @@ function telaRankings(){
     "Quem mais custa em 2026": custo2026,
     "Quem mais gastou da cota no mandato": d=>d.ceap_total,
     "Quem mais faltou sem justificativa": d=>d.presenca[2] ?? null,
+    "Quem mais faltou em comissões": d=>(d.comissoes||[])[2] ?? null,
     "Quem mais apresentou projetos": meritoTotal,
   };
   app.innerHTML=`<h1>Rankings</h1><p class="sub">Os 50 primeiros de cada lista, só deputados em exercício hoje.</p>
