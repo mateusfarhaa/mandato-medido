@@ -40,6 +40,7 @@ jobs:
           echo "Coletando anos: $ANOS"
           python3 ingest.py --legislatura 57 --anos $ANOS
       - name: Guardar snapshot bruto como artefato (auditoria)
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: snapshot-bruto-oficial

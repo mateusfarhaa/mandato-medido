@@ -27,6 +27,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import http.client
 import io
 import json
 import re
@@ -80,7 +81,8 @@ class Coletor:
                 self._registrar(url, nome, dados)
                 time.sleep(self.pausa)
                 return dados
-            except (urllib.error.URLError, TimeoutError) as exc:  # rede/servidor
+            except (urllib.error.URLError, TimeoutError, ConnectionError,
+                    http.client.HTTPException) as exc:  # rede/servidor
                 erro = exc
                 time.sleep(2 ** tentativa)
         raise RuntimeError(f"falha ao baixar fonte oficial {url}: {erro}")
@@ -495,8 +497,16 @@ def main(argv=None) -> int:
                         "fonte_oficial": f"{SITE}/cotas/Ano-{ano}.csv.zip"}
                     for ano in args.anos]
             producao = [producao_por_ano[ano].get(dep_id) for ano in args.anos]
-            pagina = (None if args.sem_presenca
-                      else coletar_pagina_oficial(coletor, dep["id"]))
+            pagina = None
+            if not args.sem_presenca:
+                try:
+                    pagina = coletar_pagina_oficial(coletor, dep["id"])
+                except Exception as exc:  # um deputado não derruba a coleta
+                    pagina = {"status": "erro_coleta_pagina_oficial",
+                              "erro": f"{type(exc).__name__}: {exc}",
+                              "fonte_oficial": f"{SITE}/deputados/{dep['id']}"}
+                    print(f"  AVISO {dep['nome']}: página oficial falhou ({exc})",
+                          flush=True)
             metricas[dep_id] = {
                 "nome": dep["nome"], "partido": dep["partido"], "uf": dep["uf"],
                 "ceap_por_ano": ceap,
@@ -510,7 +520,7 @@ def main(argv=None) -> int:
             verba_fmt = ("não localizada" if verba is None else
                          "R$ " + f"{verba:,.2f}".replace(",", "X")
                          .replace(".", ",").replace("X", "."))
-            print(f"  {dep['nome']}: CEAP R$ {total_fmt} | gabinete {verba_fmt}")
+            print(f"  {dep['nome']}: CEAP R$ {total_fmt} | gabinete {verba_fmt}", flush=True)
 
         totais = [m["ceap_total_periodo"] for m in metricas.values()]
         for m in metricas.values():
