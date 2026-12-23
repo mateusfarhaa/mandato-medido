@@ -2,7 +2,9 @@
 """Coleta deputados estaduais, estado a estado, só de fonte oficial.
 
 MG: API de Dados Abertos da ALMG (JSON).
-SP: arquivos XML de Dados Abertos da Alesp.
+SP: arquivos XML de Dados Abertos da Alesp (portal CKAN, www3.al.sp.gov.br;
+os antigos repositorioDados/deputados/*.xml retornam HTTP 503 e, desde
+16/10/2026, os nomes dos elementos mudaram).
 Estado que falhar ou vier fora do esperado fica de fora do arquivo
 (o site mostra "ainda não ligado"), nunca entra dado duvidoso.
 Uso: python3 estadual.py [--estados MG SP]
@@ -67,37 +69,69 @@ def _texto(el, *nomes):
             return filho.text.strip()
     return None
 
-def coletar_sp():
-    raiz = ET.fromstring(baixar(
-        "https://www.al.sp.gov.br/repositorioDados/deputados/deputados.xml"))
+def _deputados_sp(raiz):
+    """Formato atual (CKAN): <deputado><nomeDeputado/><matricula/>
+    <siglaPartido/><situacaoMandatoAtual>EXE</...>. A chave é a matrícula,
+    que é como as despesas identificam o deputado."""
     deputados = {}
     for el in raiz.iter():
-        nome = _texto(el, "NomeParlamentar", "nomeParlamentar", "Nome", "nome")
+        nome = _texto(el, "nomeDeputado", "NomeParlamentar", "nomeParlamentar",
+                      "Nome", "nome")
         if not nome:
             continue
-        id_dep = _texto(el, "IdDeputado", "idDeputado", "Codigo", "codigo", "Id", "id")
-        partido = _texto(el, "Partido", "partido", "SiglaPartido", "siglaPartido")
-        if id_dep and partido:
-            deputados[id_dep] = {"id": id_dep, "nome": nome, "partido": partido,
-                                 "verba_ano": {}, "verba_total": 0.0,
-                                 "fonte": "https://www.al.sp.gov.br/deputado/lista/"}
+        situacao = _texto(el, "situacaoMandatoAtual", "Situacao", "situacao")
+        if situacao and situacao != "EXE":
+            continue
+        matricula = _texto(el, "matricula", "Matricula", "IdDeputado",
+                           "idDeputado", "Codigo", "codigo")
+        partido = _texto(el, "siglaPartido", "SiglaPartido", "Partido", "partido")
+        if matricula and partido:
+            deputados[matricula] = {"id": matricula, "nome": nome,
+                                    "partido": partido, "verba_ano": {},
+                                    "verba_total": 0.0,
+                                    "fonte": "https://www.al.sp.gov.br/deputado/lista/"}
+    return deputados
+
+def _somar_despesa_sp(el, deputados):
+    """Formato atual: <despesa><ano/><matricula/><mes/><valor/><deputado/>
+    (deputado é o nome, não o id)."""
+    matricula = _texto(el, "matricula", "Matricula", "IdDeputado", "idDeputado")
+    ano = _texto(el, "ano", "Ano")
+    valor = _texto(el, "valor", "Valor", "ValorDespesa", "valorDespesa")
+    if matricula in deputados and ano and ano.isdigit() \
+            and int(ano) in ANOS and valor:
+        try:
+            v = float(valor.replace(".", "").replace(",", ".")
+                      if "," in valor else valor)
+        except ValueError:
+            return
+        dep = deputados[matricula]
+        dep["verba_ano"][ano] = round(dep["verba_ano"].get(ano, 0) + v, 2)
+        dep["verba_total"] = round(dep["verba_total"] + v, 2)
+
+def coletar_sp():
+    base = "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml"
+    deputados = _deputados_sp(ET.fromstring(baixar(f"{base}/deputados.xml")))
     if not (80 <= len(deputados) <= 110):
         raise ValueError(f"SP: {len(deputados)} deputados, fora do esperado")
-    raiz = ET.fromstring(baixar(
-        "https://www.al.sp.gov.br/repositorioDados/deputados/despesas_gabinetes.xml"))
-    for el in raiz.iter():
-        id_dep = _texto(el, "IdDeputado", "idDeputado", "Deputado", "deputado")
-        ano = _texto(el, "Ano", "ano")
-        valor = _texto(el, "Valor", "valor", "ValorDespesa", "valorDespesa")
-        if id_dep in deputados and ano and ano.isdigit() and int(ano) in ANOS and valor:
-            try:
-                v = float(valor.replace(".", "").replace(",", ".")
-                          if "," in valor else valor)
-            except ValueError:
-                continue
-            dep = deputados[id_dep]
-            dep["verba_ano"][ano] = round(dep["verba_ano"].get(ano, 0) + v, 2)
-            dep["verba_total"] = round(dep["verba_total"] + v, 2)
+    # despesas.xml tem ~198 MB (desde 2002): lê em fluxo, sem guardar tudo.
+    erro = None
+    for i in range(4):
+        for dep in deputados.values():  # retry não pode somar duas vezes
+            dep["verba_ano"], dep["verba_total"] = {}, 0.0
+        try:
+            req = urllib.request.Request(f"{base}/despesas.xml", headers=UA)
+            with urllib.request.urlopen(req, timeout=120) as r:
+                for _, el in ET.iterparse(r, events=("end",)):
+                    if el.tag.rsplit("}", 1)[-1] == "despesa":
+                        _somar_despesa_sp(el, deputados)
+                    el.clear()
+            erro = None
+            break
+        except Exception as e:
+            erro = e; time.sleep(2 * (i + 1))
+    if erro is not None:
+        raise erro
     if sum(d["verba_total"] for d in deputados.values()) <= 0:
         raise ValueError("SP: despesas vieram zeradas")
     return {"uf": "SP", "casa": "Assembleia Legislativa de São Paulo",
