@@ -1,5 +1,5 @@
 {
-  "coletado_em": "2026-12-23T21:12:52.776607+00:00",
+  "coletado_em": "2026-12-23T22:13:23.366168+00:00",
   "legislatura": 57,
   "anos": [
     2023,
@@ -9,6 +9,6 @@
   ],
   "deputados": 649,
   "arquivos_oficiais_baixados": 670,
-  "snapshot_bruto": "dados/brutos/20261223T205527Z",
+  "snapshot_bruto": "dados/brutos/20261223T215020Z",
   "regra": "somente fontes oficiais do governo brasileiro"
 }
