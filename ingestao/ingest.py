@@ -495,7 +495,7 @@ def percentil(valor: float, valores: list[float]) -> float:
 # Programa principal
 # --------------------------------------------------------------------------
 
-def dados_site(deputados, metricas):
+def dados_site(deputados, metricas, fundo=None):
     """Versão enxuta para o site: só os campos exibidos, sem indentação.
     Os JSONs completos continuam sendo a fonte auditável."""
     saida = []
@@ -531,6 +531,8 @@ def dados_site(deputados, metricas):
             "imovel_funcional": pag.get("imovel_funcional"),
             "auxilio_moradia": (pag.get("auxilio_moradia") or {}).get("recebe"),
             "pagina_fonte": pag.get("fonte_oficial"),
+            "fundo_eleitoral": (fundo or {}).get(str(dep["id"]), {}).get("fundo_eleitoral"),
+            "total_campanha": (fundo or {}).get(str(dep["id"]), {}).get("total_campanha"),
         })
     return saida
 
@@ -607,8 +609,12 @@ def main(argv=None) -> int:
         }, ensure_ascii=False, indent=2), encoding="utf-8")
 
     if metricas:
+        fundo = {}
+        arquivo_fundo = saida / "fundo_eleitoral.json"
+        if arquivo_fundo.exists():
+            fundo = json.loads(arquivo_fundo.read_text(encoding="utf-8"))
         (saida / "site.json").write_text(json.dumps(
-            dados_site(deputados, metricas), ensure_ascii=False,
+            dados_site(deputados, metricas, fundo), ensure_ascii=False,
             separators=(",", ":")), encoding="utf-8")
     coletor.gravar_manifesto()
     (saida / "coleta.json").write_text(json.dumps({
