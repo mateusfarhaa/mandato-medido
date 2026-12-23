@@ -15,9 +15,11 @@ function mediana(xs){ const s=[...xs].sort((a,b)=>a-b); const m=s.length>>1;
   return s.length%2 ? s[m] : (s[m-1]+s[m])/2; }
 function referencia(valores){ // valores: Map id->numero (só em exercício)
   const xs=[...valores.values()].filter(v=>v!=null);
-  return {media: xs.reduce((a,b)=>a+b,0)/xs.length, mediana: mediana(xs),
-          percentil: v => v==null?null:Math.round(100*xs.filter(x=>x<v).length/xs.length)};
+  return {tipico: mediana(xs), total: xs.length,
+          maisQue: v => v==null?null:xs.filter(x=>x<v).length,   // quantos gastam menos
+          posicao: v => v==null?null:xs.filter(x=>x>v).length+1}; // 1 = o que mais gasta
 }
+const deCada10 = (ref,v) => Math.round(10*ref.maisQue(v)/ref.total);
 const verba = d => d.verba_gabinete ?? null;
 const salario = d => d.salario ?? null;
 function custo2026(d){ const v=verba(d), s=salario(d);
@@ -44,7 +46,7 @@ function cartaoDep(d){
     <img src="${esc(d.foto)}" alt="" loading="lazy">
     <div><div class="nome">${esc(d.nome)}</div>
     <div class="meta">${esc(d.partido)} · ${esc(d.uf)} ${selo}</div>
-    <div class="meta">CEAP na legislatura: ${fmtR$(d.ceap_total)}</div></div></a>`;
+    <div class="meta">Gastou da cota no mandato: ${fmtR$(d.ceap_total)}</div></div></a>`;
 }
 
 function telaLista(){
@@ -54,15 +56,15 @@ function telaLista(){
   const refCusto = refDe(custo2026), refCeap = refDe(d=>d.ceap_total);
   app.innerHTML = `
     <h1>Quanto custa um deputado federal?</h1>
-    <p class="sub">Presença, faltas, produção e custo total dos ${DEPUTADOS.length}
-    deputados da legislatura 57 — só dados oficiais da Câmara, comparados com a Casa.</p>
+    <p class="sub">Quanto cada deputado custa, quantas vezes faltou e quantos
+    projetos apresentou. Só números oficiais da Câmara — clique num nome pra ver.</p>
     <div class="kpis">
-      <div class="kpi"><div class="rotulo">Custo mediano 2026</div>
-        <div class="valor">${fmtR$(refCusto.mediana)}</div>
-        <div class="detalhe">por deputado em exercício (CEAP + gabinete + salário)</div></div>
-      <div class="kpi"><div class="rotulo">CEAP mediana na legislatura</div>
-        <div class="valor">${fmtR$(refCeap.mediana)}</div>
-        <div class="detalhe">cota parlamentar acumulada 2023–2026</div></div>
+      <div class="kpi"><div class="rotulo">Um deputado típico custa</div>
+        <div class="valor">${fmtR$(refCusto.tipico)}</div>
+        <div class="detalhe">em 2026: cota + gabinete + salário. Metade custa menos que isso, metade custa mais.</div></div>
+      <div class="kpi"><div class="rotulo">Cota típica no mandato</div>
+        <div class="valor">${fmtR$(refCeap.tipico)}</div>
+        <div class="detalhe">só a cota parlamentar (CEAP), somando 2023 a 2026.</div></div>
       <div class="kpi"><div class="rotulo">Deputados medidos</div>
         <div class="valor">${DEPUTADOS.length}</div>
         <div class="detalhe">${EM_EXERCICIO.size} em exercício hoje</div></div>
@@ -88,79 +90,107 @@ function telaLista(){
   desenhar();
 }
 
-function linhaBarra(rotulo, valor, ref, formato=fmtR$){
-  if (valor==null) return `<div class="barra-linha"><span>${rotulo}</span>
-    <span class="nota">não localizado na fonte oficial</span><span></span></div>`;
-  const pct = Math.min(100, 100*valor/(ref.mediana*1.6||1));
-  const acima = valor > ref.mediana;
-  return `<div class="barra-linha"><span>${rotulo}</span>
-    <div class="barra"><i class="${acima?"alerta":""}" style="width:${pct}%"></i></div>
-    <span class="num">${formato(valor)}</span></div>
-    <p class="nota" style="margin:0 0 8px">Mediana da Casa: ${formato(ref.mediana)} ·
-    percentil ${ref.percentil(valor)} (gasta mais que ${ref.percentil(valor)}% dos deputados em exercício)</p>`;
+function graficoComparativo(titulo, valor, ref, nome){
+  if (valor==null) return `<div class="comp"><div class="titulo"><b>${titulo}</b>
+    <span class="nota">não localizado na fonte oficial</span></div></div>`;
+  const teto = Math.max(valor, ref.tipico)*1.08;
+  const acima = valor > ref.tipico;
+  const dif = Math.abs(valor-ref.tipico);
+  return `<div class="comp">
+    <div class="titulo"><b>${titulo}</b><span class="valor">${fmtR$(valor)}</span></div>
+    <div class="linha-barra"><span class="quem">${esc(nome.split(" ")[0])}</span>
+      <div class="trilho"><i class="${acima?"acima":""}" style="width:${100*valor/teto}%"></i></div></div>
+    <div class="linha-barra"><span class="quem">deputado típico</span>
+      <div class="trilho"><i class="tipico" style="width:${100*ref.tipico/teto}%"></i></div></div>
+    <p class="frase">${acima
+      ? `<span class="mais">${fmtR$(dif)} a mais</span> que o deputado típico (${fmtR$(ref.tipico)}).`
+      : `<span class="menos">${fmtR$(dif)} a menos</span> que o deputado típico (${fmtR$(ref.tipico)}).`}
+      Gasta mais que <b>${deCada10(ref,valor)} de cada 10</b> deputados —
+      é o <b>${ref.posicao(valor)}º</b> que mais gasta, de ${ref.total}.</p></div>`;
 }
 
 function telaPerfil(id){
   evento("perfil-deputado");
   const d=DEPUTADOS.find(x=>String(x.id)===id);
   if(!d){ app.innerHTML="<p>Deputado não encontrado.</p>"; return; }
-  const pres={presencas_dias:d.presenca[0],faltas_justificadas_dias:d.presenca[1],
-              faltas_nao_justificadas_dias:d.presenca[2]};
-  const refCusto=refDe(custo2026), refCeap=refDe(x=>x.ceap_total),
-        refVerba=refDe(verba);
-  const prod=Object.entries(d.producao);
+  const [presencas, just, naoJust] = d.presenca;
+  const refCusto=refDe(custo2026), refCeap=refDe(x=>x.ceap_total), refVerba=refDe(verba);
+  const prod=Object.entries(d.producao).sort();
   const merito=prod.reduce((a,[,v])=>a+v[0],0);
   const coautoria=prod.reduce((a,[,v])=>a+v[1],0);
   const situacoes=d.situacoes||{};
+  const custo=custo2026(d);
   const imovel=d.imovel_funcional?.faz_uso
-    ? `<span class="selo">imóvel funcional desde ${esc(d.imovel_funcional.desde||"")}</span>` : "";
+    ? `<span class="selo">mora em imóvel da Câmara desde ${esc(d.imovel_funcional.desde||"")}</span>` : "";
   const aux=d.auxilio_moradia ? "recebe auxílio-moradia" : "não recebe auxílio-moradia";
+  const totalDias=(presencas||0)+(just||0)+(naoJust||0);
+  const pct=n=>totalDias?100*(n||0)/totalDias:0;
+  const maiorAno=Math.max(1,...prod.map(([,v])=>v[0]+v[1]));
   app.innerHTML=`
     <div class="perfil-cabeca"><img src="${esc(d.foto)}" alt="">
       <div><h1>${esc(d.nome)}</h1>
       <p class="sub" style="margin:0">${esc(d.partido)} · ${esc(d.uf)} ·
-      ${EM_EXERCICIO.has(id)?"em exercício":"fora do mandato"} ${imovel}</p></div></div>
+      ${EM_EXERCICIO.has(id)?"deputado em exercício":"fora do mandato"} ${imovel}</p></div></div>
     <div class="kpis">
-      <div class="kpi"><div class="rotulo">Custo total 2026</div>
-        <div class="valor">${fmtR$(custo2026(d))}</div>
-        <div class="detalhe">CEAP + verba de gabinete + salário anual</div></div>
-      <div class="kpi"><div class="rotulo">Presença em plenário 2026</div>
-        <div class="valor">${pres.presencas_dias==null?"—":pres.presencas_dias+" dias"}</div>
-        <div class="detalhe">${fmtN(pres.faltas_justificadas_dias)} faltas justificadas ·
-        ${fmtN(pres.faltas_nao_justificadas_dias)} não justificadas</div></div>
-      <div class="kpi"><div class="rotulo">Projetos de mérito</div>
+      <div class="kpi"><div class="rotulo">Custa em 2026</div>
+        <div class="valor">${fmtR$(custo)}</div>
+        <div class="detalhe">cota + gabinete + salário do ano</div>
+        ${custo!=null?`<p class="frase">Gasta mais que <b>${deCada10(refCusto,custo)} de cada 10</b> deputados.</p>`:""}</div>
+      <div class="kpi"><div class="rotulo">Foi trabalhar em 2026</div>
+        <div class="valor">${presencas==null?"—":presencas+" dias"}</div>
+        <div class="detalhe">de ${totalDias||"—"} dias de sessão no plenário</div>
+        ${naoJust!=null?`<p class="frase">${naoJust===0
+          ? '<span class="menos">Nenhuma falta sem justificativa.</span>'
+          : `<span class="mais">${naoJust} falta${naoJust>1?"s":""} sem justificativa.</span>`}</p>`:""}</div>
+      <div class="kpi"><div class="rotulo">Projetos apresentados</div>
         <div class="valor">${fmtN(merito)}</div>
-        <div class="detalhe">autoria na legislatura · ${fmtN(coautoria)} em coautoria</div></div>
+        <div class="detalhe">projetos de verdade (PL, PEC…) no mandato, mais ${fmtN(coautoria)} assinados junto com outros</div></div>
     </div>
-    <div class="cartao"><h2 style="margin-top:0">Custo, parcela a parcela</h2>
-      ${linhaBarra("Custo total 2026", custo2026(d), refCusto)}
-      ${linhaBarra("CEAP na legislatura", d.ceap_total, refCeap)}
-      ${linhaBarra("Verba de gabinete 2026", verba(d), refVerba)}
-      <p class="nota">Salário mensal bruto: ${fmtR$(salario(d))} · ${aux}.
-      A verba de gabinete oficial de 2026 cobre os meses publicados pela Câmara
-      (pode estar parcial). Valores absolutos, sem normalizar por UF.</p></div>
-    <div class="cartao"><h2 style="margin-top:0">Produção legislativa</h2>
-      <table><tr><th>Ano</th><th class="num">Mérito (autoria)</th>
-      <th class="num">Mérito (coautoria)</th></tr>
-      ${prod.map(([ano,v])=>`<tr><td>${ano}</td><td class="num">${v[0]}</td>
-        <td class="num">${v[1]}</td></tr>`).join("")}</table>
-      ${Object.keys(situacoes).length?`<p class="nota">Situação atual dos projetos de mérito:
+
+    <div class="cartao"><h2>Quanto custa, comparado com os outros</h2>
+      <p class="explica">A barra cinza é o deputado típico: metade gasta menos que ele, metade gasta mais.</p>
+      ${graficoComparativo("Custo total em 2026", custo, refCusto, d.nome)}
+      ${graficoComparativo("Cota parlamentar no mandato inteiro (2023–2026)", d.ceap_total, refCeap, d.nome)}
+      ${graficoComparativo("Equipe do gabinete em 2026", verba(d), refVerba, d.nome)}
+      <p class="nota">Salário: ${fmtR$(salario(d))} por mês · ${aux}.
+      O gasto com a equipe cobre os meses que a Câmara já publicou em 2026 (pode estar parcial).
+      Mostramos o valor cheio, sem desconto por estado: quem gasta mais, aparece gastando mais.</p></div>
+
+    ${totalDias?`<div class="cartao"><h2>Presença no plenário em 2026</h2>
+      <p class="explica">De cada dia de sessão, onde ${esc(d.nome.split(" ")[0])} estava:</p>
+      <div class="empilhada">
+        <i style="width:${pct(presencas)}%;background:var(--destaque)"></i>
+        <i style="width:${pct(just)}%;background:var(--ambar)"></i>
+        <i style="width:${pct(naoJust)}%;background:var(--alerta)"></i></div>
+      <div class="legenda">
+        <span><i class="ponto" style="background:var(--destaque)"></i>presente <b>${presencas} dias</b></span>
+        <span><i class="ponto" style="background:var(--ambar)"></i>faltou com justificativa <b>${just} dias</b></span>
+        <span><i class="ponto" style="background:var(--alerta)"></i>faltou sem justificativa <b>${naoJust} dias</b></span>
+      </div></div>`:""}
+
+    <div class="cartao"><h2>Projetos por ano</h2>
+      <p class="explica">Só projetos de verdade (lei, PEC…), sem contar requerimento e homenagem.</p>
+      <div class="colunas">${prod.map(([ano,v])=>`
+        <div class="coluna"><span class="n">${v[0]}</span>
+        <div class="barra-v" style="height:${Math.max(3,100*v[0]/maiorAno)}%"></div>
+        <span class="ano">${ano}</span></div>`).join("")}</div>
+      ${Object.keys(situacoes).length?`<p class="nota">Onde esses projetos estão hoje:
         ${Object.entries(situacoes).sort((a,b)=>b[1]-a[1]).slice(0,5)
           .map(([s,n])=>`${esc(s)} (${n})`).join(" · ")}</p>`:""}
     </div>
-    <p class="nota">Fontes oficiais: <a href="${esc(d.fonte)}">cadastro na API da Câmara</a>
+    <p class="nota">Confira na fonte: <a href="${esc(d.fonte)}">cadastro oficial na Câmara</a>
     ${d.pagina_fonte?`· <a href="${esc(d.pagina_fonte)}">página oficial do deputado</a>`:""}</p>`;
 }
 
 function telaRankings(){
   evento("rankings");
   const criterios={
-    "Maior custo total 2026": custo2026,
-    "Maior CEAP na legislatura": d=>d.ceap_total,
-    "Mais faltas não justificadas (2026)": d=>d.presenca[2] ?? null,
-    "Mais projetos de mérito": meritoTotal,
+    "Quem mais custa em 2026": custo2026,
+    "Quem mais gastou da cota no mandato": d=>d.ceap_total,
+    "Quem mais faltou sem justificativa": d=>d.presenca[2] ?? null,
+    "Quem mais apresentou projetos": meritoTotal,
   };
-  app.innerHTML=`<h1>Rankings</h1><p class="sub">Só deputados em exercício.</p>
+  app.innerHTML=`<h1>Rankings</h1><p class="sub">Os 50 primeiros de cada lista, só deputados em exercício hoje.</p>
     <div class="abas">${Object.keys(criterios).map((c,i)=>
       `<button data-c="${esc(c)}" class="${i===0?"ativa":""}">${esc(c)}</button>`).join("")}</div>
     <div id="tabela"></div>`;
@@ -169,12 +199,15 @@ function telaRankings(){
     const linhas=DEPUTADOS.filter(d=>EM_EXERCICIO.has(String(d.id)))
       .map(d=>[d,fn(d)]).filter(([,v])=>v!=null)
       .sort((a,b)=>b[1]-a[1]).slice(0,50);
+    const dinheiro = nome.includes("custa")||nome.includes("cota");
+    const teto = linhas.length?linhas[0][1]:1;
     document.getElementById("tabela").innerHTML=`<table>
-      <tr><th>#</th><th>Deputado</th><th>Partido/UF</th><th class="num">Valor</th></tr>
-      ${linhas.map(([d,v],i)=>`<tr><td>${i+1}</td>
+      <tr><th></th><th>Deputado</th><th>Partido/UF</th><th class="num">Total</th></tr>
+      ${linhas.map(([d,v],i)=>`<tr><td class="pos">${i+1}º</td>
         <td><a href="#/deputado/${d.id}">${esc(d.nome)}</a></td>
         <td>${esc(d.partido)}/${esc(d.uf)}</td>
-        <td class="num">${nome.includes("custo")||nome.includes("CEAP")?fmtR$(v):fmtN(v)}</td></tr>`).join("")}
+        <td class="num">${dinheiro?fmtR$(v):fmtN(v)}
+          <div class="mini"><i style="width:${teto?100*v/teto:0}%"></i></div></td></tr>`).join("")}
       </table>`;
   };
   document.querySelectorAll(".abas button").forEach(b=>b.onclick=()=>{
@@ -187,21 +220,26 @@ function telaComparar(){
   evento("comparar");
   const opcoes=DEPUTADOS.map(d=>`<option value="${d.id}">${esc(d.nome)} (${esc(d.partido)}/${esc(d.uf)})</option>`).join("");
   app.innerHTML=`<h1>Comparar deputados</h1>
+    <p class="sub">Escolha dois nomes. O número em vermelho é o maior dos dois.</p>
     <div class="busca"><select id="a">${opcoes}</select><select id="b">${opcoes}</select></div>
     <div id="resultado"></div>`;
   const desenhar=()=>{
     const ids=[document.getElementById("a").value,document.getElementById("b").value];
     const linhas=[
-      ["Custo total 2026",d=>fmtR$(custo2026(d))],
-      ["CEAP na legislatura",d=>fmtR$(d.ceap_total)],
-      ["Verba de gabinete 2026",d=>fmtR$(verba(d))],
-      ["Presença 2026 (dias)",d=>fmtN(d.presenca[0])],
-      ["Faltas não justificadas",d=>fmtN(d.presenca[2])],
-      ["Projetos de mérito (autoria)",d=>fmtN(meritoTotal(d))],
+      ["Custa em 2026",custo2026,fmtR$],
+      ["Gastou da cota no mandato",d=>d.ceap_total,fmtR$],
+      ["Equipe do gabinete em 2026",verba,fmtR$],
+      ["Dias presente em 2026",d=>d.presenca[0],fmtN],
+      ["Faltas sem justificativa",d=>d.presenca[2],fmtN],
+      ["Projetos apresentados",meritoTotal,fmtN],
     ];
     document.getElementById("resultado").innerHTML=`<table>
       <tr><th>Métrica</th>${ids.map(id=>`<th class="num">${esc(DEPUTADOS.find(d=>String(d.id)===id).nome)}</th>`).join("")}</tr>
-      ${linhas.map(([r,fn])=>`<tr><td>${r}</td>${ids.map(id=>`<td class="num">${fn(DEPUTADOS.find(x=>String(x.id)===id))}</td>`).join("")}</tr>`).join("")}
+      ${linhas.map(([r,fn,fmt])=>{
+        const vals=ids.map(id=>fn(DEPUTADOS.find(x=>String(x.id)===id)));
+        const maior=Math.max(...vals.filter(v=>v!=null));
+        return `<tr><td>${r}</td>${vals.map(v=>
+          `<td class="num ${v===maior&&vals[0]!==vals[1]?"vencedor":""}">${fmt(v)}</td>`).join("")}</tr>`;}).join("")}
       </table>`;
   };
   document.getElementById("a").onchange=document.getElementById("b").onchange=desenhar;
@@ -210,25 +248,27 @@ function telaComparar(){
 
 function telaMetodologia(){
   evento("metodologia");
-  app.innerHTML=`<h1>Metodologia</h1>
+  app.innerHTML=`<h1>Como a gente mede</h1>
   <div class="cartao">
-    <p><strong>Regra de ouro:</strong> só dado de fonte oficial do governo
-    brasileiro — API de Dados Abertos da Câmara, arquivos oficiais em lote
-    (CEAP e proposições) e a página oficial de cada deputado. Nada é estimado:
-    o que a fonte não publica aparece como “não localizado”.</p>
-    <p><strong>Custo total</strong> é a soma em valor absoluto de CEAP, verba de
-    gabinete e salário, com cada parcela visível. Não normalizamos por UF nem
-    justificamos o gasto: mostramos quanto custa. Imóvel funcional entra como
-    selo, sem valor estimado.</p>
-    <p><strong>Presença</strong> é só de plenário, em dias, separando faltas
-    justificadas e não justificadas. <strong>Produção</strong> conta no número
-    principal só proposições de mérito (PL, PLP, PEC etc.), separando autoria
-    de coautoria.</p>
-    <p><strong>Referência da Casa</strong> (mediana e percentil) é calculada
-    sobre os deputados em exercício. Perfis existem para todos que exerceram
-    mandato na legislatura.</p>
-    <p>A coleta roda todo dia e guarda o snapshot bruto oficial com data e
-    hash para auditoria. Última coleta: ${esc(COLETA.coletado_em||"")}.</p>
+    <p><strong>Só número oficial.</strong> Tudo vem da própria Câmara dos
+    Deputados: o cadastro oficial, os arquivos de gastos e de projetos e a
+    página oficial de cada deputado. Se a Câmara não publica, a gente escreve
+    “não localizado” — nunca chuta um número.</p>
+    <p><strong>Custo é o valor cheio.</strong> Somamos cota parlamentar,
+    equipe do gabinete e salário, mostrando cada parte separada. Não
+    descontamos nada por causa do estado do deputado: quem gasta mais,
+    aparece gastando mais. Quem mora em imóvel da Câmara ganha um selo, sem
+    inventarmos um preço pra isso.</p>
+    <p><strong>Presença</strong> conta só os dias de sessão no plenário,
+    separando falta com e sem justificativa. <strong>Projetos</strong> contam
+    só os de verdade (projeto de lei, PEC…), sem requerimento nem homenagem,
+    e separamos quem apresentou de quem só assinou junto.</p>
+    <p><strong>“Deputado típico”</strong> é o do meio: metade dos deputados
+    em exercício gasta menos que ele, metade gasta mais. É com ele que cada
+    barra cinza compara.</p>
+    <p>Os dados são recolhidos todo dia, direto da fonte, e guardamos a cópia
+    original com data para qualquer um conferir.
+    Última coleta: ${esc(COLETA.coletado_em||"")}.</p>
   </div>`;
 }
 
