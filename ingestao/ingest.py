@@ -483,6 +483,42 @@ def percentil(valor: float, valores: list[float]) -> float:
 # Programa principal
 # --------------------------------------------------------------------------
 
+def dados_site(deputados, metricas):
+    """Versão enxuta para o site: só os campos exibidos, sem indentação.
+    Os JSONs completos continuam sendo a fonte auditável."""
+    saida = []
+    for dep in deputados:
+        m = metricas.get(str(dep["id"])) or {}
+        pag = m.get("pagina_oficial") or {}
+        pres = pag.get("presenca_plenario") or {}
+        prod, situacoes = {}, {}
+        for ano, v in (m.get("producao_por_ano") or {}).items():
+            if not v:
+                continue
+            prod[ano] = [v.get("merito_autoria", 0), v.get("merito_coautoria", 0)]
+            for sit, n in (v.get("merito_por_situacao") or {}).items():
+                situacoes[sit] = situacoes.get(sit, 0) + n
+        ceap2026 = next((c["total"] for c in m.get("ceap_por_ano", [])
+                         if c.get("ano") == 2026), 0)
+        saida.append({
+            "id": dep["id"], "nome": dep["nome"], "partido": dep["partido"],
+            "uf": dep["uf"], "foto": dep.get("foto_oficial"),
+            "em_exercicio": bool(dep.get("email")),
+            "fonte": dep.get("fonte_oficial"),
+            "ceap_total": m.get("ceap_total_periodo"), "ceap_2026": ceap2026,
+            "producao": prod, "situacoes": situacoes,
+            "presenca": [pres.get("presencas_dias"),
+                         pres.get("faltas_justificadas_dias"),
+                         pres.get("faltas_nao_justificadas_dias")],
+            "salario": pag.get("salario_mensal_bruto"),
+            "verba_gabinete": (pag.get("verba_gabinete") or {}).get("gasto_total_ano"),
+            "imovel_funcional": pag.get("imovel_funcional"),
+            "auxilio_moradia": (pag.get("auxilio_moradia") or {}).get("recebe"),
+            "pagina_fonte": pag.get("fonte_oficial"),
+        })
+    return saida
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--legislatura", type=int, default=57)
@@ -554,6 +590,10 @@ def main(argv=None) -> int:
             "deputados": metricas,
         }, ensure_ascii=False, indent=2), encoding="utf-8")
 
+    if metricas:
+        (saida / "site.json").write_text(json.dumps(
+            dados_site(deputados, metricas), ensure_ascii=False,
+            separators=(",", ":")), encoding="utf-8")
     coletor.gravar_manifesto()
     (saida / "coleta.json").write_text(json.dumps({
         "coletado_em": datetime.now(timezone.utc).isoformat(),
