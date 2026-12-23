@@ -1,0 +1,4440 @@
+{
+  "220593": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 500000.0,
+    "fundo_partidario": 505000.0,
+    "total_campanha": 1116558.52,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204379": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1625625.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1830047.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220714": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1750000.0,
+    "fundo_partidario": 28600.0,
+    "total_campanha": 1830620.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "221328": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 3000842.16,
+    "fundo_partidario": 589.26,
+    "total_campanha": 3003431.42,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204560": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2200000.0,
+    "fundo_partidario": 700.0,
+    "total_campanha": 2266700.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204528": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 0.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1035848.51,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "121948": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1994437.5,
+    "fundo_partidario": 112200.0,
+    "total_campanha": 2628037.5,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74646": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2450000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 3153334.55,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160508": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1923516.5,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2026184.99,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "136811": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1107204.42,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1259943.79,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178835": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1450000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1701622.19,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160527": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2001210.83,
+    "fundo_partidario": 471844.0,
+    "total_campanha": 2920798.05,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204495": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1829191.56,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2188641.56,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204549": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1111000.0,
+    "fundo_partidario": 140.0,
+    "total_campanha": 1129618.95,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "73579": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1000000.0,
+    "fundo_partidario": 500000.0,
+    "total_campanha": 1810000.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74696": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2833184.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220538": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 529300.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160559": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2000000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2618499.98,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204501": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1836311.48,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1859272.53,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178972": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 3027160.02,
+    "fundo_partidario": 0.0,
+    "total_campanha": 3107760.02,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204571": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1500000.0,
+    "fundo_partidario": 705.53,
+    "total_campanha": 1698695.53,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220542": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 600000.0,
+    "fundo_partidario": 3750.0,
+    "total_campanha": 979543.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160545": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2793951.94,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2807933.91,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220554": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1293392.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1422368.91,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204503": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1816311.48,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2198002.28,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "221148": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1669760.79,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1807512.79,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220576": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1213549.72,
+    "fundo_partidario": 860000.0,
+    "total_campanha": 2088549.72,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74057": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 3064725.27,
+    "fundo_partidario": 0.0,
+    "total_campanha": 3126189.27,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178927": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2073258.58,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2315542.58,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204353": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1400000.0,
+    "fundo_partidario": 270000.0,
+    "total_campanha": 1858400.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "226708": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 680000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 685526.32,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178937": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 700000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1375000.01,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178881": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1300000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1305500.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220596": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1000000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1652019.64,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220707": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2700000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2708862.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204356": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2505249.99,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2693959.99,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220715": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 39000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 497232.7,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "107970": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 0.0,
+    "fundo_partidario": 1800000.0,
+    "total_campanha": 2355959.8,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220556": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1053482.5,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1228922.09,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220632": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1691000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1717578.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178831": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2500000.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220657": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1105241.9,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204423": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1000000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1317900.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "133439": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1334970.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1384670.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178882": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2600000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 3178220.05,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204515": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1200000.0,
+    "fundo_partidario": 790620.0,
+    "total_campanha": 2021620.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220676": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 387970.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 966102.25,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "123756": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2742900.35,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220544": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 707600.0,
+    "fundo_partidario": 4531.25,
+    "total_campanha": 888491.25,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160553": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2024366.67,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2024366.67,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220638": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 500000.0,
+    "fundo_partidario": 28345.04,
+    "total_campanha": 1035345.04,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220675": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 70000.0,
+    "fundo_partidario": 2400.0,
+    "total_campanha": 1011206.73,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220549": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2280000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2353609.38,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "73433": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1806311.48,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2223367.16,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "141391": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1939500.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 3789999.99,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160541": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2000000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 3171500.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160600": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2799764.7,
+    "fundo_partidario": 0.0,
+    "total_campanha": 3020903.59,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74090": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1600000.0,
+    "fundo_partidario": 62500.0,
+    "total_campanha": 1753760.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "123086": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1554632.83,
+    "fundo_partidario": 450000.0,
+    "total_campanha": 2927621.1,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160665": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1518000.0,
+    "fundo_partidario": 97500.0,
+    "total_campanha": 1953026.8,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220577": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 450000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 456800.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160512": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1930000.0,
+    "fundo_partidario": 327500.0,
+    "total_campanha": 2835400.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "69871": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2113867.56,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2268557.56,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178975": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2500000.0,
+    "fundo_partidario": 100000.0,
+    "total_campanha": 2933000.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220605": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 254740.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 319145.28,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220612": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 353775.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 426775.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "73701": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2671000.0,
+    "fundo_partidario": 25000.0,
+    "total_campanha": 2696100.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "109429": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2490829.69,
+    "fundo_partidario": 500000.0,
+    "total_campanha": 3024936.55,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204358": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1464742.02,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1586242.02,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220698": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1768519.13,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2069737.1,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220683": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 3000000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 3150667.88,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204374": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2000000.0,
+    "fundo_partidario": 8750.0,
+    "total_campanha": 2127425.09,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204388": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1005571.14,
+    "fundo_partidario": 300000.0,
+    "total_campanha": 1582521.14,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160538": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1804392.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1959224.6,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74052": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1000000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1247850.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "210989": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 482400.0,
+    "fundo_partidario": 1958916.15,
+    "total_campanha": 2491316.15,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220635": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 750000.0,
+    "fundo_partidario": 50000.0,
+    "total_campanha": 800000.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220574": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 0.0,
+    "fundo_partidario": 183400.0,
+    "total_campanha": 678858.32,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "143942": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 806547.15,
+    "fundo_partidario": 0.0,
+    "total_campanha": 807547.15,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220548": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 805705.09,
+    "fundo_partidario": 0.0,
+    "total_campanha": 837517.09,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204572": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1007868.75,
+    "fundo_partidario": 50891.67,
+    "total_campanha": 1103172.42,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220690": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 506968.7,
+    "fundo_partidario": 340.92,
+    "total_campanha": 807309.62,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178829": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 505108.82,
+    "fundo_partidario": 131.8,
+    "total_campanha": 881700.62,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "229069": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 610000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 675498.83,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "229106": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 352500.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 359236.22,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "213762": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2490829.69,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2492829.69,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204507": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1001060.0,
+    "fundo_partidario": 1033962.19,
+    "total_campanha": 2146899.69,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204361": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1602674.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1904674.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178962": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1447240.0,
+    "fundo_partidario": 275529.99,
+    "total_campanha": 1746512.59,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204460": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 510000.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74262": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 32333.36,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2471662.21,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204426": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1800000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1802500.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "141398": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1815276.31,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2202254.05,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "164360": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2830488.89,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2853946.16,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220704": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1295872.91,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1329950.55,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204369": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 0.0,
+    "fundo_partidario": 13898.14,
+    "total_campanha": 468965.36,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220699": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1600000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1971534.84,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "206018": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1150349.41,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1492437.91,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178876": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2012285.47,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2583565.47,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204488": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1100800.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1444120.09,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "73441": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2302780.0,
+    "fundo_partidario": 149244.0,
+    "total_campanha": 2725834.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204496": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2500000.0,
+    "fundo_partidario": 159400.0,
+    "total_campanha": 3030500.6,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204504": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1012539.11,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1642289.11,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "205476": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2024366.67,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2073839.2,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74171": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1083129.32,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1097029.32,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204476": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2200000.0,
+    "fundo_partidario": 300000.0,
+    "total_campanha": 2500000.35,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204462": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 506204.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220665": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2500000.0,
+    "fundo_partidario": 200000.0,
+    "total_campanha": 2700000.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74537": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1753560.33,
+    "fundo_partidario": 700010.0,
+    "total_campanha": 2533570.33,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "141408": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1635217.39,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1927976.58,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "88256": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 779989.0,
+    "fundo_partidario": 15000.0,
+    "total_campanha": 879789.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "98148": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1275574.22,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204376": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 500000.0,
+    "fundo_partidario": 263898.14,
+    "total_campanha": 865157.9,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220594": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 794400.0,
+    "fundo_partidario": 285600.0,
+    "total_campanha": 1836466.02,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204378": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1200000.0,
+    "fundo_partidario": 43150.0,
+    "total_campanha": 1460354.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220595": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1000000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2208288.01,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220666": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 70000.0,
+    "fundo_partidario": 26011.0,
+    "total_campanha": 186406.28,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204514": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 505108.82,
+    "fundo_partidario": 131.81,
+    "total_campanha": 575035.13,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "222142": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2200000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2361600.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220590": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1510000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1566300.38,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178963": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2357204.42,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2899123.45,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220608": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1475000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1779008.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "234840": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 450000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 469071.42,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204355": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1705000.0,
+    "fundo_partidario": 2160.0,
+    "total_campanha": 2480700.16,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "141411": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2276740.12,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2823658.31,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220555": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 683740.95,
+    "fundo_partidario": 0.0,
+    "total_campanha": 715671.11,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74467": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2800000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2836064.68,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220629": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1717807.95,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1760157.95,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220603": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2050000.0,
+    "fundo_partidario": 500000.0,
+    "total_campanha": 2628011.95,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220571": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 353108.1,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1339897.08,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74060": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2856685.71,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2995087.37,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220582": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2000000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2396114.58,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204367": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 500000.0,
+    "fundo_partidario": 513898.14,
+    "total_campanha": 1799004.88,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "228941": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 0.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1767356.33,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220614": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 814030.95,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2157033.39,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204409": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1922000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2076666.65,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204459": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 3000000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 3081522.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220557": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2500000.0,
+    "fundo_partidario": 39898.14,
+    "total_campanha": 2541374.14,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "62881": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2675148.19,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2925148.19,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160552": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 907856.9,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1237229.38,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "116379": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1501500.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1795701.3,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204511": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2024153.69,
+    "fundo_partidario": 500000.0,
+    "total_campanha": 2557004.01,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220659": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2906162.9,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2906162.9,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220539": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 400000.0,
+    "fundo_partidario": 103000.0,
+    "total_campanha": 674077.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220565": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1050500.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1152259.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220625": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 496800.0,
+    "fundo_partidario": 3287.0,
+    "total_campanha": 631607.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220561": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2504970.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2619143.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220642": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2800000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2814000.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220673": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 511576.1,
+    "fundo_partidario": 0.0,
+    "total_campanha": 562727.23,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220649": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2112000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2328348.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178908": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1003750.01,
+    "fundo_partidario": 526000.0,
+    "total_campanha": 1597550.01,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220583": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1300000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1673235.82,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204512": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2900000.0,
+    "fundo_partidario": 3030.3,
+    "total_campanha": 2957030.3,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220701": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 363146.03,
+    "fundo_partidario": 1160000.0,
+    "total_campanha": 1588814.03,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220652": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 0.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 585331.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220654": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 200000.0,
+    "fundo_partidario": 1431.42,
+    "total_campanha": 221147.64,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220619": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 778000.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "228272": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 281799.12,
+    "fundo_partidario": 0.0,
+    "total_campanha": 312299.12,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220705": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1300000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1986257.8,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220553": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1547632.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1592025.26,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220689": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1000000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1181700.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160588": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1600000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2040262.14,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220691": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1724665.17,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2206665.17,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178929": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 800000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1219882.33,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "73768": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 0.0,
+    "fundo_partidario": 1100000.0,
+    "total_campanha": 1615105.72,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220671": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1080461.88,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1164561.88,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160599": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 200000.0,
+    "fundo_partidario": 2500000.0,
+    "total_campanha": 2786695.43,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220602": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1070800.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1122017.65,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "143632": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1100800.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1166600.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160758": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 505979.42,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2184280.06,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220573": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 262060.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 263560.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "227433": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1287725.59,
+    "fundo_partidario": 451907.42,
+    "total_campanha": 1747983.33,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204450": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1000000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1250000.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "221339": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 3000000.0,
+    "fundo_partidario": 13444.23,
+    "total_campanha": 3015944.23,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "227401": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 3025100.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 3025100.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "227991": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 200000.0,
+    "fundo_partidario": 50400.0,
+    "total_campanha": 471732.55,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220610": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2410725.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2621125.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220688": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1398661.3,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1564672.3,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204518": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2115000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2492856.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "212625": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 100526.32,
+    "fundo_partidario": 0.0,
+    "total_campanha": 324297.62,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220570": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 300000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 813372.12,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204481": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 500000.0,
+    "fundo_partidario": 1000000.0,
+    "total_campanha": 2125000.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204351": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2000000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2233000.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204412": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2123683.9,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2478833.9,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220674": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 387623.6,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1205516.57,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "230088": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1000000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1253216.7,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220686": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2100000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2150128.5,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220540": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 300000.0,
+    "fundo_partidario": 1250.0,
+    "total_campanha": 1104069.74,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220623": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1253571.66,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1345522.06,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204541": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1200800.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1323230.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "92346": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 505108.82,
+    "fundo_partidario": 300131.81,
+    "total_campanha": 807241.63,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "141421": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2500000.0,
+    "fundo_partidario": 243320.0,
+    "total_campanha": 2816520.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220589": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1600000.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74075": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2591487.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204364": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2015900.0,
+    "fundo_partidario": 840.0,
+    "total_campanha": 2016740.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "226553": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1900000.0,
+    "fundo_partidario": 800.0,
+    "total_campanha": 1942620.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "229585": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1824605.3,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1836605.3,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220008": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1300000.0,
+    "fundo_partidario": 95500.0,
+    "total_campanha": 1877340.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "234406": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1719697.31,
+    "fundo_partidario": 201435.44,
+    "total_campanha": 2680241.03,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178854": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2861764.7,
+    "fundo_partidario": 50000.0,
+    "total_campanha": 3061764.7,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "218086": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1250000.0,
+    "fundo_partidario": 1250000.0,
+    "total_campanha": 2513831.3,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "161550": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1157218.18,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "225730": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 250001.69,
+    "fundo_partidario": 0.0,
+    "total_campanha": 278801.69,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "230765": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1896000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1925289.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "132504": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1804067.9,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2102883.59,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220663": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1008209.55,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1060459.55,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220645": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1424107.94,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1520936.59,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160575": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2323676.67,
+    "fundo_partidario": 3500.0,
+    "total_campanha": 2628743.63,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160640": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1845470.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204482": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2742500.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2855597.66,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74454": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2592282.84,
+    "fundo_partidario": 80000.0,
+    "total_campanha": 2965282.84,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178871": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1707880.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2063940.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "234388": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 0.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 907684.96,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178905": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 207632.58,
+    "fundo_partidario": 885600.0,
+    "total_campanha": 2338542.23,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "68720": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2528845.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220681": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 3176572.53,
+    "fundo_partidario": 0.0,
+    "total_campanha": 3322098.85,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "171623": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2000000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2000000.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204368": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2028231.37,
+    "fundo_partidario": 200000.0,
+    "total_campanha": 2242831.37,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220653": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1000000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1000000.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74065": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1500000.0,
+    "fundo_partidario": 500000.0,
+    "total_campanha": 2016900.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220712": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2561000.0,
+    "fundo_partidario": 4285.71,
+    "total_campanha": 2628908.71,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "66828": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2510715.27,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2530515.27,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220646": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1708074.53,
+    "fundo_partidario": 1088000.0,
+    "total_campanha": 2930124.53,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "72442": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 3178304.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204398": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2674786.03,
+    "fundo_partidario": 100000.0,
+    "total_campanha": 3043316.03,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "227370": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2225600.0,
+    "fundo_partidario": 600000.0,
+    "total_campanha": 3175715.5,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160666": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1370000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1370000.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204407": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1718357.01,
+    "fundo_partidario": 92559.95,
+    "total_campanha": 1836285.09,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220656": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2471449.39,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2494449.39,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "141431": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 748742.44,
+    "fundo_partidario": 650000.0,
+    "total_campanha": 2720242.44,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "92699": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2500000.0,
+    "fundo_partidario": 50000.0,
+    "total_campanha": 2847559.72,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204427": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1501472.76,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1710185.47,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204411": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1000000.0,
+    "fundo_partidario": 1000000.0,
+    "total_campanha": 3012236.76,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220545": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 515900.0,
+    "fundo_partidario": 840.0,
+    "total_campanha": 899080.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160598": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2646500.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2847524.35,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "225727": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 600000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 624089.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "191923": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1657073.71,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1755068.57,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220700": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 66162.01,
+    "fundo_partidario": 0.0,
+    "total_campanha": 867681.04,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220551": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 731258.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 804193.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204494": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2600000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2690378.34,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220534": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 495160.0,
+    "fundo_partidario": 88810.01,
+    "total_campanha": 604470.01,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "224117": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 555500.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220708": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2024366.67,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2245636.67,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204473": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1000000.0,
+    "fundo_partidario": 28000.0,
+    "total_campanha": 1451400.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220611": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 500000.0,
+    "fundo_partidario": 120000.0,
+    "total_campanha": 1064077.63,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178966": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 3176572.53,
+    "fundo_partidario": 6000.0,
+    "total_campanha": 3201072.53,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220702": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 270000.0,
+    "fundo_partidario": 430000.0,
+    "total_campanha": 1050534.02,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74374": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1626718.76,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1848585.43,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220587": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 480000.0,
+    "fundo_partidario": 200000.0,
+    "total_campanha": 931700.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204394": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2513084.76,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2513084.76,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74383": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1000000.0,
+    "fundo_partidario": 450000.0,
+    "total_campanha": 1859383.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204491": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1593874.0,
+    "fundo_partidario": 86126.0,
+    "total_campanha": 1880341.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74270": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1125000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1452700.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74581": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1770920.31,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1783770.31,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220529": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1415000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1477691.34,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204365": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 0.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1033018.45,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220526": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 108455.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 121855.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220531": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1142525.68,
+    "fundo_partidario": 38823.53,
+    "total_campanha": 1441568.61,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160673": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 3005571.14,
+    "fundo_partidario": 0.0,
+    "total_campanha": 3106671.14,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "226179": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 3044516.52,
+    "fundo_partidario": 0.0,
+    "total_campanha": 3204000.52,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "152605": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1457774.98,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1517774.98,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "229333": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 0.0,
+    "fundo_partidario": 300000.0,
+    "total_campanha": 484126.19,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204419": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 3160000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 3268149.5,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "236284": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1077498.7,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1472675.95,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "107283": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2413412.91,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2636662.91,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "129618": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 500000.0,
+    "fundo_partidario": 2000000.0,
+    "total_campanha": 2531050.69,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "198197": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1062135.68,
+    "fundo_partidario": 1578942.29,
+    "total_campanha": 2938215.32,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220639": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1872923.22,
+    "fundo_partidario": 6233.33,
+    "total_campanha": 2829243.22,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204531": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1505108.82,
+    "fundo_partidario": 500131.81,
+    "total_campanha": 2356995.63,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220664": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1020409.56,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1160409.56,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220568": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 0.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 121938.93,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204408": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1750000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2034250.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204456": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2700000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2896340.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178964": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2574500.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178873": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1800912.86,
+    "fundo_partidario": 1222.85,
+    "total_campanha": 1812580.59,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220537": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 500000.0,
+    "fundo_partidario": 71250.0,
+    "total_campanha": 1130925.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178909": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2800000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2890383.31,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204444": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 869973.65,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "234788": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 3176000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 3176000.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220672": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 125000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 355197.83,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "227324": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 100000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 113712.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204539": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 3115564.5,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "100689": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1410000.0,
+    "fundo_partidario": 90000.0,
+    "total_campanha": 2005543.76,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178884": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2609427.5,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "141450": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1430237.83,
+    "fundo_partidario": 200000.0,
+    "total_campanha": 2474566.84,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160674": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1132209.12,
+    "fundo_partidario": 225927.88,
+    "total_campanha": 1739255.64,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220563": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 0.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 33900.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204533": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1400000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1439419.06,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204508": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2773951.8,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "235620": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 250000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 298500.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74295": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2950000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 3070740.2,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "98615": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1476500.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1700472.7,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204436": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2500000.0,
+    "fundo_partidario": 42300.0,
+    "total_campanha": 3238300.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "225846": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 460383.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 461633.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "230764": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 550000.0,
+    "fundo_partidario": 14444.23,
+    "total_campanha": 589245.23,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "73531": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1843768.02,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2042105.1,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220696": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1770779.81,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2019810.94,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220670": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 800000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1015801.3,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220527": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 925381.58,
+    "fundo_partidario": 1222.85,
+    "total_campanha": 943099.06,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220697": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 0.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 608326.64,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74848": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2790000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2810849.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220567": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 987415.0,
+    "fundo_partidario": 45260.0,
+    "total_campanha": 1548752.87,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74273": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 687108.82,
+    "fundo_partidario": 131.81,
+    "total_campanha": 724982.13,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160531": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1500000.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "141456": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1819706.58,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1999707.88,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "235869": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 700000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 711700.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "141458": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 523893.7,
+    "fundo_partidario": 340.92,
+    "total_campanha": 1034259.16,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "230957": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1200000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2734345.14,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178970": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1717587.35,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1741700.68,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74550": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1500000.0,
+    "fundo_partidario": 500000.0,
+    "total_campanha": 2367500.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "141459": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1919179.4,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178910": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 0.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 456650.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160548": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2506086.96,
+    "fundo_partidario": 0.0,
+    "total_campanha": 3147286.96,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "217480": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 400000.0,
+    "fundo_partidario": 1275000.0,
+    "total_campanha": 1880500.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "235800": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 200000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 211067.3,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "205550": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 663000.0,
+    "fundo_partidario": 376826.0,
+    "total_campanha": 1048826.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "214694": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 500023.84,
+    "fundo_partidario": 13898.14,
+    "total_campanha": 1101210.23,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178857": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1920199.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2055063.89,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "141464": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1804562.85,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1805047.9,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74140": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 450350.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 489471.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "141470": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1800000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2051366.5,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204472": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1000000.0,
+    "fundo_partidario": 26000.0,
+    "total_campanha": 2825067.78,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204391": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1774937.5,
+    "fundo_partidario": 200000.0,
+    "total_campanha": 2645817.12,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74079": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2515603.5,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74554": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2961764.7,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2961764.7,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "209189": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1930299.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2326699.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220578": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 519660.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 537910.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74141": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1800000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1836860.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204563": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 500186.9,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1338436.9,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "215043": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1300000.0,
+    "fundo_partidario": 1000.0,
+    "total_campanha": 1361000.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204474": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2617474.52,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220559": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1000000.0,
+    "fundo_partidario": 13898.14,
+    "total_campanha": 1083701.24,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220640": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2026771.47,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2641213.94,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "228837": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 801474.52,
+    "fundo_partidario": 0.0,
+    "total_campanha": 975237.11,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "66385": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1503581.25,
+    "fundo_partidario": 589250.0,
+    "total_campanha": 2340545.6,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74317": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1600000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2033029.38,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204372": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 788522.5,
+    "fundo_partidario": 130523.53,
+    "total_campanha": 1229546.03,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74253": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1750000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2306057.86,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "228797": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 800000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 800000.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204457": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2100000.0,
+    "fundo_partidario": 400000.0,
+    "total_campanha": 2520000.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204520": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 472357.75,
+    "fundo_partidario": 16.0,
+    "total_campanha": 511804.96,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204497": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 0.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 589316.5,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204574": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 558560.5,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204550": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 567490.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178886": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2401000.0,
+    "fundo_partidario": 13444.23,
+    "total_campanha": 2466044.23,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "208297": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1389000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1418990.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220677": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 70000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1785500.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "162067": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1690262.35,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1708637.92,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204536": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 0.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1625249.99,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "98057": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1902005.41,
+    "fundo_partidario": 116793.81,
+    "total_campanha": 2759853.01,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74856": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2263392.22,
+    "fundo_partidario": 600000.0,
+    "total_campanha": 3041482.22,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "141480": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2660000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2681200.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178832": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2046557.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2416383.19,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220600": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1580725.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2202394.9,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220566": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2350000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2903260.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "231911": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 521912.91,
+    "fundo_partidario": 0.0,
+    "total_campanha": 532642.91,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "80815": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1100502.43,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1198502.43,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "122195": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2400000.0,
+    "fundo_partidario": 820.0,
+    "total_campanha": 2529520.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74156": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2113422.44,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2303682.44,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74299": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1200800.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1220800.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "92102": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 3011764.7,
+    "fundo_partidario": 0.0,
+    "total_campanha": 3015764.7,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "139285": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 3017020.41,
+    "fundo_partidario": 0.0,
+    "total_campanha": 3072734.41,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74585": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 505979.43,
+    "fundo_partidario": 0.0,
+    "total_campanha": 835194.44,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74858": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1487300.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2020201.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "171139": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1673458.4,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1694698.4,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "234253": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1138936.14,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1168547.84,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220662": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1083109.56,
+    "fundo_partidario": 200000.0,
+    "total_campanha": 1814948.56,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204404": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1023750.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1679207.11,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "138286": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 542236.5,
+    "fundo_partidario": 0.0,
+    "total_campanha": 552086.06,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220581": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 30489.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 341524.02,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "103758": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 812880.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1448533.98,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74478": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2137443.89,
+    "fundo_partidario": 240000.0,
+    "total_campanha": 2610443.89,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178931": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2524435.1,
+    "fundo_partidario": 0.0,
+    "total_campanha": 3078688.72,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "227323": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 100000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 281660.3,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220616": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 740150.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178954": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2886050.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "229082": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 707023.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 829983.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "222429": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 695000.0,
+    "fundo_partidario": 376630.0,
+    "total_campanha": 1097380.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160510": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1472952.0,
+    "fundo_partidario": 1567087.88,
+    "total_campanha": 3082529.88,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204410": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2680000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 3156387.35,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204448": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2015650.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2596621.95,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "141485": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1765121.05,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1794471.05,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "73778": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 712338.14,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1176438.14,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204485": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 505164.58,
+    "fundo_partidario": 131.81,
+    "total_campanha": 1093496.39,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74041": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1080700.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1307565.89,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "141487": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1557500.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2214515.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220658": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 500800.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1167300.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204455": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 607256.23,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220636": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1791911.48,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1872305.48,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "162332": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1766557.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 3176642.3,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204526": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 5108.82,
+    "fundo_partidario": 131.81,
+    "total_campanha": 409860.63,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74784": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1872644.32,
+    "fundo_partidario": 70799.25,
+    "total_campanha": 1945593.57,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178866": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2310000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2321481.42,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220669": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2500000.0,
+    "fundo_partidario": 271080.0,
+    "total_campanha": 2771091.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "166402": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2350000.0,
+    "fundo_partidario": 350000.0,
+    "total_campanha": 3161250.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220648": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1408074.53,
+    "fundo_partidario": 800000.0,
+    "total_campanha": 2876708.34,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "156190": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 0.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1870257.1,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "179000": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 506037.51,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1045386.65,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204433": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1703407.67,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2555620.57,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220599": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1550000.0,
+    "fundo_partidario": 146000.0,
+    "total_campanha": 1712160.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220634": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1725968.4,
+    "fundo_partidario": 56.0,
+    "total_campanha": 2211860.4,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "133810": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1003520.9,
+    "fundo_partidario": 501281.58,
+    "total_campanha": 2051787.79,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204558": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1550000.0,
+    "fundo_partidario": 705.53,
+    "total_campanha": 2550975.53,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160161": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 600000.0,
+    "fundo_partidario": 500000.0,
+    "total_campanha": 1293155.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178983": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 5108.82,
+    "fundo_partidario": 131.81,
+    "total_campanha": 966020.63,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "179001": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2535999.98,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "226410": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2508027.72,
+    "fundo_partidario": 0.0,
+    "total_campanha": 3030807.72,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220687": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 826500.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 990639.66,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "81055": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2950000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2951434.22,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "150418": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 650000.0,
+    "fundo_partidario": 283042.42,
+    "total_campanha": 1138042.42,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204522": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1410256.41,
+    "fundo_partidario": 70000.0,
+    "total_campanha": 2364056.41,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "219585": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2000000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2058500.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160535": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1804392.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1868065.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204431": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1600000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1861808.98,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "236375": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 564684.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204506": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1403535.33,
+    "fundo_partidario": 287103.12,
+    "total_campanha": 3093528.55,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220547": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 0.0,
+    "fundo_partidario": 500000.0,
+    "total_campanha": 905520.84,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178943": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2045093.75,
+    "fundo_partidario": 400000.0,
+    "total_campanha": 2464193.75,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220604": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 800000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1209946.35,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220668": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 3170000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 3170000.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74398": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2514816.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2542295.26,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204540": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2400000.0,
+    "fundo_partidario": 334135.6,
+    "total_campanha": 2899335.6,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "227275": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 503000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 616462.72,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220637": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2717865.75,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2923182.52,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220655": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 579837.28,
+    "fundo_partidario": 78631.81,
+    "total_campanha": 770214.09,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74158": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1231787.16,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2283692.16,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178858": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1750000.0,
+    "fundo_partidario": 500000.0,
+    "total_campanha": 2250000.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204566": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2000000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2059526.32,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220572": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 508027.72,
+    "fundo_partidario": 533000.0,
+    "total_campanha": 1723277.72,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178843": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2000000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2550100.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220661": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 503024.48,
+    "fundo_partidario": 0.0,
+    "total_campanha": 719274.48,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220609": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1325725.0,
+    "fundo_partidario": 100000.0,
+    "total_campanha": 2208005.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220628": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 505979.42,
+    "fundo_partidario": 146000.0,
+    "total_campanha": 777779.42,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220550": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 0.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 71745.02,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220647": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2500911.9,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2790016.95,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204486": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1200800.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1576800.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220607": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2375350.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220591": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2227165.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74428": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1303742.42,
+    "fundo_partidario": 0.0,
+    "total_campanha": 3332410.09,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "188097": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1800000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1833645.1,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220585": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1250364.0,
+    "fundo_partidario": 290692.3,
+    "total_campanha": 1828626.97,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220530": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 902400.42,
+    "fundo_partidario": 0.0,
+    "total_campanha": 994451.62,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "171786": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1564949.31,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2336602.31,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178985": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 505108.82,
+    "fundo_partidario": 131.81,
+    "total_campanha": 1202990.63,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "154178": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 900000.0,
+    "fundo_partidario": 110538.0,
+    "total_campanha": 1075001.21,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178895": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1600000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2330486.33,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "229225": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1400000.0,
+    "fundo_partidario": 156000.0,
+    "total_campanha": 1566000.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160561": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 505108.82,
+    "fundo_partidario": 131.81,
+    "total_campanha": 520840.63,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "238160": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 240714.28,
+    "fundo_partidario": 0.0,
+    "total_campanha": 261599.33,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178997": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2750000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2805000.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220617": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1100000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1722477.56,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220584": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1757503.12,
+    "fundo_partidario": 265927.88,
+    "total_campanha": 2052932.26,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204453": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2310000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2516500.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "228042": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 500800.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 601685.82,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204449": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1000000.0,
+    "fundo_partidario": 1000000.0,
+    "total_campanha": 2526201.52,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220622": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2990391.77,
+    "fundo_partidario": 0.0,
+    "total_campanha": 3040391.77,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220703": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1550000.0,
+    "fundo_partidario": 500000.0,
+    "total_campanha": 2092113.66,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "229939": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 600000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1817478.77,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178896": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2545000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 3070062.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204479": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1916407.41,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1916407.41,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "209787": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 5979.42,
+    "fundo_partidario": 0.0,
+    "total_campanha": 286527.64,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178986": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1819775.77,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1835453.14,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "227660": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 253930.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 396203.78,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "194260": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1845000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1883000.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74159": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1952500.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2764636.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204498": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2503738.43,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2714200.43,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178987": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2004601.12,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2575276.12,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "73692": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 3052505.98,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204422": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1275000.0,
+    "fundo_partidario": 430000.0,
+    "total_campanha": 1725973.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204441": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2571840.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204573": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1674366.67,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1716466.67,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220706": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 322973.0,
+    "fundo_partidario": 430000.0,
+    "total_campanha": 1900483.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160556": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1862500.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1888379.09,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "230762": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 750000.0,
+    "fundo_partidario": 2853.53,
+    "total_campanha": 753451.42,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "180214": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1022407.41,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1022407.41,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160642": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2000000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2527260.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204570": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 0.0,
+    "fundo_partidario": 500000.0,
+    "total_campanha": 536150.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220615": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1410702.04,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1444397.89,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204553": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1767000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1803000.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74160": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1871273.51,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2052510.19,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74095": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2581247.92,
+    "fundo_partidario": 69884.53,
+    "total_campanha": 2701132.45,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "171617": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1800000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1807150.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "141518": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1889900.37,
+    "fundo_partidario": 16377.7,
+    "total_campanha": 1916278.07,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220627": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2645729.69,
+    "fundo_partidario": 306425.0,
+    "total_campanha": 3083404.69,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "141516": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2400000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 3187491.55,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220650": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 3135141.6,
+    "fundo_partidario": 50000.0,
+    "total_campanha": 3188141.6,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178860": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2799764.9,
+    "fundo_partidario": 150000.0,
+    "total_campanha": 2960070.17,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160517": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2546678.94,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160558": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 505108.82,
+    "fundo_partidario": 131.81,
+    "total_campanha": 505240.63,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204492": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2066236.57,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2344868.66,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "233592": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1389220.11,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1577420.11,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220685": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1471947.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1874951.08,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74574": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1924366.67,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2056366.67,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "128760": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 711192.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74400": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1810392.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2143920.19,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "154700": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 350000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 353100.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "141488": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1506311.48,
+    "fundo_partidario": 0.0,
+    "total_campanha": 3281293.48,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220630": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 950000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1204833.33,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220667": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2059059.56,
+    "fundo_partidario": 500000.0,
+    "total_campanha": 2849559.56,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "229112": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 515900.0,
+    "fundo_partidario": 720.0,
+    "total_campanha": 533659.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "122974": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2800000.0,
+    "fundo_partidario": 13444.23,
+    "total_campanha": 2821844.23,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204395": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1580000.0,
+    "fundo_partidario": 348.83,
+    "total_campanha": 2723770.98,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "122158": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1412405.81,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1474394.81,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "229259": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1323311.48,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1401717.87,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160604": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1694230.12,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1783218.29,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204406": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2837204.42,
+    "fundo_partidario": 200000.0,
+    "total_campanha": 3190936.07,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "161440": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2002674.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2086873.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204524": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 200150.0,
+    "fundo_partidario": 2057000.0,
+    "total_campanha": 2842363.71,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "73486": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1545000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1547500.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "226075": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2000000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2303825.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204390": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1000000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1324000.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220580": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 198180.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 283180.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160641": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1825000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1852000.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220586": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 700000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 832385.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "233594": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 0.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 156581.8,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220532": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2544325.13,
+    "fundo_partidario": 0.0,
+    "total_campanha": 3048153.82,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220626": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2360000.0,
+    "fundo_partidario": 7338.64,
+    "total_campanha": 2742000.02,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204567": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1000000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1129000.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74084": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 904000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1020514.68,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "115200": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1050479.08,
+    "fundo_partidario": 149420.92,
+    "total_campanha": 1254269.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74161": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1727174.9,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2323119.2,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "221378": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1501050.93,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1579990.93,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220606": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 660000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 761363.04,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "205865": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1768849.79,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2356295.3,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "225386": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 776000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2971029.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178989": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2950000.0,
+    "fundo_partidario": 361231.9,
+    "total_campanha": 3313917.4,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "153423": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 387500.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1494638.58,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "73801": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2991368.88,
+    "fundo_partidario": 17049.88,
+    "total_campanha": 3049379.26,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "175765": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 990256.41,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1594165.33,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "235088": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 0.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 215087.24,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "221329": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 750000.0,
+    "fundo_partidario": 500000.0,
+    "total_campanha": 1334481.35,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220543": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 607600.0,
+    "fundo_partidario": 4531.25,
+    "total_campanha": 850731.25,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "73788": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 215760.0,
+    "fundo_partidario": 350.0,
+    "total_campanha": 1806853.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "234310": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 951100.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1124319.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204362": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1600000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2202729.2,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220694": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 284808.47,
+    "fundo_partidario": 100000.0,
+    "total_campanha": 1111167.74,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220633": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 527740.63,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2401140.63,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "213274": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1410256.41,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1674543.86,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204489": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1200000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1215736.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220693": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 556968.7,
+    "fundo_partidario": 600310.92,
+    "total_campanha": 1306080.38,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220588": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 700000.0,
+    "fundo_partidario": 75000.0,
+    "total_campanha": 807240.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220613": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 0.0,
+    "fundo_partidario": 50000.0,
+    "total_campanha": 64410.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220624": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 500000.0,
+    "fundo_partidario": 500000.0,
+    "total_campanha": 1739421.6,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220546": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 0.0,
+    "fundo_partidario": 500000.0,
+    "total_campanha": 775013.54,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "230767": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 200000.0,
+    "fundo_partidario": 500000.0,
+    "total_campanha": 720219.54,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "141531": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2169093.72,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2707691.03,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "223128": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 746557.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 769757.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220641": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1700000.0,
+    "fundo_partidario": 100000.0,
+    "total_campanha": 1800000.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "141533": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2511967.18,
+    "fundo_partidario": 45653.0,
+    "total_campanha": 2692420.18,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "165470": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1800000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2223510.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220695": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 800000.0,
+    "fundo_partidario": 211205.53,
+    "total_campanha": 1119905.53,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204480": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1866315.46,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1907111.46,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160629": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2644220.4,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "163321": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1410000.0,
+    "fundo_partidario": 1973.21,
+    "total_campanha": 1542473.21,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204525": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 3000000.0,
+    "fundo_partidario": 9022.19,
+    "total_campanha": 3043728.88,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178945": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1490000.0,
+    "fundo_partidario": 405850.0,
+    "total_campanha": 2116050.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220644": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1708074.53,
+    "fundo_partidario": 1100000.0,
+    "total_campanha": 2869128.97,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220620": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 505979.42,
+    "fundo_partidario": 0.0,
+    "total_campanha": 893844.42,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "73806": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 3148240.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74371": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1803000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1853198.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178887": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1800000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1921429.84,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "73604": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1806311.48,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1995636.48,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160635": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2758150.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204535": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1880128.41,
+    "fundo_partidario": 70799.25,
+    "total_campanha": 2013710.66,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "233598": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 570900.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220631": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 605979.42,
+    "fundo_partidario": 0.0,
+    "total_campanha": 657236.92,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204416": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 0.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 414152.22,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160621": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1720000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2358630.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "236518": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 0.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 0.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204387": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1755070.43,
+    "fundo_partidario": 12174.0,
+    "total_campanha": 1906414.38,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220621": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 100000.0,
+    "fundo_partidario": 2000.0,
+    "total_campanha": 114243.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220618": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 100000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 112730.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220713": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2566100.0,
+    "fundo_partidario": 28079.17,
+    "total_campanha": 2639409.65,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "226837": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1130256.41,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1251056.41,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "73808": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2038689.99,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2038689.99,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "77003": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 750000.0,
+    "fundo_partidario": 250000.0,
+    "total_campanha": 1189500.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178933": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1602000.0,
+    "fundo_partidario": 300000.0,
+    "total_campanha": 3108355.15,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "235776": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1387204.42,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2074178.01,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204557": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2400000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2417656.8,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74356": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2500000.0,
+    "fundo_partidario": 396097.39,
+    "total_campanha": 3109597.39,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204360": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 3002123.67,
+    "fundo_partidario": 0.0,
+    "total_campanha": 3245823.67,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220579": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 100000.0,
+    "fundo_partidario": 26000.0,
+    "total_campanha": 127100.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "227310": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 100000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 296633.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204425": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1841529.06,
+    "fundo_partidario": 84101.2,
+    "total_campanha": 2658348.47,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220569": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 3063683.9,
+    "fundo_partidario": 0.0,
+    "total_campanha": 3146888.94,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220651": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1000000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1103000.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "104552": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1090000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1132000.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "222565": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1667740.17,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1744550.17,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220643": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 985661.58,
+    "fundo_partidario": 10000.0,
+    "total_campanha": 1340644.05,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220575": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1000000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1021931.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178946": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2512000.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178947": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2010500.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "92776": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1600000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1602000.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204534": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 180695.0,
+    "fundo_partidario": 17240.0,
+    "total_campanha": 2339466.37,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "230177": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 0.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 420000.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220682": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1183312.91,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1273176.22,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204464": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1447878.53,
+    "fundo_partidario": 111878.49,
+    "total_campanha": 1611656.02,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220598": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1460868.23,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1471100.23,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220552": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1496000.0,
+    "fundo_partidario": 153033.19,
+    "total_campanha": 1809652.39,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220560": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 623080.0,
+    "fundo_partidario": 1600.0,
+    "total_campanha": 770030.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220597": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1220000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1449344.3,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "143084": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 3049404.99,
+    "fundo_partidario": 0.0,
+    "total_campanha": 3147404.99,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220684": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2000000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 3165241.66,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160976": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 500000.0,
+    "fundo_partidario": 100000.0,
+    "total_campanha": 600000.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178934": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2989951.68,
+    "fundo_partidario": 0.0,
+    "total_campanha": 3090951.68,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "157130": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2376380.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2490698.7,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "223398": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2564792.34,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "236423": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 725479.08,
+    "fundo_partidario": 149420.92,
+    "total_campanha": 884043.64,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160610": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2134778.01,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2200042.01,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74376": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1810941.91,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2210770.23,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "234673": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1136794.29,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1146794.29,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "235712": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 460000.0,
+    "fundo_partidario": 53287.0,
+    "total_campanha": 523287.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204396": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1000000.0,
+    "fundo_partidario": 1000000.0,
+    "total_campanha": 2800300.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74283": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2206311.48,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2339990.83,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "137070": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2620000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2870000.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "141555": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1202135.0,
+    "fundo_partidario": 50000.0,
+    "total_campanha": 1627135.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160591": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1000000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1000000.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "178992": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2307333.36,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2782433.36,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "91228": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1439600.0,
+    "fundo_partidario": 752142.0,
+    "total_campanha": 2270283.83,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160569": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1978740.29,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2007490.29,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220601": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1799300.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1884093.5,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160518": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 2901750.0,
+    "fundo_partidario": 44148.0,
+    "total_campanha": 2974798.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74043": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 0.0,
+    "fundo_partidario": 1107823.53,
+    "total_campanha": 1108748.53,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "224333": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 289412.91,
+    "fundo_partidario": 0.0,
+    "total_campanha": 434405.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "74044": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1017836.12,
+    "fundo_partidario": 165927.88,
+    "total_campanha": 1487453.16,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "182146": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 800000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 850040.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220660": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 842654.08,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220536": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 900000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1056139.51,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204559": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1829758.65,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1985858.65,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160632": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1172136.89,
+    "fundo_partidario": 0.0,
+    "total_campanha": 1604867.59,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220558": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 500000.0,
+    "fundo_partidario": 13898.14,
+    "total_campanha": 513898.14,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "204517": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 500000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2639089.1,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "160592": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 1803412.91,
+    "fundo_partidario": 0.0,
+    "total_campanha": 2756708.71,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  },
+  "220592": {
+    "eleicao": 2022,
+    "fundo_eleitoral": 480000.0,
+    "fundo_partidario": 0.0,
+    "total_campanha": 551648.0,
+    "fonte_oficial": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2022.zip"
+  }
+}
