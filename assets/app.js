@@ -200,31 +200,35 @@ function telaPerfil(id){
 
 function telaRankings(){
   evento("rankings");
+  // [função, ordem] — "desc" maior primeiro, "asc" menor primeiro
   const criterios={
-    "Quem mais custa em 2026": custo2026,
-    "Quem mais gastou da cota no mandato": d=>d.ceap_total,
-    "Quem mais faltou sem justificativa": d=>d.presenca[2] ?? null,
-    "Quem mais faltou em comissões": d=>(d.comissoes||[])[2] ?? null,
-    "Quem mais apresentou projetos": meritoTotal,
+    "Quem mais custa em 2026": [custo2026,"desc"],
+    "Quem menos custa em 2026": [custo2026,"asc"],
+    "Quem mais gastou da cota no mandato": [d=>d.ceap_total,"desc"],
+    "Quem menos gastou da cota no mandato": [d=>d.ceap_total,"asc"],
+    "Quem mais faltou sem justificativa": [d=>d.presenca[2] ?? null,"desc"],
+    "Quem mais faltou em comissões": [d=>(d.comissoes||[])[2] ?? null,"desc"],
+    "Quem mais apresentou projetos": [meritoTotal,"desc"],
+    "Quem menos apresentou projetos": [meritoTotal,"asc"],
   };
   app.innerHTML=`<h1>Rankings</h1><p class="sub">Os 50 primeiros de cada lista, só deputados em exercício hoje.</p>
     <div class="abas">${Object.keys(criterios).map((c,i)=>
       `<button data-c="${esc(c)}" class="${i===0?"ativa":""}">${esc(c)}</button>`).join("")}</div>
     <div id="tabela"></div>`;
   const desenhar=nome=>{
-    const fn=criterios[nome];
+    const [fn,ordem]=criterios[nome];
     const linhas=DEPUTADOS.filter(d=>EM_EXERCICIO.has(String(d.id)))
       .map(d=>[d,fn(d)]).filter(([,v])=>v!=null)
-      .sort((a,b)=>b[1]-a[1]).slice(0,50);
+      .sort((a,b)=>ordem==="desc"?b[1]-a[1]:a[1]-b[1]).slice(0,50);
     const dinheiro = nome.includes("custa")||nome.includes("cota");
-    const teto = linhas.length?linhas[0][1]:1;
+    const teto = Math.max(1,...linhas.map(([,v])=>v));
     document.getElementById("tabela").innerHTML=`<table>
       <tr><th></th><th>Deputado</th><th>Partido/UF</th><th class="num">Total</th></tr>
       ${linhas.map(([d,v],i)=>`<tr><td class="pos">${i+1}º</td>
         <td><a href="#/deputado/${d.id}">${esc(d.nome)}</a></td>
         <td>${esc(d.partido)}/${esc(d.uf)}</td>
         <td class="num">${dinheiro?fmtR$(v):fmtN(v)}
-          <div class="mini"><i style="width:${teto?100*v/teto:0}%"></i></div></td></tr>`).join("")}
+          <div class="mini"><i style="width:${100*v/teto}%"></i></div></td></tr>`).join("")}
       </table>`;
   };
   document.querySelectorAll(".abas button").forEach(b=>b.onclick=()=>{
@@ -246,8 +250,13 @@ function telaComparar(){
       ["Custa em 2026",custo2026,fmtR$],
       ["Gastou da cota no mandato",d=>d.ceap_total,fmtR$],
       ["Equipe do gabinete em 2026",verba,fmtR$],
-      ["Dias presente em 2026",d=>d.presenca[0],fmtN],
-      ["Faltas sem justificativa",d=>d.presenca[2],fmtN],
+      ["Salário por mês",salario,fmtR$],
+      ["Dias presente no plenário em 2026",d=>d.presenca[0],fmtN],
+      ["Faltas no plenário com justificativa",d=>d.presenca[1],fmtN],
+      ["Faltas no plenário sem justificativa",d=>d.presenca[2],fmtN],
+      ["Reuniões de comissão presente",d=>(d.comissoes||[])[0] ?? null,fmtN],
+      ["Faltas em comissões com justificativa",d=>(d.comissoes||[])[1] ?? null,fmtN],
+      ["Faltas em comissões sem justificativa",d=>(d.comissoes||[])[2] ?? null,fmtN],
       ["Projetos apresentados",meritoTotal,fmtN],
     ];
     document.getElementById("resultado").innerHTML=`<table>
