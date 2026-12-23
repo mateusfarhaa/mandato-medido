@@ -39,6 +39,10 @@ jobs:
           if [ -z "$ANOS" ]; then ANOS="2023 2024 2025 2026"; fi
           echo "Coletando anos: $ANOS"
           python3 ingest.py --legislatura 57 --anos $ANOS
+      - name: Coletar deputados estaduais (MG e SP, fontes oficiais)
+        working-directory: ingestao
+        continue-on-error: true
+        run: python3 estadual.py --estados MG SP
       - name: Guardar snapshot bruto como artefato (auditoria)
         if: always()
         uses: actions/upload-artifact@v4
@@ -50,7 +54,7 @@ jobs:
         run: |
           git config user.name "mandato-medido-bot"
           git config user.email "bot@mandato-medido.local"
-          git add ingestao/dados/deputados.json ingestao/dados/metricas.json ingestao/dados/coleta.json ingestao/dados/site.json
+          git add ingestao/dados/deputados.json ingestao/dados/metricas.json ingestao/dados/coleta.json ingestao/dados/site.json ingestao/dados/estadual.json
           if git diff --cached --quiet; then
             echo "Sem mudanças nos dados."
           else
