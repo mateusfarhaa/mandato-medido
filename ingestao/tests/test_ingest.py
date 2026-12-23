@@ -30,6 +30,11 @@ class TestNormalizacao(unittest.TestCase):
         linhas = ingest.ler_csv_oficial(bruto)
         self.assertEqual([l["id"] for l in linhas], ["1", "2"])
 
+    def test_csv_com_colunas_a_mais_nao_quebra_campo(self):
+        bruto = "id;ementa\n1;texto;sobra;mais sobra\n".encode()
+        linhas = ingest.ler_csv_oficial(bruto)
+        self.assertEqual(ingest.campo(linhas[0], "id"), "1")
+
     def test_referencia_e_percentil(self):
         ref = ingest.referencia([10, 20, 30, 40])
         self.assertEqual(ref["media"], 25.0)

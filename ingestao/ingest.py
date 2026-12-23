@@ -123,8 +123,9 @@ class Coletor:
 # Normalização (defensiva: a fonte oficial muda de coluna sem avisar)
 # --------------------------------------------------------------------------
 
-def _chave(texto: str) -> str:
-    sem_acento = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode()
+def _chave(texto) -> str:
+    # Linhas oficiais com colunas a mais geram chave None no DictReader.
+    sem_acento = unicodedata.normalize("NFKD", str(texto or "")).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]", "", sem_acento.lower())
 
 
@@ -161,8 +162,10 @@ def ler_csv_oficial(bruto: bytes) -> list[dict]:
     amostra = texto[:4096]
     delimitador = ";" if amostra.count(";") >= amostra.count(",") else ","
     csv.field_size_limit(10_000_000)
-    return list(csv.DictReader(io.StringIO(texto, newline=""),
-                               delimiter=delimitador))
+    linhas = csv.DictReader(io.StringIO(texto, newline=""),
+                            delimiter=delimitador)
+    return [{k: v for k, v in linha.items() if k is not None}
+            for linha in linhas]
 
 
 # --------------------------------------------------------------------------
