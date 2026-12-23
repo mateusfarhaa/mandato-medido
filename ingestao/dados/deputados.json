@@ -1,0 +1,52 @@
+[
+  {
+    "id": 220593,
+    "nome": "Abilio Brunini",
+    "partido": "PL",
+    "uf": "MT",
+    "legislatura": 57,
+    "foto_oficial": "https://www.camara.leg.br/internet/deputado/bandep/220593.jpg",
+    "email": null,
+    "fonte_oficial": "https://dadosabertos.camara.leg.br/api/v2/deputados/220593"
+  },
+  {
+    "id": 204379,
+    "nome": "Acácio Favacho",
+    "partido": "MDB",
+    "uf": "AP",
+    "legislatura": 57,
+    "foto_oficial": "https://www.camara.leg.br/internet/deputado/bandep/204379.jpg",
+    "email": "dep.acaciofavacho@camara.leg.br",
+    "fonte_oficial": "https://dadosabertos.camara.leg.br/api/v2/deputados/204379"
+  },
+  {
+    "id": 220714,
+    "nome": "Adail Filho",
+    "partido": "REPUBLICANOS",
+    "uf": "AM",
+    "legislatura": 57,
+    "foto_oficial": "https://www.camara.leg.br/internet/deputado/bandep/220714.jpg",
+    "email": "dep.adailfilho@camara.leg.br",
+    "fonte_oficial": "https://dadosabertos.camara.leg.br/api/v2/deputados/220714"
+  },
+  {
+    "id": 221328,
+    "nome": "Adilson Barroso",
+    "partido": "PL",
+    "uf": "SP",
+    "legislatura": 57,
+    "foto_oficial": "https://www.camara.leg.br/internet/deputado/bandep/221328.jpg",
+    "email": "dep.adilsonbarroso@camara.leg.br",
+    "fonte_oficial": "https://dadosabertos.camara.leg.br/api/v2/deputados/221328"
+  },
+  {
+    "id": 204560,
+    "nome": "Adolfo Viana",
+    "partido": "PSDB",
+    "uf": "BA",
+    "legislatura": 57,
+    "foto_oficial": "https://www.camara.leg.br/internet/deputado/bandep/204560.jpg",
+    "email": "dep.adolfoviana@camara.leg.br",
+    "fonte_oficial": "https://dadosabertos.camara.leg.br/api/v2/deputados/204560"
+  }
+]

@@ -1,0 +1,557 @@
+{
+  "legislatura": 57,
+  "anos": [
+    2026
+  ],
+  "referencia_ceap": {
+    "n": 5,
+    "media": 350012.23,
+    "mediana": 444878.55,
+    "minimo": 0.0,
+    "maximo": 507066.96
+  },
+  "deputados": {
+    "220593": {
+      "nome": "Abilio Brunini",
+      "partido": "PL",
+      "uf": "MT",
+      "ceap_por_ano": [
+        {
+          "ano": 2026,
+          "total": 0.0,
+          "documentos": 0,
+          "por_categoria": {},
+          "por_mes": {},
+          "fonte_oficial": "https://www.camara.leg.br/cotas/Ano-2026.csv.zip"
+        }
+      ],
+      "ceap_total_periodo": 0.0,
+      "producao_por_ano": {
+        "2026": null
+      },
+      "pagina_oficial": {
+        "presenca_plenario": {
+          "status": "nao_localizado_na_pagina_oficial",
+          "presencas_dias": null,
+          "faltas_justificadas_dias": null,
+          "faltas_nao_justificadas_dias": null
+        },
+        "salario_mensal_bruto": null,
+        "imovel_funcional": {
+          "faz_uso": false,
+          "desde": null,
+          "texto_oficial": null
+        },
+        "auxilio_moradia": {
+          "recebe": false,
+          "valor_mensal": null,
+          "texto_oficial": null
+        },
+        "pessoal_gabinete": {
+          "pessoas_no_ano": null,
+          "ativas_atualmente": null
+        },
+        "verba_gabinete": null,
+        "relatadas": null,
+        "atualizado_em": null,
+        "fonte_oficial": "https://www.camara.leg.br/deputados/220593",
+        "subpaginas_oficiais": {
+          "remuneracao": "https://www.camara.leg.br/deputados/220593/remuneracao",
+          "verba_gabinete": "https://www.camara.leg.br/deputados/220593/verba-gabinete",
+          "pessoal_gabinete": "https://www.camara.leg.br/deputados/220593/pessoal-gabinete",
+          "presenca_plenario": "https://www.camara.leg.br/deputados/220593/presenca-plenario"
+        }
+      },
+      "ceap_percentil": 10.0
+    },
+    "204379": {
+      "nome": "Acácio Favacho",
+      "partido": "MDB",
+      "uf": "AP",
+      "ceap_por_ano": [
+        {
+          "ano": 2026,
+          "total": 507066.96,
+          "soma_valor_liquido_api_diagnostico": -258908.04,
+          "documentos": 260,
+          "por_categoria": {
+            "DIVULGAÇÃO DA ATIVIDADE PARLAMENTAR.": 261040.75,
+            "PASSAGEM AÉREA - SIGEPA": 123173.46,
+            "LOCAÇÃO OU FRETAMENTO DE VEÍCULOS AUTOMOTORES": 48000.0,
+            "COMBUSTÍVEIS E LUBRIFICANTES.": 36438.63,
+            "LOCAÇÃO OU FRETAMENTO DE AERONAVES": 20000.0,
+            "MANUTENÇÃO DE ESCRITÓRIO DE APOIO À ATIVIDADE PARLAMENTAR": 7769.3,
+            "TELEFONIA": 6356.57,
+            "HOSPEDAGEM ,EXCETO DO PARLAMENTAR NO DISTRITO FEDERAL.": 3382.25,
+            "PASSAGEM AÉREA - RPA": 906.0
+          },
+          "por_mes": {
+            "1": 30959.21,
+            "10": 12549.23,
+            "11": 60477.09,
+            "12": 1128.62,
+            "2": 59812.91,
+            "3": 97099.49,
+            "4": 54922.82,
+            "5": 63724.53,
+            "6": 26037.44,
+            "7": 26602.84,
+            "8": 60518.83,
+            "9": 13233.95
+          },
+          "fonte_oficial": "https://www.camara.leg.br/cotas/Ano-2026.csv.zip"
+        }
+      ],
+      "ceap_total_periodo": 507066.96,
+      "producao_por_ano": {
+        "2026": {
+          "merito_autoria": 4,
+          "merito_coautoria": 4,
+          "merito_por_situacao": {},
+          "outras_por_tipo": {
+            "RPD": 2,
+            "PRL": 2,
+            "PRLE": 1,
+            "REQ": 4,
+            "RIC": 1,
+            "EMC": 1,
+            "RCP": 1
+          }
+        }
+      },
+      "pagina_oficial": {
+        "presenca_plenario": {
+          "status": "ok",
+          "presencas_dias": 78,
+          "faltas_justificadas_dias": 0,
+          "faltas_nao_justificadas_dias": 20
+        },
+        "salario_mensal_bruto": 46366.19,
+        "imovel_funcional": {
+          "faz_uso": true,
+          "desde": "20/02/2019",
+          "texto_oficial": null
+        },
+        "auxilio_moradia": {
+          "recebe": false,
+          "valor_mensal": null,
+          "texto_oficial": "Não recebe o auxílio"
+        },
+        "pessoal_gabinete": {
+          "pessoas_no_ano": 37,
+          "ativas_atualmente": 28
+        },
+        "verba_gabinete": {
+          "gasto_total_ano": 1077988.95,
+          "percentual_gasto": 97.27,
+          "nao_utilizado": 30203.58,
+          "percentual_nao_utilizado": 2.73,
+          "gasto_mensal": {
+            "JAN": {
+              "total": 133151.73,
+              "percentual": 99.99
+            },
+            "FEV": {
+              "total": 138333.16,
+              "percentual": 94.75
+            },
+            "MAR": {
+              "total": 160253.5,
+              "percentual": 96.65
+            },
+            "ABR": {
+              "total": 165767.05,
+              "percentual": 99.98
+            },
+            "MAI": {
+              "total": 160245.54,
+              "percentual": 96.65
+            },
+            "JUN": {
+              "total": 155270.1,
+              "percentual": 93.65
+            },
+            "JUL": {
+              "total": 164967.87,
+              "percentual": 99.49
+            }
+          }
+        },
+        "relatadas": 2,
+        "atualizado_em": "22/12/2026 06:23",
+        "fonte_oficial": "https://www.camara.leg.br/deputados/204379",
+        "subpaginas_oficiais": {
+          "remuneracao": "https://www.camara.leg.br/deputados/204379/remuneracao",
+          "verba_gabinete": "https://www.camara.leg.br/deputados/204379/verba-gabinete",
+          "pessoal_gabinete": "https://www.camara.leg.br/deputados/204379/pessoal-gabinete",
+          "presenca_plenario": "https://www.camara.leg.br/deputados/204379/presenca-plenario"
+        }
+      },
+      "ceap_percentil": 90.0
+    },
+    "220714": {
+      "nome": "Adail Filho",
+      "partido": "REPUBLICANOS",
+      "uf": "AM",
+      "ceap_por_ano": [
+        {
+          "ano": 2026,
+          "total": 327685.6,
+          "soma_valor_liquido_api_diagnostico": -300068.58,
+          "documentos": 195,
+          "por_categoria": {
+            "LOCAÇÃO OU FRETAMENTO DE AERONAVES": 215500.0,
+            "LOCAÇÃO OU FRETAMENTO DE VEÍCULOS AUTOMOTORES": 66000.0,
+            "COMBUSTÍVEIS E LUBRIFICANTES.": 31100.72,
+            "PASSAGEM AÉREA - SIGEPA": 13808.51,
+            "TELEFONIA": 1276.37
+          },
+          "por_mes": {
+            "1": 10245.48,
+            "10": 7962.81,
+            "11": 8320.38,
+            "12": 1050.0,
+            "2": 9095.24,
+            "3": 77262.6,
+            "4": 12301.65,
+            "5": 157897.05,
+            "6": 12938.03,
+            "7": 14463.8,
+            "8": 8011.68,
+            "9": 8136.88
+          },
+          "fonte_oficial": "https://www.camara.leg.br/cotas/Ano-2026.csv.zip"
+        }
+      ],
+      "ceap_total_periodo": 327685.6,
+      "producao_por_ano": {
+        "2026": {
+          "merito_autoria": 0,
+          "merito_coautoria": 0,
+          "merito_por_situacao": {},
+          "outras_por_tipo": {
+            "RIC": 3,
+            "EMC": 3,
+            "REQ": 1
+          }
+        }
+      },
+      "pagina_oficial": {
+        "presenca_plenario": {
+          "status": "ok",
+          "presencas_dias": 97,
+          "faltas_justificadas_dias": 0,
+          "faltas_nao_justificadas_dias": 1
+        },
+        "salario_mensal_bruto": 46366.19,
+        "imovel_funcional": {
+          "faz_uso": true,
+          "desde": "10/02/2023",
+          "texto_oficial": null
+        },
+        "auxilio_moradia": {
+          "recebe": false,
+          "valor_mensal": null,
+          "texto_oficial": "Não recebe o auxílio"
+        },
+        "pessoal_gabinete": {
+          "pessoas_no_ano": 53,
+          "ativas_atualmente": 25
+        },
+        "verba_gabinete": {
+          "gasto_total_ano": 1093687.85,
+          "percentual_gasto": 98.69,
+          "nao_utilizado": 14504.68,
+          "percentual_nao_utilizado": 1.31,
+          "gasto_mensal": {
+            "JAN": {
+              "total": 132970.54,
+              "percentual": 99.85
+            },
+            "FEV": {
+              "total": 138816.32,
+              "percentual": 95.09
+            },
+            "MAR": {
+              "total": 161807.06,
+              "percentual": 97.59
+            },
+            "ABR": {
+              "total": 165247.37,
+              "percentual": 99.66
+            },
+            "MAI": {
+              "total": 165091.12,
+              "percentual": 99.57
+            },
+            "JUN": {
+              "total": 165294.79,
+              "percentual": 99.69
+            },
+            "JUL": {
+              "total": 164460.65,
+              "percentual": 99.19
+            }
+          }
+        },
+        "relatadas": 0,
+        "atualizado_em": "22/12/2026 06:00",
+        "fonte_oficial": "https://www.camara.leg.br/deputados/220714",
+        "subpaginas_oficiais": {
+          "remuneracao": "https://www.camara.leg.br/deputados/220714/remuneracao",
+          "verba_gabinete": "https://www.camara.leg.br/deputados/220714/verba-gabinete",
+          "pessoal_gabinete": "https://www.camara.leg.br/deputados/220714/pessoal-gabinete",
+          "presenca_plenario": "https://www.camara.leg.br/deputados/220714/presenca-plenario"
+        }
+      },
+      "ceap_percentil": 30.0
+    },
+    "221328": {
+      "nome": "Adilson Barroso",
+      "partido": "PL",
+      "uf": "SP",
+      "ceap_por_ano": [
+        {
+          "ano": 2026,
+          "total": 470430.04,
+          "soma_valor_liquido_api_diagnostico": -344127.02,
+          "documentos": 407,
+          "por_categoria": {
+            "LOCAÇÃO OU FRETAMENTO DE VEÍCULOS AUTOMOTORES": 171286.5,
+            "DIVULGAÇÃO DA ATIVIDADE PARLAMENTAR.": 112100.0,
+            "PASSAGEM AÉREA - SIGEPA": 63151.51,
+            "MANUTENÇÃO DE ESCRITÓRIO DE APOIO À ATIVIDADE PARLAMENTAR": 51154.4,
+            "COMBUSTÍVEIS E LUBRIFICANTES.": 47780.8,
+            "FORNECIMENTO DE ALIMENTAÇÃO DO PARLAMENTAR": 9705.11,
+            "SERVIÇO DE TÁXI, PEDÁGIO E ESTACIONAMENTO": 8856.03,
+            "HOSPEDAGEM ,EXCETO DO PARLAMENTAR NO DISTRITO FEDERAL.": 3258.0,
+            "TELEFONIA": 2698.79,
+            "SERVIÇOS POSTAIS": 438.9
+          },
+          "por_mes": {
+            "1": 42284.95,
+            "10": 50861.04,
+            "11": 44566.48,
+            "12": 4256.62,
+            "2": 37512.21,
+            "3": 48783.0,
+            "4": 42404.51,
+            "5": 51778.12,
+            "6": 38609.21,
+            "7": 45542.54,
+            "8": 41324.24,
+            "9": 22507.12
+          },
+          "fonte_oficial": "https://www.camara.leg.br/cotas/Ano-2026.csv.zip"
+        }
+      ],
+      "ceap_total_periodo": 470430.04,
+      "producao_por_ano": {
+        "2026": {
+          "merito_autoria": 4,
+          "merito_coautoria": 2,
+          "merito_por_situacao": {},
+          "outras_por_tipo": {
+            "REQ": 7,
+            "REC": 2,
+            "EMC": 2,
+            "RCP": 1,
+            "RPD": 2,
+            "INC": 1,
+            "EMP": 1
+          }
+        }
+      },
+      "pagina_oficial": {
+        "presenca_plenario": {
+          "status": "ok",
+          "presencas_dias": 95,
+          "faltas_justificadas_dias": 0,
+          "faltas_nao_justificadas_dias": 3
+        },
+        "salario_mensal_bruto": 46366.19,
+        "imovel_funcional": {
+          "faz_uso": true,
+          "desde": "20/08/2025",
+          "texto_oficial": null
+        },
+        "auxilio_moradia": {
+          "recebe": false,
+          "valor_mensal": null,
+          "texto_oficial": "Não recebe o auxílio"
+        },
+        "pessoal_gabinete": {
+          "pessoas_no_ano": 26,
+          "ativas_atualmente": 17
+        },
+        "verba_gabinete": {
+          "gasto_total_ano": 1050138.62,
+          "percentual_gasto": 94.76,
+          "nao_utilizado": 58053.91,
+          "percentual_nao_utilizado": 5.24,
+          "gasto_mensal": {
+            "JAN": {
+              "total": 126115.31,
+              "percentual": 94.7
+            },
+            "FEV": {
+              "total": 133130.51,
+              "percentual": 91.19
+            },
+            "MAR": {
+              "total": 152347.63,
+              "percentual": 91.88
+            },
+            "ABR": {
+              "total": 155384.91,
+              "percentual": 93.71
+            },
+            "MAI": {
+              "total": 160492.31,
+              "percentual": 96.8
+            },
+            "JUN": {
+              "total": 163463.41,
+              "percentual": 98.59
+            },
+            "JUL": {
+              "total": 159204.54,
+              "percentual": 96.02
+            }
+          }
+        },
+        "relatadas": 0,
+        "atualizado_em": "22/12/2026 06:00",
+        "fonte_oficial": "https://www.camara.leg.br/deputados/221328",
+        "subpaginas_oficiais": {
+          "remuneracao": "https://www.camara.leg.br/deputados/221328/remuneracao",
+          "verba_gabinete": "https://www.camara.leg.br/deputados/221328/verba-gabinete",
+          "pessoal_gabinete": "https://www.camara.leg.br/deputados/221328/pessoal-gabinete",
+          "presenca_plenario": "https://www.camara.leg.br/deputados/221328/presenca-plenario"
+        }
+      },
+      "ceap_percentil": 70.0
+    },
+    "204560": {
+      "nome": "Adolfo Viana",
+      "partido": "PSDB",
+      "uf": "BA",
+      "ceap_por_ano": [
+        {
+          "ano": 2026,
+          "total": 444878.55,
+          "soma_valor_liquido_api_diagnostico": -204612.51,
+          "documentos": 240,
+          "por_categoria": {
+            "LOCAÇÃO OU FRETAMENTO DE VEÍCULOS AUTOMOTORES": 127500.0,
+            "PASSAGEM AÉREA - SIGEPA": 120133.02,
+            "MANUTENÇÃO DE ESCRITÓRIO DE APOIO À ATIVIDADE PARLAMENTAR": 115522.54,
+            "DIVULGAÇÃO DA ATIVIDADE PARLAMENTAR.": 52500.0,
+            "TELEFONIA": 16135.93,
+            "COMBUSTÍVEIS E LUBRIFICANTES.": 13087.06
+          },
+          "por_mes": {
+            "1": 40274.5,
+            "10": 28605.64,
+            "11": 29299.59,
+            "12": 10426.31,
+            "2": 48221.1,
+            "3": 59864.76,
+            "4": 49693.64,
+            "5": 71524.93,
+            "6": 32266.91,
+            "7": 36366.92,
+            "8": 25540.26,
+            "9": 12793.99
+          },
+          "fonte_oficial": "https://www.camara.leg.br/cotas/Ano-2026.csv.zip"
+        }
+      ],
+      "ceap_total_periodo": 444878.55,
+      "producao_por_ano": {
+        "2026": {
+          "merito_autoria": 1,
+          "merito_coautoria": 1,
+          "merito_por_situacao": {},
+          "outras_por_tipo": {
+            "REQ": 130,
+            "EMP": 18,
+            "DOC": 52,
+            "RPD": 2,
+            "EMC": 1,
+            "INA": 1
+          }
+        }
+      },
+      "pagina_oficial": {
+        "presenca_plenario": {
+          "status": "ok",
+          "presencas_dias": 63,
+          "faltas_justificadas_dias": 30,
+          "faltas_nao_justificadas_dias": 5
+        },
+        "salario_mensal_bruto": 46366.19,
+        "imovel_funcional": {
+          "faz_uso": true,
+          "desde": "22/03/2019",
+          "texto_oficial": null
+        },
+        "auxilio_moradia": {
+          "recebe": false,
+          "valor_mensal": null,
+          "texto_oficial": "Não recebe o auxílio"
+        },
+        "pessoal_gabinete": {
+          "pessoas_no_ano": 21,
+          "ativas_atualmente": 21
+        },
+        "verba_gabinete": {
+          "gasto_total_ano": 1080943.34,
+          "percentual_gasto": 97.54,
+          "nao_utilizado": 27249.19,
+          "percentual_nao_utilizado": 2.46,
+          "gasto_mensal": {
+            "JAN": {
+              "total": 133050.18,
+              "percentual": 99.91
+            },
+            "FEV": {
+              "total": 137336.36,
+              "percentual": 94.07
+            },
+            "MAR": {
+              "total": 148686.71,
+              "percentual": 89.68
+            },
+            "ABR": {
+              "total": 164467.39,
+              "percentual": 99.19
+            },
+            "MAI": {
+              "total": 165800.9,
+              "percentual": 100.0
+            },
+            "JUN": {
+              "total": 165800.9,
+              "percentual": 100.0
+            },
+            "JUL": {
+              "total": 165800.9,
+              "percentual": 100.0
+            }
+          }
+        },
+        "relatadas": 0,
+        "atualizado_em": "22/12/2026 06:00",
+        "fonte_oficial": "https://www.camara.leg.br/deputados/204560",
+        "subpaginas_oficiais": {
+          "remuneracao": "https://www.camara.leg.br/deputados/204560/remuneracao",
+          "verba_gabinete": "https://www.camara.leg.br/deputados/204560/verba-gabinete",
+          "pessoal_gabinete": "https://www.camara.leg.br/deputados/204560/pessoal-gabinete",
+          "presenca_plenario": "https://www.camara.leg.br/deputados/204560/presenca-plenario"
+        }
+      },
+      "ceap_percentil": 50.0
+    }
+  }
+}

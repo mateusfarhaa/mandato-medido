@@ -1,0 +1,58 @@
+name: Coleta oficial — Mandato Medido
+
+# Coleta completa dos deputados federais, só de fontes oficiais do
+# governo brasileiro. Roda no GitHub (fora de ambientes que bloqueiam
+# o domínio da Câmara) e commita os JSONs resultantes em ingestao/dados.
+on:
+  schedule:
+    - cron: "0 9 * * *" # todo dia, 06h de Brasília (UTC-3)
+  workflow_dispatch:
+    inputs:
+      anos:
+        description: "Anos a coletar (separados por espaço)"
+        default: "2023 2024 2025 2026"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: coleta-oficial
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Testes da ingestão
+        working-directory: ingestao
+        run: python3 -m unittest discover -s tests
+      - name: Coletar dados oficiais da Câmara (todos os deputados)
+        working-directory: ingestao
+        run: |
+          ANOS="${{ github.event.inputs.anos }}"
+          if [ -z "$ANOS" ]; then ANOS="$(date +%Y)"; fi
+          echo "Coletando anos: $ANOS"
+          python3 ingest.py --legislatura 57 --anos $ANOS
+      - name: Guardar snapshot bruto como artefato (auditoria)
+        uses: actions/upload-artifact@v4
+        with:
+          name: snapshot-bruto-oficial
+          path: ingestao/dados/brutos
+          retention-days: 30
+      - name: Commitar dados coletados
+        run: |
+          git config user.name "mandato-medido-bot"
+          git config user.email "bot@mandato-medido.local"
+          git add ingestao/dados/deputados.json ingestao/dados/metricas.json ingestao/dados/coleta.json
+          if git diff --cached --quiet; then
+            echo "Sem mudanças nos dados."
+          else
+            git commit -m "coleta oficial $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi

@@ -1,0 +1,540 @@
+#!/usr/bin/env python3
+"""
+Mandato Medido — ingestão de dados oficiais da Câmara dos Deputados.
+
+Regra de ouro: só fonte oficial do governo brasileiro. Este script baixa
+direto da API de Dados Abertos e dos arquivos oficiais da Câmara, guarda o
+snapshot bruto de cada resposta (com URL de origem, data/hora da coleta e
+SHA-256) e só então transforma em métricas. Nenhum agregador de terceiros.
+
+Uso (fora de ambientes que bloqueiam o domínio da Câmara):
+    python3 ingest.py --legislatura 57 --anos 2023 2024 2025 2026
+    python3 ingest.py --legislatura 57 --anos 2026 --amostra 5   # teste rápido
+    python3 ingest.py --so-cadastro                              # só deputados
+
+Saída (pasta dados/ por padrão):
+    dados/brutos/<coleta>/...        snapshots oficiais, intocados
+    dados/brutos/<coleta>/manifesto.json
+    dados/deputados.json             cadastro normalizado
+    dados/metricas.json              CEAP e produção agregadas por deputado
+    dados/coleta.json                resumo da coleta (fontes, datas, contagens)
+
+Somente biblioteca padrão do Python 3.10+.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import io
+import json
+import re
+import sys
+import time
+import unicodedata
+import urllib.error
+import urllib.parse
+import urllib.request
+import zipfile
+from collections import Counter, defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+
+API = "https://dadosabertos.camara.leg.br/api/v2"
+ARQUIVOS = "https://dadosabertos.camara.leg.br/arquivos"
+SITE = "https://www.camara.leg.br"
+USER_AGENT = "MandatoMedido/0.1 (observabilidade parlamentar; dados abertos oficiais)"
+
+# Tipos que podem virar norma: entram no número principal de produção.
+TIPOS_MERITO = {"PL", "PLP", "PEC", "PDL", "PDC", "PRC", "PLV", "MPV"}
+
+
+# --------------------------------------------------------------------------
+# Coleta com snapshot
+# --------------------------------------------------------------------------
+
+class Coletor:
+    """Baixa URLs oficiais e grava cada resposta bruta com manifesto."""
+
+    def __init__(self, pasta_brutos: Path, pausa: float = 0.15):
+        self.pasta = pasta_brutos
+        self.pasta.mkdir(parents=True, exist_ok=True)
+        self.pausa = pausa
+        self.manifesto: list[dict] = []
+
+    def baixar(self, url: str, nome: str, tentativas: int = 4) -> bytes:
+        destino = self.pasta / nome
+        if destino.exists():  # retomada: não baixa de novo o que já tem
+            dados = destino.read_bytes()
+            self._registrar(url, nome, dados, reutilizado=True)
+            return dados
+        erro = None
+        for tentativa in range(tentativas):
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+                with urllib.request.urlopen(req, timeout=60) as resp:
+                    dados = resp.read()
+                destino.parent.mkdir(parents=True, exist_ok=True)
+                destino.write_bytes(dados)
+                self._registrar(url, nome, dados)
+                time.sleep(self.pausa)
+                return dados
+            except (urllib.error.URLError, TimeoutError) as exc:  # rede/servidor
+                erro = exc
+                time.sleep(2 ** tentativa)
+        raise RuntimeError(f"falha ao baixar fonte oficial {url}: {erro}")
+
+    def _registrar(self, url: str, nome: str, dados: bytes, reutilizado: bool = False):
+        self.manifesto.append({
+            "url_oficial": url,
+            "arquivo": nome,
+            "bytes": len(dados),
+            "sha256": hashlib.sha256(dados).hexdigest(),
+            "coletado_em": datetime.now(timezone.utc).isoformat(),
+            "reutilizado_do_snapshot": reutilizado,
+        })
+
+    def baixar_json_paginado(self, url: str, nome_base: str) -> list[dict]:
+        """Segue os links 'next' da API e devolve todos os itens de 'dados'."""
+        itens: list[dict] = []
+        pagina = 1
+        proxima: str | None = url
+        while proxima:
+            bruto = self.baixar(proxima, f"{nome_base}-p{pagina}.json")
+            payload = json.loads(bruto.decode("utf-8"))
+            itens.extend(payload.get("dados", []))
+            proxima = next(
+                (l["href"] for l in payload.get("links", []) if l.get("rel") == "next"),
+                None,
+            )
+            pagina += 1
+        return itens
+
+    def gravar_manifesto(self):
+        (self.pasta / "manifesto.json").write_text(
+            json.dumps(self.manifesto, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+
+
+# --------------------------------------------------------------------------
+# Normalização (defensiva: a fonte oficial muda de coluna sem avisar)
+# --------------------------------------------------------------------------
+
+def _chave(texto: str) -> str:
+    sem_acento = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]", "", sem_acento.lower())
+
+
+def campo(registro: dict, *nomes: str, padrao=None):
+    """Busca um campo por vários nomes possíveis, ignorando acento/caixa."""
+    indice = {_chave(k): v for k, v in registro.items()}
+    for nome in nomes:
+        valor = indice.get(_chave(nome))
+        if valor not in (None, ""):
+            return valor
+    return padrao
+
+
+def numero(valor) -> float:
+    if valor in (None, ""):
+        return 0.0
+    if isinstance(valor, (int, float)):
+        return float(valor)
+    texto = str(valor).strip().replace("R$", "").strip()
+    if "," in texto:  # formato brasileiro 1.234,56
+        texto = texto.replace(".", "").replace(",", ".")
+    try:
+        return float(texto)
+    except ValueError:
+        return 0.0
+
+
+def ler_csv_oficial(bruto: bytes) -> list[dict]:
+    texto = bruto.decode("utf-8-sig", errors="replace")
+    amostra = texto[:4096]
+    delimitador = ";" if amostra.count(";") >= amostra.count(",") else ","
+    return list(csv.DictReader(io.StringIO(texto), delimiter=delimitador))
+
+
+# --------------------------------------------------------------------------
+# Fontes oficiais
+# --------------------------------------------------------------------------
+
+def coletar_deputados(coletor: Coletor, legislatura: int) -> list[dict]:
+    url = (f"{API}/deputados?idLegislatura={legislatura}&itens=100"
+           f"&ordem=ASC&ordenarPor=nome")
+    brutos = coletor.baixar_json_paginado(url, "deputados")
+    deputados = []
+    vistos = set()
+    for d in brutos:
+        # A API pode repetir o mesmo deputado (ex.: titular e suplente em
+        # períodos distintos da legislatura). Um registro por id.
+        if campo(d, "id") in vistos:
+            continue
+        vistos.add(campo(d, "id"))
+        deputados.append({
+            "id": campo(d, "id"),
+            "nome": campo(d, "nome"),
+            "partido": campo(d, "siglaPartido"),
+            "uf": campo(d, "siglaUf"),
+            "legislatura": campo(d, "idLegislatura", padrao=legislatura),
+            "foto_oficial": campo(d, "urlFoto"),
+            "email": campo(d, "email"),
+            "fonte_oficial": campo(d, "uri", padrao=url),
+        })
+    return deputados
+
+
+def valor_gasto(item: dict) -> float:
+    """
+    Custo real de uma despesa da CEAP: valorDocumento - valorGlosa.
+
+    Não somamos o valorLiquido da API: em 2026 ela publica esse campo com
+    o sinal trocado em boa parte das despesas (nota de R$ 589 sem glosa
+    sai como -589), o que gera totais negativos. O sinal correto vem do
+    documento — que só é negativo de verdade em compensação/estorno, e
+    esse caso continua negativo aqui. O valorLiquido bruto fica no
+    snapshot para auditoria e é somado à parte como diagnóstico.
+    """
+    documento = campo(item, "valorDocumento")
+    if documento is None:
+        return abs(numero(campo(item, "valorLiquido")))
+    return numero(documento) - numero(campo(item, "valorGlosa"))
+
+
+def coletar_ceap(coletor: Coletor, deputado_id, ano: int, legislatura: int) -> dict:
+    """Despesas da CEAP de um deputado num ano, agregadas por categoria/mês."""
+    # idLegislatura é obrigatório na prática: sem ele, a API responde
+    # 200 com dados vazio para todo deputado (falso-zero sistemático).
+    url = (f"{API}/deputados/{deputado_id}/despesas?idLegislatura={legislatura}"
+           f"&ano={ano}&itens=100&ordem=ASC&ordenarPor=mes")
+    itens = coletor.baixar_json_paginado(url, f"ceap/{deputado_id}-{ano}")
+    por_categoria: Counter = Counter()
+    por_mes: Counter = Counter()
+    total = 0.0
+    soma_liquido_api = 0.0
+    for item in itens:
+        valor = valor_gasto(item)
+        total += valor
+        soma_liquido_api += numero(campo(item, "valorLiquido"))
+        por_categoria[str(campo(item, "tipoDespesa", padrao="sem categoria"))] += valor
+        por_mes[str(campo(item, "mes", padrao="?"))] += valor
+    return {
+        "ano": ano,
+        "total": round(total, 2),
+        "soma_valor_liquido_api_diagnostico": round(soma_liquido_api, 2),
+        "documentos": len(itens),
+        "por_categoria": {k: round(v, 2) for k, v in por_categoria.most_common()},
+        "por_mes": {k: round(por_mes[k], 2) for k in sorted(por_mes)},
+        "fonte_oficial": url,
+    }
+
+
+def coletar_ceap_lote(coletor: Coletor, ano: int) -> dict:
+    """
+    CEAP de todos os deputados num download só: arquivo anual oficial
+    camara.leg.br/cotas/Ano-{ano}.csv.zip (atualizado diariamente).
+    Linhas sem ideCadastro são de lideranças/órgãos e ficam fora.
+    Custo = vlrDocumento - vlrGlosa, como na API.
+    """
+    url = f"{SITE}/cotas/Ano-{ano}.csv.zip"
+    bruto = coletor.baixar(url, f"ceap/Ano-{ano}.csv.zip")
+    with zipfile.ZipFile(io.BytesIO(bruto)) as z:
+        nome_csv = next(n for n in z.namelist() if n.lower().endswith(".csv"))
+        conteudo = z.read(nome_csv)
+    por_dep: dict[str, dict] = {}
+    for item in ler_csv_oficial(conteudo):
+        dep = campo(item, "ideCadastro")
+        if not dep:
+            continue
+        registro = por_dep.setdefault(str(dep), {
+            "ano": ano, "total": 0.0, "soma_valor_liquido_api_diagnostico": 0.0,
+            "documentos": 0, "por_categoria": Counter(), "por_mes": Counter(),
+            "fonte_oficial": url,
+        })
+        valor = numero(campo(item, "vlrDocumento")) - numero(campo(item, "vlrGlosa"))
+        registro["total"] += valor
+        registro["soma_valor_liquido_api_diagnostico"] += numero(campo(item, "vlrLiquido"))
+        registro["documentos"] += 1
+        registro["por_categoria"][str(campo(item, "txtDescricao", padrao="sem categoria"))] += valor
+        registro["por_mes"][str(campo(item, "numMes", padrao="?"))] += valor
+    for registro in por_dep.values():
+        registro["total"] = round(registro["total"], 2)
+        registro["soma_valor_liquido_api_diagnostico"] = round(
+            registro["soma_valor_liquido_api_diagnostico"], 2)
+        registro["por_categoria"] = {k: round(v, 2) for k, v in
+                                     registro["por_categoria"].most_common()}
+        registro["por_mes"] = {k: round(registro["por_mes"][k], 2)
+                               for k in sorted(registro["por_mes"])}
+    return por_dep
+
+
+def coletar_producao(coletor: Coletor, ano: int) -> dict:
+    """
+    Proposições e autores do ano, dos arquivos oficiais em lote.
+    Devolve contagens por deputado: mérito (autoria/coautoria) e demais tipos.
+    """
+    bruto_prop = coletor.baixar(
+        f"{ARQUIVOS}/proposicoes/csv/proposicoes-{ano}.csv", f"proposicoes-{ano}.csv")
+    bruto_aut = coletor.baixar(
+        f"{ARQUIVOS}/proposicoesAutores/csv/proposicoesAutores-{ano}.csv",
+        f"proposicoesAutores-{ano}.csv")
+
+    proposicoes = {}
+    for p in ler_csv_oficial(bruto_prop):
+        pid = str(campo(p, "id", padrao=""))
+        if pid:
+            proposicoes[pid] = {
+                "tipo": str(campo(p, "siglaTipo", padrao="")).upper(),
+                "situacao": campo(p, "statusProposicao_descricaoSituacao",
+                                  "descricaoSituacao", "situacao", padrao=""),
+            }
+
+    por_deputado: dict[str, dict] = defaultdict(lambda: {
+        "merito_autoria": 0, "merito_coautoria": 0,
+        "merito_por_situacao": Counter(), "outras_por_tipo": Counter(),
+    })
+    for a in ler_csv_oficial(bruto_aut):
+        pid = str(campo(a, "idProposicao", "id_proposicao", padrao=""))
+        dep = campo(a, "idDeputadoAutor", "id_deputado", "idAutor")
+        prop = proposicoes.get(pid)
+        if not dep or not prop:
+            continue
+        registro = por_deputado[str(dep)]
+        proponente = str(campo(a, "proponente", padrao="")).lower() in ("1", "true", "sim")
+        if prop["tipo"] in TIPOS_MERITO:
+            registro["merito_autoria" if proponente else "merito_coautoria"] += 1
+            if prop["situacao"]:
+                registro["merito_por_situacao"][str(prop["situacao"])] += 1
+        else:
+            registro["outras_por_tipo"][prop["tipo"] or "?"] += 1
+
+    return {
+        dep: {**r,
+              "merito_por_situacao": dict(r["merito_por_situacao"]),
+              "outras_por_tipo": dict(r["outras_por_tipo"])}
+        for dep, r in por_deputado.items()
+    }
+
+
+def _texto_limpo(html: str) -> str:
+    texto = re.sub(r"<script.*?</script>|<style.*?</style>", " ", html,
+                   flags=re.IGNORECASE | re.DOTALL)
+    texto = re.sub(r"<[^>]+>", " ", texto)
+    texto = texto.replace("&nbsp;", " ").replace("&rarr;", " ")
+    return re.sub(r"\s+", " ", texto)
+
+
+def _reais(texto: str):
+    return numero(texto) if texto else None
+
+
+def analisar_pagina_deputado(html: str) -> dict:
+    """
+    Extrai da página oficial do deputado (estrutura revelada pela sonda em
+    2026-12-23): presença em plenário, salário bruto, imóvel funcional,
+    auxílio-moradia, pessoal e verba de gabinete (total e mensal).
+    Campo não encontrado sai None — nunca estimado.
+    """
+    texto = _texto_limpo(html)
+
+    def buscar(padrao, grupo=1):
+        m = re.search(padrao, texto, re.IGNORECASE)
+        return m.group(grupo) if m else None
+
+    presencas = buscar(r"Presen[çc]a em Plen[áa]rio.*?Presen[çc]as na C[âa]mara\s+(\d+)\s+dias")
+    just = buscar(r"Presen[çc]a em Plen[áa]rio.*?Aus[êe]ncias justificadas\s+(\d+)\s+dias")
+    nao_just = buscar(r"Presen[çc]a em Plen[áa]rio.*?Aus[êe]ncias n[ãa]o justificadas\s+(\d+)\s+dias")
+
+    salario = buscar(r"Sal[áa]rio mensal bruto\s*\??\s*R\$\s*([\d.]+,\d{2})")
+    imovel_desde = buscar(r"Im[óo]vel funcional\s*\??\s*Faz uso desde\s+(\d{2}/\d{2}/\d{4})")
+    imovel_texto = buscar(r"Im[óo]vel funcional\s*\??\s*([^A]{0,60}?)(?=Aux[íi]lio-moradia)")
+    auxilio_texto = buscar(r"Aux[íi]lio-moradia\s*\??\s*(.{0,60}?)(?=Viagens em miss[ãa]o|Passaporte|Informa[çc][õo]es de recursos)")
+    auxilio_valor = None
+    if auxilio_texto:
+        m = re.search(r"R\$\s*([\d.]+,\d{2})", auxilio_texto)
+        auxilio_valor = _reais(m.group(1)) if m else None
+    pessoal = re.search(r"Pessoal de gabinete\s*\??\s*(\d+)\s+pessoas neste ano, sendo\s+(\d+)\s+ativas",
+                        texto, re.IGNORECASE)
+
+    verba = {}
+    m = re.search(r"Verba de gabinete Total \(R\$\) Percentual Gasto\s+([\d.]+,\d{2})\s+([\d.]+)%\s+"
+                  r"N[ãa]o utilizado\s+([\d.]+,\d{2})\s+([\d.]+)%", texto, re.IGNORECASE)
+    if m:
+        verba = {
+            "gasto_total_ano": _reais(m.group(1)),
+            "percentual_gasto": numero(m.group(2)),
+            "nao_utilizado": _reais(m.group(3)),
+            "percentual_nao_utilizado": numero(m.group(4)),
+        }
+        mensal = {}
+        trecho = texto[m.end():m.end() + 1200]
+        for mes, valor, pct in re.findall(
+                r"\b(JAN|FEV|MAR|ABR|MAI|JUN|JUL|AGO|SET|OUT|NOV|DEZ)\s+([\d.]+,\d{2})\s+([\d.]+)%",
+                trecho):
+            mensal[mes] = {"total": _reais(valor), "percentual": numero(pct)}
+        verba["gasto_mensal"] = mensal
+
+    return {
+        "presenca_plenario": {
+            "status": "ok" if None not in (presencas, just, nao_just)
+                      else "nao_localizado_na_pagina_oficial",
+            "presencas_dias": int(presencas) if presencas else None,
+            "faltas_justificadas_dias": int(just) if just else None,
+            "faltas_nao_justificadas_dias": int(nao_just) if nao_just else None,
+        },
+        "salario_mensal_bruto": _reais(salario),
+        "imovel_funcional": {
+            "faz_uso": bool(imovel_desde),
+            "desde": imovel_desde,
+            "texto_oficial": (imovel_texto or "").strip() or None,
+        },
+        "auxilio_moradia": {
+            "recebe": bool(auxilio_valor) or bool(
+                auxilio_texto and "não recebe" not in auxilio_texto.lower()
+                and "nao recebe" not in auxilio_texto.lower()),
+            "valor_mensal": auxilio_valor,
+            "texto_oficial": (auxilio_texto or "").strip() or None,
+        },
+        "pessoal_gabinete": {
+            "pessoas_no_ano": int(pessoal.group(1)) if pessoal else None,
+            "ativas_atualmente": int(pessoal.group(2)) if pessoal else None,
+        },
+        "verba_gabinete": verba or None,
+        "relatadas": (int(buscar(r"relatadas Sobre Relatadas\s*\??\s*(\d+)"))
+                      if buscar(r"relatadas Sobre Relatadas\s*\??\s*(\d+)") else None),
+        "atualizado_em": buscar(r"Informa[çc][õo]es de recursos atualizadas em\s+([\d/]+\s+[\d:]+)"),
+    }
+
+
+def coletar_pagina_oficial(coletor: Coletor, deputado_id) -> dict:
+    """
+    Página oficial do deputado: presença, salário, moradia e gabinete.
+    O HTML bruto fica no snapshot para auditoria e correção do parser.
+    Subpáginas oficiais de detalhe (remuneração, verba, pessoal, presença
+    por ano) ficam registradas para a coleta histórica.
+    """
+    url = f"{SITE}/deputados/{deputado_id}"
+    html = coletor.baixar(url, f"pagina-deputado/{deputado_id}.html").decode("utf-8", "replace")
+    dados = analisar_pagina_deputado(html)
+    dados["fonte_oficial"] = url
+    dados["subpaginas_oficiais"] = {
+        "remuneracao": f"{url}/remuneracao",
+        "verba_gabinete": f"{url}/verba-gabinete",
+        "pessoal_gabinete": f"{url}/pessoal-gabinete",
+        "presenca_plenario": f"{url}/presenca-plenario",
+    }
+    return dados
+
+
+# --------------------------------------------------------------------------
+# Agregação de referência (média, mediana, percentil)
+# --------------------------------------------------------------------------
+
+def referencia(valores: list[float]) -> dict:
+    ordenados = sorted(valores)
+    n = len(ordenados)
+    if not n:
+        return {"n": 0}
+    mediana = ordenados[n // 2] if n % 2 else (ordenados[n // 2 - 1] + ordenados[n // 2]) / 2
+    return {
+        "n": n,
+        "media": round(sum(ordenados) / n, 2),
+        "mediana": round(mediana, 2),
+        "minimo": ordenados[0],
+        "maximo": ordenados[-1],
+    }
+
+
+def percentil(valor: float, valores: list[float]) -> float:
+    if not valores:
+        return 0.0
+    abaixo = sum(1 for v in valores if v < valor)
+    iguais = sum(1 for v in valores if v == valor)
+    return round(100 * (abaixo + iguais / 2) / len(valores), 1)
+
+
+# --------------------------------------------------------------------------
+# Programa principal
+# --------------------------------------------------------------------------
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--legislatura", type=int, default=57)
+    parser.add_argument("--anos", type=int, nargs="+", default=[2026])
+    parser.add_argument("--amostra", type=int, default=0,
+                        help="limita a N deputados (teste rápido)")
+    parser.add_argument("--saida", default="dados")
+    parser.add_argument("--so-cadastro", action="store_true")
+    parser.add_argument("--sem-presenca", action="store_true",
+                        help="pula a página oficial do deputado (presença, salário, moradia, gabinete)")
+    args = parser.parse_args(argv)
+
+    saida = Path(args.saida)
+    carimbo = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    coletor = Coletor(saida / "brutos" / carimbo)
+
+    deputados = coletar_deputados(coletor, args.legislatura)
+    print(f"deputados coletados da API oficial: {len(deputados)}")
+    if args.amostra:
+        deputados = deputados[: args.amostra]
+    (saida / "deputados.json").parent.mkdir(parents=True, exist_ok=True)
+    (saida / "deputados.json").write_text(
+        json.dumps(deputados, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    metricas: dict[str, dict] = {}
+    if not args.so_cadastro:
+        producao_por_ano = {ano: coletar_producao(coletor, ano) for ano in args.anos}
+        ceap_por_ano = {ano: coletar_ceap_lote(coletor, ano) for ano in args.anos}
+        for dep in deputados:
+            dep_id = str(dep["id"])
+            ceap = [ceap_por_ano[ano].get(dep_id) or {
+                        "ano": ano, "total": 0.0, "documentos": 0,
+                        "por_categoria": {}, "por_mes": {},
+                        "fonte_oficial": f"{SITE}/cotas/Ano-{ano}.csv.zip"}
+                    for ano in args.anos]
+            producao = [producao_por_ano[ano].get(dep_id) for ano in args.anos]
+            pagina = (None if args.sem_presenca
+                      else coletar_pagina_oficial(coletor, dep["id"]))
+            metricas[dep_id] = {
+                "nome": dep["nome"], "partido": dep["partido"], "uf": dep["uf"],
+                "ceap_por_ano": ceap,
+                "ceap_total_periodo": round(sum(c["total"] for c in ceap), 2),
+                "producao_por_ano": dict(zip(map(str, args.anos), producao)),
+                "pagina_oficial": pagina,
+            }
+            total_fmt = (f"{metricas[dep_id]['ceap_total_periodo']:,.2f}"
+                         .replace(",", "X").replace(".", ",").replace("X", "."))
+            verba = ((pagina or {}).get("verba_gabinete") or {}).get("gasto_total_ano")
+            verba_fmt = ("não localizada" if verba is None else
+                         "R$ " + f"{verba:,.2f}".replace(",", "X")
+                         .replace(".", ",").replace("X", "."))
+            print(f"  {dep['nome']}: CEAP R$ {total_fmt} | gabinete {verba_fmt}")
+
+        totais = [m["ceap_total_periodo"] for m in metricas.values()]
+        for m in metricas.values():
+            m["ceap_percentil"] = percentil(m["ceap_total_periodo"], totais)
+        (saida / "metricas.json").write_text(json.dumps({
+            "legislatura": args.legislatura,
+            "anos": args.anos,
+            "referencia_ceap": referencia(totais),
+            "deputados": metricas,
+        }, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    coletor.gravar_manifesto()
+    (saida / "coleta.json").write_text(json.dumps({
+        "coletado_em": datetime.now(timezone.utc).isoformat(),
+        "legislatura": args.legislatura,
+        "anos": args.anos,
+        "deputados": len(deputados),
+        "arquivos_oficiais_baixados": len(coletor.manifesto),
+        "snapshot_bruto": str(coletor.pasta),
+        "regra": "somente fontes oficiais do governo brasileiro",
+    }, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"coleta concluída: {len(coletor.manifesto)} arquivos oficiais em {coletor.pasta}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
