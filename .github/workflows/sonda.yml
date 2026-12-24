@@ -8,6 +8,7 @@ jobs:
     steps:
       - name: Testar fontes que bloqueiam o ambiente local
         run: |
+          set +e
           for u in \
             "https://transparencia.al.go.leg.br/api/transparencia/verbas_indenizatorias/deputados" \
             "https://alegodigital.al.go.leg.br/api/publico/parlamentar/?pag=1&qtd=5" \
