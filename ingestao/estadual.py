@@ -248,6 +248,9 @@ def _linhas_xlsx(dados):
             valor = v.text if v is not None else ""
             if c.get("t") == "s" and valor:
                 valor = compartilhadas[int(valor)]
+            elif c.get("t") == "inlineStr":
+                valor = "".join(t.text or "" for t in c.iter(
+                    "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}t"))
             celulas[ref.group(1)] = valor or ""
         linhas.append(celulas)
     return linhas
@@ -326,8 +329,32 @@ def coletar_rj():
             "fonte": "API da Alerj (docigp.alerj.rj.gov.br)",
             "deputados": sorted(deputados, key=lambda d: d["nome"])}
 
+def coletar_ba():
+    somas = {}
+    for ano in ANOS:
+        linhas = _linhas_xlsx(baixar(
+            f"https://www.al.ba.gov.br/transparencia/verbas-idenizatorias-excel?ano={ano}"))
+        cab = next((i for i, l in enumerate(linhas)
+                    if "DEPUTADO" in " ".join(l.values()).upper()), None)
+        if cab is None:
+            raise ValueError(f"BA {ano}: cabeçalho não localizado")
+        colunas = {v.strip().upper(): k for k, v in linhas[cab].items()}
+        col_nome = next(k for v, k in colunas.items() if "DEPUTADO" in v)
+        col_valor = next(k for v, k in colunas.items() if "VALOR" in v)
+        for linha in linhas[cab + 1:]:
+            nome = (linha.get(col_nome) or "").strip()
+            if nome:
+                somas.setdefault(nome, {})
+                somas[nome][str(ano)] = somas[nome].get(str(ano), 0) + \
+                    _valor_br(linha.get(col_valor))
+    return _montar("BA", "Assembleia Legislativa da Bahia",
+                   "Verba indenizatória (reembolsos)",
+                   "Transparência da Alba (al.ba.gov.br)",
+                   somas, 55, 110, "https://www.al.ba.gov.br/deputados/legislatura-atual")
+
 COLETORES = {"MG": coletar_mg, "SP": coletar_sp, "SC": coletar_sc,
-             "CE": coletar_ce, "DF": coletar_df, "RJ": coletar_rj}
+             "CE": coletar_ce, "DF": coletar_df, "RJ": coletar_rj,
+             "BA": coletar_ba}
 
 def main():
     ap = argparse.ArgumentParser()
