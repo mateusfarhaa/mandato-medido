@@ -404,10 +404,31 @@ const seletorEsfera=ativa=>`<div class="esferas">
   <a href="#/estadual" class="${ativa==="estadual"?"ativa":""}">Deputados estaduais</a>
 </div>`;
 
+const ESTADOS_SEM_DADO={
+  AC:"a assembleia não publica a verba por deputado",
+  AL:"a assembleia não publica a verba por deputado",
+  AM:"a assembleia não publica a verba por deputado",
+  AP:"a assembleia não publica a verba por deputado",
+  ES:"a fonte oficial bloqueia o acesso da nossa coleta",
+  GO:"a fonte oficial bloqueia o acesso da nossa coleta",
+  MA:"só publica gasto agregado, sem separar por deputado",
+  MT:"paga a verba em lote, sem separar por deputado",
+  PA:"a assembleia não publica a verba por deputado",
+  PB:"a assembleia não publica a verba por deputado",
+  PE:"a assembleia não publica a verba por deputado",
+  PI:"só publica gasto agregado, sem separar por deputado",
+  PR:"a consulta oficial exige captcha, sem arquivo aberto",
+  RN:"a verba fica atrás de acesso restrito na API oficial",
+  RR:"em investigação: planilhas oficiais por deputado",
+  RS:"a fonte oficial bloqueia o acesso da nossa coleta",
+  SE:"a assembleia não publica a verba por deputado",
+  TO:"só publica PDF escaneado, sem texto pra ler",
+};
 async function telaEstadual(){
   evento("estadual");
   const dados=await carregarEstadual();
-  const ligados=Object.values(dados);
+  const ligados=Object.values(dados).sort((a,b)=>a.uf.localeCompare(b.uf));
+  const semDado=Object.keys(NOMES_UF).filter(uf=>!dados[uf]).sort();
   app.innerHTML=`${seletorEsfera("estadual")}
     <h1>Deputados estaduais, estado a estado</h1>
     <p class="sub">Cada assembleia publica do seu jeito. A gente liga um estado
@@ -422,8 +443,15 @@ async function telaEstadual(){
         <b>${fmtR$(mediana(e.deputados.map(d=>d.verba_total)))}</b> no mandato</p>
     </a>`).join("")}
     </div>
-    <p class="nota" style="margin-top:20px">Os outros estados entram um a um,
-    conforme a qualidade dos dados que cada assembleia publica.</p>`;
+    <h2 style="margin-top:32px">Estados sem número pra mostrar</h2>
+    <p class="sub">Não é falta de vontade: é o que cada assembleia publica.
+    Quando a fonte melhorar, o estado entra.</p>
+    <div class="grade">
+    ${semDado.map(uf=>`<div class="estado-card">
+      <h3>${NOMES_UF[uf]} <span class="nota">(${uf})</span></h3>
+      <p class="nota">${ESTADOS_SEM_DADO[uf]||"ainda não ligado"}</p>
+    </div>`).join("")}
+    </div>`;
 }
 
 async function telaEstado(uf){
