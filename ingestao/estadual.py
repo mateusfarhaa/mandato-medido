@@ -9,7 +9,7 @@ Estado que falhar ou vier fora do esperado fica de fora do arquivo
 (o site mostra "ainda não ligado"), nunca entra dado duvidoso.
 Uso: python3 estadual.py [--estados MG SP]
 """
-import argparse, json, sys, time, urllib.request
+import argparse, csv, io, json, re, sys, time, unicodedata, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -150,7 +150,142 @@ def coletar_sp():
             "fonte": "Dados Abertos da Alesp (al.sp.gov.br)",
             "deputados": sorted(deputados.values(), key=lambda d: d["nome"])}
 
-COLETORES = {"MG": coletar_mg, "SP": coletar_sp}
+# ---------------- SC / CE / DF (CSV oficial) ----------------
+def _valor_br(texto):
+    if not texto:
+        return 0.0
+    t = str(texto).strip().replace("R$", "").strip()
+    try:
+        return float(t.replace(".", "").replace(",", ".") if "," in t else t)
+    except ValueError:
+        return 0.0
+
+def _slug(nome):
+    s = unicodedata.normalize("NFKD", nome).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+def _montar(uf, casa, rotulo, fonte, somas, minimo, maximo, link):
+    if not (minimo <= len(somas) <= maximo):
+        raise ValueError(f"{uf}: {len(somas)} deputados, fora do esperado")
+    deputados = []
+    for nome, anos in sorted(somas.items()):
+        total = round(sum(anos.values()), 2)
+        if total <= 0:
+            continue
+        deputados.append({"id": _slug(nome), "nome": nome, "partido": None,
+                          "verba_ano": {a: round(v, 2) for a, v in sorted(anos.items())},
+                          "verba_total": total, "fonte": link})
+    if not deputados:
+        raise ValueError(f"{uf}: verbas vieram zeradas")
+    return {"uf": uf, "casa": casa, "rotulo_verba": rotulo,
+            "fonte": fonte, "deputados": deputados}
+
+def _somar_csv(somas, texto, col_nome, col_valor, ano):
+    linhas = texto.splitlines()
+    inicio = next((i for i, l in enumerate(linhas) if col_nome in l), 0)
+    leitor = csv.DictReader(io.StringIO("\n".join(linhas[inicio:])), delimiter=";")
+    for linha in leitor:
+        nome = (linha.get(col_nome) or "").strip()
+        if not nome:
+            continue
+        somas.setdefault(nome, {})
+        somas[nome][str(ano)] = somas[nome].get(str(ano), 0) + _valor_br(linha.get(col_valor))
+
+def coletar_sc():
+    somas = {}
+    for ano in ANOS:
+        texto = baixar(
+            f"https://transparencia.alesc.sc.gov.br/gabinetes-parlamentares/csv/{ano}"
+        ).decode("utf-8-sig", "replace")
+        _somar_csv(somas, texto, "Conta", "Valor", ano)
+    somas = {n: v for n, v in somas.items() if "Colegiado" not in n}
+    return _montar("SC", "Assembleia Legislativa de Santa Catarina",
+                   "Verba de gabinete (reembolsos)",
+                   "Transparência da Alesc (transparencia.alesc.sc.gov.br)",
+                   somas, 35, 90, "https://alesc.sc.gov.br/deputados/")
+
+def coletar_ce():
+    # A Alece recusa o UA padrão daqui (403); com UA de navegador responde.
+    global UA
+    original = UA
+    UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
+    try:
+        somas = {}
+        for ano in ANOS:
+            for mes in range(1, 13):
+                texto = baixar(
+                    "https://transparencia.al.ce.gov.br/despesas/"
+                    f"verba-desempenho-parlamentar/csv?mes={mes}&ano={ano}"
+                ).decode("utf-8-sig", "replace")
+                _somar_csv(somas, texto, "DEPUTADO", "VALOR", ano)
+    finally:
+        UA = original
+    return _montar("CE", "Assembleia Legislativa do Ceará",
+                   "Verba de desempenho parlamentar",
+                   "Transparência da Alece (transparencia.al.ce.gov.br)",
+                   somas, 40, 110, "https://www.al.ce.gov.br/deputados")
+
+def _linhas_xlsx(dados):
+    """Lê a primeira planilha de um XLSX só com a biblioteca padrão."""
+    import zipfile
+    z = zipfile.ZipFile(io.BytesIO(dados))
+    ns = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
+    compartilhadas = []
+    if "xl/sharedStrings.xml" in z.namelist():
+        raiz = ET.fromstring(z.read("xl/sharedStrings.xml"))
+        for si in raiz.findall("m:si", ns):
+            compartilhadas.append("".join(t.text or "" for t in si.iter(
+                "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}t")))
+    folha = ET.fromstring(z.read("xl/worksheets/sheet1.xml"))
+    linhas = []
+    for linha in folha.iter("{http://schemas.openxmlformats.org/spreadsheetml/2006/main}row"):
+        celulas = {}
+        for c in linha.findall("m:c", ns):
+            ref = re.match(r"([A-Z]+)", c.get("r") or "")
+            if not ref:
+                continue
+            v = c.find("m:v", ns)
+            valor = v.text if v is not None else ""
+            if c.get("t") == "s" and valor:
+                valor = compartilhadas[int(valor)]
+            celulas[ref.group(1)] = valor or ""
+        linhas.append(celulas)
+    return linhas
+
+def coletar_df():
+    # CKAN da CLDF: CSV na maioria dos anos, XLSX em 2025.
+    pacote = json.loads(baixar(
+        "https://dados.cl.df.gov.br/api/3/action/package_show?id=verbas-indenizatorias"))
+    recursos = {}
+    for r in pacote["result"]["resources"]:
+        nome = (r.get("name") or "") + (r.get("url") or "")
+        for ano in ANOS:
+            if str(ano) in nome and r["url"].lower().endswith((".csv", ".xlsx")):
+                recursos.setdefault(ano, r["url"])
+    somas = {}
+    for ano, url in sorted(recursos.items()):
+        if url.lower().endswith(".csv"):
+            texto = baixar(url).decode("utf-8-sig", "replace")
+            _somar_csv(somas, texto, "NOME_PARLAMENTAR", "VALOR_DESPESA", ano)
+        else:
+            linhas = _linhas_xlsx(baixar(url))
+            cab = {v.strip().upper(): k for k, v in linhas[0].items()}
+            col_nome = cab.get("NOME_PARLAMENTAR") or cab.get("NOME DO(A) DEPUTADO(A)", "A")
+            col_valor = cab.get("VALOR_DESPESA") or cab.get("VALOR", "H")
+            for linha in linhas[1:]:
+                nome = (linha.get(col_nome) or "").strip()
+                if nome:
+                    somas.setdefault(nome, {})
+                    somas[nome][str(ano)] = somas[nome].get(str(ano), 0) + \
+                        _valor_br(linha.get(col_valor))
+    somas = {re.sub(r"^Deputad[oa]\s+", "", n): v for n, v in somas.items()}
+    return _montar("DF", "Câmara Legislativa do Distrito Federal",
+                   "Verba indenizatória (reembolsos)",
+                   "Dados Abertos da CLDF (dados.cl.df.gov.br)",
+                   somas, 20, 35, "https://www.cl.df.gov.br/deputados")
+
+COLETORES = {"MG": coletar_mg, "SP": coletar_sp, "SC": coletar_sc,
+             "CE": coletar_ce, "DF": coletar_df}
 
 def main():
     ap = argparse.ArgumentParser()
