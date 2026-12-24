@@ -352,9 +352,45 @@ def coletar_ba():
                    "Transparência da Alba (al.ba.gov.br)",
                    somas, 55, 110, "https://www.al.ba.gov.br/deputados/legislatura-atual")
 
+def coletar_ro():
+    base = "https://transparencia.al.ro.leg.br/Deputados/VerbaIndenizatoria/"
+    pagina = baixar(base + "?categoria=&ano=2025&mes=6&gabinete=40").decode("utf-8", "replace")
+    trecho = pagina[pagina.find('id="gabinete"'):]
+    gabinetes = re.findall(r'<option value="(\d+)"[^>]*>\s*DEPUTAD[OA]\s+([^<]+)',
+                           trecho[:trecho.find("</select>")])
+    if not (20 <= len(gabinetes) <= 30):
+        raise ValueError(f"RO: {len(gabinetes)} gabinetes, fora do esperado")
+    def coletar_um(par):
+        gabinete, nome = par
+        verba_ano = {}
+        for ano in ANOS:
+            total_ano = 0.0
+            for mes in range(1, 13):
+                try:
+                    html = baixar(f"{base}?categoria=&ano={ano}&mes={mes}"
+                                  f"&gabinete={gabinete}", tentativas=1).decode("utf-8", "replace")
+                except Exception:
+                    continue  # mês sem lote responde 500 na ALERO
+                total_ano += sum(_valor_br(v) for v in
+                                 re.findall(r"Total pago: R\$ ([\d.,]+)", html))
+            if total_ano:
+                verba_ano[str(ano)] = round(total_ano, 2)
+        return {"id": gabinete, "nome": nome.strip().title(), "partido": None,
+                "verba_ano": verba_ano,
+                "verba_total": round(sum(verba_ano.values()), 2),
+                "fonte": base}
+    with ThreadPoolExecutor(max_workers=24) as ex:
+        deputados = [d for d in ex.map(coletar_um, gabinetes) if d["verba_total"] > 0]
+    if not deputados:
+        raise ValueError("RO: verbas vieram zeradas")
+    return {"uf": "RO", "casa": "Assembleia Legislativa de Rondônia",
+            "rotulo_verba": "Verba indenizatória (reembolsos)",
+            "fonte": "Transparência da ALERO (transparencia.al.ro.leg.br)",
+            "deputados": sorted(deputados, key=lambda d: d["nome"])}
+
 COLETORES = {"MG": coletar_mg, "SP": coletar_sp, "SC": coletar_sc,
              "CE": coletar_ce, "DF": coletar_df, "RJ": coletar_rj,
-             "BA": coletar_ba}
+             "BA": coletar_ba, "RO": coletar_ro}
 
 def main():
     ap = argparse.ArgumentParser()
