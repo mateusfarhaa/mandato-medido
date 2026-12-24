@@ -34,11 +34,24 @@ jobs:
         run: python3 -m unittest discover -s tests
       - name: Coletar dados oficiais da Câmara (todos os deputados)
         id: camara
+        continue-on-error: true
+        timeout-minutes: 45
         working-directory: ingestao
         run: |
           ANOS="${{ github.event.inputs.anos }}"
           if [ -z "$ANOS" ]; then ANOS="2023 2024 2025 2026"; fi
           echo "Coletando anos: $ANOS"
+          python3 ingest.py --legislatura 57 --anos $ANOS
+      - name: Câmara falhou — tentar de novo (a API oficial oscila)
+        id: camara2
+        if: steps.camara.outcome == 'failure'
+        continue-on-error: true
+        timeout-minutes: 45
+        working-directory: ingestao
+        run: |
+          ANOS="${{ github.event.inputs.anos }}"
+          if [ -z "$ANOS" ]; then ANOS="2023 2024 2025 2026"; fi
+          echo "Segunda tentativa, anos: $ANOS"
           python3 ingest.py --legislatura 57 --anos $ANOS
       - name: Coletar deputados estaduais (MG e SP, fontes oficiais)
         if: always()
@@ -57,7 +70,7 @@ jobs:
         run: |
           git config user.name "mandato-medido-bot"
           git config user.email "bot@mandato-medido.local"
-          if [ "${{ steps.camara.outcome }}" = "success" ]; then
+          if [ "${{ steps.camara.outcome }}" = "success" ] || [ "${{ steps.camara2.outcome }}" = "success" ]; then
             git add ingestao/dados/deputados.json ingestao/dados/metricas.json ingestao/dados/coleta.json ingestao/dados/site.json ingestao/dados/estadual.json
           else
             echo "Câmara falhou: commitando só o estadual, sem dado federal parcial."
