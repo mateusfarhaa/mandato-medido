@@ -284,8 +284,50 @@ def coletar_df():
                    "Dados Abertos da CLDF (dados.cl.df.gov.br)",
                    somas, 20, 35, "https://www.cl.df.gov.br/deputados")
 
+# ---------------- RJ (API Alerj) ----------------
+def coletar_rj():
+    # legislatures/2 é a legislatura atual no cadastro interno da Alerj;
+    # sum_credit é o total reembolsado no mês (value é o teto mensal).
+    ativos, pagina = [], 1
+    while True:
+        d = json.loads(baixar(
+            f"https://docigp.alerj.rj.gov.br/api/v1/congressmen?page={pagina}&per_page=50"))
+        ativos += [x for x in d["data"] if x.get("has_mandate")]
+        if pagina >= d["last_page"]:
+            break
+        pagina += 1
+    if not (60 <= len(ativos) <= 95):
+        raise ValueError(f"RJ: {len(ativos)} deputados, fora do esperado")
+    def coletar_um(x):
+        verba_ano, pagina = {}, 1
+        while True:
+            b = json.loads(baixar(
+                f"https://docigp.alerj.rj.gov.br/api/v1/congressmen/{x['id']}"
+                f"/legislatures/2/budgets?congressmanBudgetsPage={pagina}"))
+            for item in b["data"]:
+                if int(item["year"]) in ANOS:
+                    ano = str(item["year"])
+                    verba_ano[ano] = round(verba_ano.get(ano, 0)
+                                           + float(item.get("sum_credit") or 0), 2)
+            if pagina >= b["last_page"]:
+                break
+            pagina += 1
+        return {"id": x["id"], "nome": x.get("nickname") or x["name"],
+                "partido": (x.get("party") or {}).get("code"),
+                "verba_ano": verba_ano,
+                "verba_total": round(sum(verba_ano.values()), 2),
+                "fonte": "https://www.alerj.rj.gov.br/Deputados/QuemSao"}
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        deputados = [d for d in ex.map(coletar_um, ativos) if d["verba_total"] > 0]
+    if not deputados:
+        raise ValueError("RJ: verbas vieram zeradas")
+    return {"uf": "RJ", "casa": "Assembleia Legislativa do Rio de Janeiro",
+            "rotulo_verba": "Verba indenizatória (reembolsos)",
+            "fonte": "API da Alerj (docigp.alerj.rj.gov.br)",
+            "deputados": sorted(deputados, key=lambda d: d["nome"])}
+
 COLETORES = {"MG": coletar_mg, "SP": coletar_sp, "SC": coletar_sc,
-             "CE": coletar_ce, "DF": coletar_df}
+             "CE": coletar_ce, "DF": coletar_df, "RJ": coletar_rj}
 
 def main():
     ap = argparse.ArgumentParser()
