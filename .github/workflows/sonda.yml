@@ -1,0 +1,22 @@
+name: Sonda de fontes estaduais
+on:
+  workflow_dispatch:
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Testar fontes que bloqueiam o ambiente local
+        run: |
+          for u in \
+            "https://transparencia.al.go.leg.br/api/transparencia/verbas_indenizatorias/deputados" \
+            "https://alegodigital.al.go.leg.br/api/publico/parlamentar/?pag=1&qtd=5" \
+            "https://www3.al.es.gov.br/api/publico/parlamentar/?pag=1&qtd=5" \
+            "https://transparencia.al.rs.gov.br/parlamentares/gastos/pesquisa?ano=2025&mes=6" \
+            "https://aleselegis.al.se.leg.br/api/publico/parlamentar/?pag=1&qtd=5" \
+            "https://www.aleam.gov.br/transparencia/despesa/" \
+            "https://www.al.ap.leg.br/" ; do
+            echo "== $u"
+            curl -s -m 25 -A "Mozilla/5.0" -o /tmp/r -w "HTTP %{http_code} bytes %{size_download}\n" "$u" || echo FALHOU
+            head -c 400 /tmp/r; echo; echo
+          done
