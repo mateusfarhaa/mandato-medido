@@ -57,7 +57,7 @@ jobs:
         if: always()
         working-directory: ingestao
         continue-on-error: true
-        run: python3 estadual.py --estados MG SP SC CE DF RJ
+        run: python3 estadual.py --estados MG SP SC CE DF RJ BA
       - name: Guardar snapshot bruto como artefato (auditoria)
         if: always()
         uses: actions/upload-artifact@v4
