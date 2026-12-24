@@ -67,5 +67,6 @@ jobs:
             echo "Sem mudanças nos dados."
           else
             git commit -m "coleta oficial $(date -u +%Y-%m-%dT%H:%MZ)"
+            git pull --rebase origin main
             git push
           fi
