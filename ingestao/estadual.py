@@ -182,7 +182,8 @@ def _montar(uf, casa, rotulo, fonte, somas, minimo, maximo, link):
 
 def _somar_csv(somas, texto, col_nome, col_valor, ano):
     linhas = texto.splitlines()
-    inicio = next((i for i, l in enumerate(linhas) if col_nome in l), 0)
+    inicio = next((i for i, l in enumerate(linhas)
+                   if col_nome in l and col_valor in l), 0)
     leitor = csv.DictReader(io.StringIO("\n".join(linhas[inicio:])), delimiter=";")
     for linha in leitor:
         nome = (linha.get(col_nome) or "").strip()
@@ -388,9 +389,23 @@ def coletar_ro():
             "fonte": "Transparência da ALERO (transparencia.al.ro.leg.br)",
             "deputados": sorted(deputados, key=lambda d: d["nome"])}
 
+def coletar_ms():
+    somas = {}
+    for ano in ANOS:
+        texto = baixar(
+            f"https://transparencia2.al.ms.gov.br/ceap/notas/exportar-csv?ano={ano}"
+        ).decode("utf-8-sig", "replace")
+        _somar_csv(somas, texto, "Deputado", "Valor (R$)", ano)
+    somas = {re.sub(r"^DEP\.?\s+", "", n).strip().title(): v
+             for n, v in somas.items()}
+    return _montar("MS", "Assembleia Legislativa de Mato Grosso do Sul",
+                   "CEAP (reembolsos)",
+                   "Transparência da ALEMS (transparencia2.al.ms.gov.br)",
+                   somas, 20, 40, "https://www.al.ms.gov.br/")
+
 COLETORES = {"MG": coletar_mg, "SP": coletar_sp, "SC": coletar_sc,
              "CE": coletar_ce, "DF": coletar_df, "RJ": coletar_rj,
-             "BA": coletar_ba, "RO": coletar_ro}
+             "BA": coletar_ba, "RO": coletar_ro, "MS": coletar_ms}
 
 def main():
     ap = argparse.ArgumentParser()
