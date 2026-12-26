@@ -69787,8 +69787,8 @@
             "DIVULGAÇÃO DA ATIVIDADE PARLAMENTAR.": 264000.0,
             "LOCAÇÃO OU FRETAMENTO DE VEÍCULOS AUTOMOTORES": 50000.0,
             "PASSAGEM AÉREA - SIGEPA": 9020.7,
-            "SERVIÇO DE SEGURANÇA PRESTADO POR EMPRESA ESPECIALIZADA.": 7500.0,
             "AQUISIÇÃO DE TOKENS E CERTIFICADOS DIGITAIS": 7500.0,
+            "SERVIÇO DE SEGURANÇA PRESTADO POR EMPRESA ESPECIALIZADA.": 7500.0,
             "TELEFONIA": 27.99
           },
           "por_mes": {
@@ -133904,7 +133904,7 @@
             "4": 4018.38,
             "5": 7562.78,
             "6": 2695.48,
-            "7": -0.0,
+            "7": 0.0,
             "8": 3982.66
           },
           "fonte_oficial": "https://www.camara.leg.br/cotas/Ano-2026.csv.zip"
@@ -155272,7 +155272,7 @@
             "TELEFONIA": 548.58,
             "SERVIÇOS POSTAIS": 110.3,
             "SERVIÇO DE TÁXI, PEDÁGIO E ESTACIONAMENTO": 22.0,
-            "PASSAGEM AÉREA - SIGEPA": 0.0
+            "PASSAGEM AÉREA - SIGEPA": -0.0
           },
           "por_mes": {
             "1": 45467.92,
