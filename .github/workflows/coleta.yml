@@ -5,7 +5,7 @@ name: Coleta oficial — Mandato Medido
 # o domínio da Câmara) e commita os JSONs resultantes em ingestao/dados.
 on:
   schedule:
-    - cron: "17 9 * * *" # todo dia, 06h17 de Brasília (UTC-3); fora da hora cheia, o GitHub atrasa menos
+    - cron: "17 2 * * *" # 23h17 de Brasilia: o GitHub atrasa ~7h, entao dispara ~06h17
   workflow_dispatch:
     inputs:
       anos:
