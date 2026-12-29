@@ -44,3 +44,57 @@ class TestSP(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestTravasOnda1(unittest.TestCase):
+    def _uf(self, total):
+        return {"uf": "XX", "deputados": [
+            {"nome": "A", "verba_ano": {"2023": total}, "verba_total": total}]}
+
+    def test_cobertura_abaixo_de_95_rejeita(self):
+        with self.assertRaises(ValueError):
+            estadual._conferir_cobertura("PE", 40, 48)
+        estadual._conferir_cobertura("PE", 46, 48)  # 95,8% passa
+
+    def test_regressao_rejeita_total_muito_menor(self):
+        with self.assertRaises(ValueError):
+            estadual._trava_regressao("GO", self._uf(50), self._uf(100))
+        self.assertEqual(
+            estadual._trava_regressao("GO", self._uf(95), self._uf(100)), 95)
+        # sem dado anterior, qualquer total positivo entra
+        self.assertEqual(estadual._trava_regressao("GO", self._uf(1), None), 1)
+
+    def test_token_rn_existe(self):
+        # Regressão: coletar_rn chamava _token_rn inexistente (NameError)
+        self.assertTrue(callable(estadual._token_rn))
+
+    def test_montar_rejeita_abaixo_do_minimo_apos_filtrar_zeros(self):
+        somas = {f"Dep {i}": {"2023": 0} for i in range(30)}
+        somas["Dep Bom"] = {"2023": 100}
+        with self.assertRaises(ValueError):
+            estadual._montar("XX", "Casa", "Verba", "Fonte", somas,
+                             20, 40, "https://exemplo")
+
+    def test_main_grava_por_uf_resumo_e_sai_1_em_falha(self):
+        import json, tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as tmp:
+            saida = Path(tmp) / "estadual.json"
+            saida.write_text(json.dumps({"BB": self._uf(100)}))
+            original = dict(estadual.COLETORES)
+            try:
+                estadual.COLETORES["AA"] = lambda: self._uf(120)
+                def quebra():
+                    raise ValueError("portal fora")
+                estadual.COLETORES["BB"] = quebra
+                codigo = estadual.main(
+                    ["--estados", "AA", "BB", "--saida", str(saida)])
+            finally:
+                estadual.COLETORES.clear(); estadual.COLETORES.update(original)
+            self.assertEqual(codigo, 1)
+            dados = json.loads(saida.read_text())
+            self.assertIn("coletado_em", dados["AA"])
+            self.assertEqual(dados["BB"]["deputados"][0]["verba_total"], 100)
+            resumo = json.loads((Path(tmp) / "coleta-estadual.json").read_text())
+            self.assertEqual(resumo["resultados"]["AA"]["status"], "ok")
+            self.assertEqual(resumo["resultados"]["BB"]["status"], "mantido")

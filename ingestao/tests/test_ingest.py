@@ -123,3 +123,39 @@ class TestNormalizacao(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestTravasFederais(unittest.TestCase):
+    def _metricas(self, n=649, ceap=1000.0, erros=0, com_salario=None):
+        metricas = {}
+        for i in range(n):
+            pagina = {"salario_mensal_bruto": 40000}
+            if i < erros:
+                pagina = {"status": "erro_coleta_pagina_oficial"}
+            elif com_salario is not None and i >= com_salario:
+                pagina = {}
+            metricas[str(i)] = {"ceap_total_periodo": ceap,
+                                "pagina_oficial": pagina}
+        return metricas
+
+    def test_coleta_completa_valida_passa(self):
+        deps = [{"id": i} for i in range(649)]
+        self.assertEqual(ingest.validar_coleta_federal(
+            deps, self._metricas(), [2023, 2024, 2025, 2026]), [])
+
+    def test_ano_parcial_e_rejeitado(self):
+        deps = [{"id": i} for i in range(649)]
+        problemas = ingest.validar_coleta_federal(
+            deps, self._metricas(), [2026])
+        self.assertTrue(any("anos" in p for p in problemas))
+
+    def test_retorno_truncado_e_ceap_zerada_rejeitam(self):
+        problemas = ingest.validar_coleta_federal(
+            [{"id": 1}], self._metricas(n=1, ceap=0), [2023, 2024, 2025, 2026])
+        self.assertGreaterEqual(len(problemas), 2)
+
+    def test_pagina_oficial_quebrada_rejeita(self):
+        deps = [{"id": i} for i in range(649)]
+        problemas = ingest.validar_coleta_federal(
+            deps, self._metricas(erros=300), [2023, 2024, 2025, 2026])
+        self.assertTrue(any("página oficial" in p for p in problemas))
