@@ -9,7 +9,7 @@ Estado que falhar ou vier fora do esperado fica de fora do arquivo
 (o site mostra "ainda não ligado"), nunca entra dado duvidoso.
 Uso: python3 estadual.py [--estados MG SP]
 """
-import argparse, csv, io, json, re, sys, time, unicodedata, urllib.request
+import argparse, zlib, urllib.parse, html, csv, io, json, re, sys, time, unicodedata, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -499,7 +499,9 @@ def coletar_se():
     return _montar("SE", "Assembleia Legislativa de Sergipe",
                    "Ressarcimento de despesas (verba)",
                    "Transparência da Alese (al.se.leg.br)",
-                   somas, 20, 40, "https://al.se.leg.br/")
+                   somas, 20, 40,
+                   "https://al.se.leg.br/portal-da-transparencia/despesas/"
+                   "ressarcimento-dos-deputados/")
 
 
 def coletar_go():
@@ -582,15 +584,105 @@ def _texto_pdf(dados):
 
 
 def _valor_ressarcido_to(pdf):
-    m = re.search(r"Valor Ressarcido\s+([\d.]+,\d{2})", _texto_pdf(pdf), re.I)
-    return _valor_br(m.group(1)) if m else None
+    texto = _texto_pdf(pdf)
+    m = re.search(r"Valor Ressarcido\s+([\d.]+,\d{2})", texto, re.I)
+    if m:
+        return _valor_br(m.group(1))
+    # formato antigo: rótulos e valores em linhas separadas; o último
+    # valor isolado do resumo é o ressarcido
+    if "valor ressarcido" in texto.lower():
+        valores = [l.strip() for l in texto.splitlines()
+                   if re.fullmatch(r"[\d.]+,\d{2}", l.strip())]
+        if valores:
+            return _valor_br(valores[-1])
+    return None
 
 
+
+UA_NAV = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
+
+def _get(url, headers=None, tentativas=3):
+    erro = None
+    for _ in range(tentativas):
+        try:
+            req = urllib.request.Request(url, headers={**UA_NAV, **(headers or {})})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.read()
+        except Exception as e:
+            erro = e
+    raise erro
+
+def coletar_to():
+    base = "https://www.al.to.leg.br/transparencia"
+    pagina = _get(f"{base}/verbaIndenizatoria").decode("utf-8", "replace")
+    # select de parlamentar: options depois do select de mês
+    nomes = [html.unescape(v) for v in
+             re.findall(r'<option[^>]*value="([^"]+)"[^>]*>\s*\1\s*</option>', pagina)]
+    nomes = [n for n in nomes if not n.isdigit()]
+    if not (20 <= len(nomes) <= 35):
+        raise ValueError(f"TO: {len(nomes)} parlamentares no formulário, fora do esperado")
+
+    def um(par, tentativa=0):
+        nome, ano, mes = par
+        corpo = urllib.parse.urlencode(
+            {"ano": ano, "mes": mes, "parlamentar": nome}).encode()
+        try:
+            req = urllib.request.Request(f"{base}/verbaIndenizatoria",
+                                         data=corpo, headers=UA_NAV)
+            with urllib.request.urlopen(req, timeout=60) as r:
+                resp = r.read().decode("utf-8", "replace")
+            m = re.search(r"baixar\?arquivo=([^\"']+)", resp)
+            if not m:
+                return nome, ano, None
+            pdf = _get(f"{base}/baixar?arquivo={m.group(1)}")
+            return nome, ano, _valor_ressarcido_to(pdf)
+        except Exception:
+            if tentativa == 0:
+                return um(par, 1)
+            return nome, ano, None
+    # segunda passada sequencial no que falhou (servidor limita paralelismo)
+
+    tarefas = [(n, ano, mes) for n in nomes for ano in ANOS for mes in range(1, 13)]
+    somas, achados = {}, 0
+    cache_p = Path("/tmp/to-cache.json")
+    cache = json.loads(cache_p.read_text()) if cache_p.exists() else {}
+    pendentes = [t for t in tarefas if f"{t[0]}|{t[1]}|{t[2]}" not in cache]
+    with ThreadPoolExecutor(max_workers=3) as ex:
+        for (nome, ano, mes), (_, _, valor) in zip(pendentes, ex.map(um, pendentes)):
+            if valor:
+                cache[f"{nome}|{ano}|{mes}"] = valor
+    cache_p.write_text(json.dumps(cache))
+    resultados = [(n, a, cache.get(f"{n}|{a}|{m}")) for n, a, m in tarefas]
+    if True:
+        for nome, ano, valor in resultados:
+            if valor:
+                achados += 1
+                somas.setdefault(nome, {})
+                somas[nome][str(ano)] = somas[nome].get(str(ano), 0) + valor
+    if achados < len(tarefas) * 0.75:
+        raise ValueError(f"TO: só {achados}/{len(tarefas)} PDFs lidos")
+    return _montar("TO", "Assembleia Legislativa do Tocantins",
+                   "CODAP — cota de atividade parlamentar (ressarcido)",
+                   "Transparência da Aleto (al.to.leg.br)",
+                   somas, 20, 35,
+                   "https://www.al.to.leg.br/transparencia/verbaIndenizatoria")
+
+# Import um a um: faltar um coletor não pode derrubar os outros.
+for _mod, _nome in [("coletor_rr", "coletar_rr"), ("coletor_es", "coletar_es"),
+                    ("coletor_al", "coletar_al"), ("coletor_pa", "coletar_pa"),
+                    ("coletor_pi", "coletar_pi"), ("coletor_am", "coletar_am"),
+                    ("coletor_pb", "coletar_pb")]:
+    try:
+        globals()[_nome] = getattr(__import__(_mod), _nome)
+    except ImportError:
+        globals()[_nome] = None
 
 COLETORES = {"MG": coletar_mg, "SP": coletar_sp, "SC": coletar_sc,
              "CE": coletar_ce, "DF": coletar_df, "RJ": coletar_rj,
              "BA": coletar_ba, "RO": coletar_ro, "MS": coletar_ms,
-             "PR": coletar_pr, "PE": coletar_pe, "SE": coletar_se, "GO": coletar_go, "RN": coletar_rn}
+             "PR": coletar_pr, "PE": coletar_pe, "SE": coletar_se, "GO": coletar_go, "RN": coletar_rn, "TO": coletar_to, "RR": coletar_rr,
+             "ES": coletar_es, "AL": coletar_al, "PA": coletar_pa,
+             "PI": coletar_pi, "AM": coletar_am, "PB": coletar_pb}
 
 def main():
     ap = argparse.ArgumentParser()
