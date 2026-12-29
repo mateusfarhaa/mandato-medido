@@ -159,3 +159,48 @@ class TestTravasFederais(unittest.TestCase):
         problemas = ingest.validar_coleta_federal(
             deps, self._metricas(erros=300), [2023, 2024, 2025, 2026])
         self.assertTrue(any("página oficial" in p for p in problemas))
+
+
+class TestProducaoEDadosSite(unittest.TestCase):
+    def test_producao_dedupe_e_sem_mpv(self):
+        class ColetorFalso:
+            def baixar(self, url, nome):
+                if "proposicoesAutores" in url:
+                    return (b"idProposicao;idDeputadoAutor;proponente\n"
+                            b"1;10;1\n1;10;1\n2;10;0\n3;10;1\n")
+                return (b"id;siglaTipo;ultimoStatus_descricaoSituacao\n"
+                        b"1;PL;Tramitando\n2;PL;Arquivada\n3;MPV;Tramitando\n")
+        resultado = ingest.coletar_producao(ColetorFalso(), 2026)
+        dep = resultado["10"]
+        self.assertEqual(dep["merito_autoria"], 1)      # duplicada fora, MPV fora
+        self.assertEqual(dep["merito_coautoria"], 1)
+        self.assertEqual(dep["outras_por_tipo"], {"MPV": 1})
+        self.assertEqual(dep["merito_por_situacao_autoria"], {"Tramitando": 1})
+
+    def test_auxilio_estrito_e_sem_dupla_contagem(self):
+        html = ("<p>Imóvel funcional ? Faz uso desde 01/01/2025 "
+                "Auxílio-moradia ? Recebe R$ 4.253,00 Viagens em missão</p>")
+        dados = ingest.analisar_pagina_deputado(html)
+        self.assertTrue(dados["auxilio_moradia"]["recebe"])
+        html2 = "<p>Auxílio-moradia ? Não informado Viagens em missão</p>"
+        self.assertIsNone(
+            ingest.analisar_pagina_deputado(html2)["auxilio_moradia"]["recebe"])
+        # dados_site: com imóvel, valor do auxílio fora do custo
+        dep = {"id": 1, "nome": "X", "partido": "PT", "uf": "SP",
+               "em_exercicio": True}
+        metricas = {"1": {"ceap_total_periodo": 0, "ceap_por_ano": [],
+                          "producao_por_ano": {},
+                          "pagina_oficial": {**dados, "fonte_oficial": "u"}}}
+        site = ingest.dados_site([dep], metricas)[0]
+        self.assertIsNone(site["auxilio_moradia_valor"])
+        metricas["1"]["pagina_oficial"]["imovel_funcional"] = {"faz_uso": False}
+        site = ingest.dados_site([dep], metricas)[0]
+        self.assertEqual(site["auxilio_moradia_valor"], 4253.0)
+
+    def test_fundo_sem_receita_nao_vira_zero(self):
+        dep = {"id": 1, "nome": "X", "partido": "PT", "uf": "SP"}
+        fundo = {"1": {"fundo_eleitoral": 0, "total_campanha": 0,
+                       "sem_receita_localizada": True}}
+        site = ingest.dados_site([dep], {"1": {}}, fundo=fundo)[0]
+        self.assertIsNone(site["fundo_eleitoral"])
+        self.assertIsNone(site["total_campanha"])

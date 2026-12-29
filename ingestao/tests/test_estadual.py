@@ -98,3 +98,18 @@ class TestTravasOnda1(unittest.TestCase):
             resumo = json.loads((Path(tmp) / "coleta-estadual.json").read_text())
             self.assertEqual(resumo["resultados"]["AA"]["status"], "ok")
             self.assertEqual(resumo["resultados"]["BB"]["status"], "mantido")
+
+
+class TestRJ(unittest.TestCase):
+    def test_gasto_mes_soma_categorias_nao_credito(self):
+        item = {"sum_credit": 80000, "value": 31165.33,
+                "sum_i": 10000, "sum_ii": 9728.95, "sum_vi_a": 0}
+        self.assertAlmostEqual(estadual._gasto_mes_rj(item), 19728.95)
+
+    def test_campo_desconhecido_rejeita(self):
+        with self.assertRaises(ValueError):
+            estadual._gasto_mes_rj({"sum_credit": 1, "sum_xii": 5})
+
+    def test_gasto_acima_do_credito_rejeita(self):
+        with self.assertRaises(ValueError):
+            estadual._gasto_mes_rj({"sum_credit": 100, "sum_i": 200})
