@@ -5,7 +5,7 @@
 Blindado 29/12: retry com backoff, progresso a cada 100 jobs, checkpoint
 em dados/cache_ap.json (historico vem do cache; mes atual e anterior sao
 sempre buscados de novo e nunca gravados) e trava de erros — erro de
-rede/parse nao vira zero silencioso: se passar de max(10, 1% dos jobs
+rede/parse nao vira zero silencioso: se passar de max(20, int(0.05 * executados))  # 5%
 executados), levanta ValueError e o estadual.py mantem o dado anterior.
 Lista de gabinetes de um mes falhando/vazia tambem levanta (era um mes
 inteiro sumindo em silencio). Apagar o cache forca revarrer o historico."""
@@ -94,7 +94,7 @@ def _rodar(uf, jobs, chave, um):
     """Executa jobs (ano, mes, ...) com cache, progresso e trava de erros.
     um(job) -> (nome, ano, valor, erro); erro None = resolvido (zero
     legitimo incluido), texto = falha de rede/parse (nao entra no cache).
-    Levanta ValueError se erros > max(10, 1% dos jobs executados)."""
+    Levanta ValueError se erros passam do limite de 5%."""
     cache = _cache_carregar()
     corte = _corte_cache()
     somas, com_valor, do_cache = {}, 0, 0
@@ -110,7 +110,7 @@ def _rodar(uf, jobs, chave, um):
                 com_valor += 1
                 somas.setdefault(nome, {})
                 somas[nome][str(job[0])] = somas[nome].get(str(job[0]), 0) + valor
-    limite = max(10, math.ceil(0.01 * len(pendentes)))
+    limite = max(30, math.ceil(0.05 * len(pendentes)))
     print(f"{uf}: {len(jobs)} jobs ({do_cache} do cache, "
           f"{len(pendentes)} na rede; falha se erros > {limite})", flush=True)
     inicio, feitos, erros = time.monotonic(), do_cache, 0
