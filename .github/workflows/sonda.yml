@@ -1,6 +1,8 @@
 name: Sonda de fontes estaduais
 on:
   workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   sonda:
     runs-on: ubuntu-latest

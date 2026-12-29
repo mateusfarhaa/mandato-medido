@@ -53,9 +53,17 @@ jobs:
           if [ -z "$ANOS" ]; then ANOS="2023 2024 2025 2026"; fi
           echo "Segunda tentativa, anos: $ANOS"
           python3 ingest.py --legislatura 57 --anos $ANOS
+      - name: Cache de meses fechados (TO/PB)
+        uses: actions/cache@v4
+        with:
+          path: |
+            /tmp/to-cache.json
+            /tmp/pb-cache.json
+          key: coleta-cache-${{ github.run_id }}
+          restore-keys: coleta-cache-
       - name: Coletar deputados estaduais (21 estados, fontes oficiais)
         if: always()
-        timeout-minutes: 150
+        timeout-minutes: 140
         working-directory: ingestao
         continue-on-error: true
         run: |
