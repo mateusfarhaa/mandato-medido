@@ -506,28 +506,42 @@ async function telaDeputadoEstadual(uf,id){
   const deCada10=Math.round(acima/valores.length*10);
   const anos=Object.entries(d.verba_ano).sort();
   const maxAno=Math.max(...anos.map(([,v])=>v),1);
+  const posicao=[...valores].sort((a,b)=>b-a).indexOf(d.verba_total)+1;
+  const meses=anos.length*12;
   app.innerHTML=`${seletorEsfera("estadual")}
     <p><a href="#/estadual/${uf}">← Deputados de ${NOMES_UF[uf]}</a></p>
     <h1>${esc(d.nome)}</h1>
-    <p class="sub">Deputado estadual · ${esc(d.partido||"")} · ${NOMES_UF[uf]} (${uf})</p>
-    <div class="cartao">
-      <h2>${esc(e.rotulo_verba)} no mandato</h2>
-      <p class="numero-grande">${fmtR$(d.verba_total)}</p>
-      <p>Usou mais que <b>${deCada10} de cada 10</b> deputados estaduais de
-      ${NOMES_UF[uf]}. O típico usou ${fmtR$(tipico)}.</p>
+    <p class="sub">Deputado estadual${d.partido?` · ${esc(d.partido)}`:""} · ${NOMES_UF[uf]} (${uf}) · ${esc(e.casa)}</p>
+    <div class="kpis">
+      <div class="kpi"><div class="rotulo">${esc(e.rotulo_verba)} no mandato</div>
+        <div class="valor">${fmtR$(d.verba_total)}</div>
+        <div class="detalhe">de 2023 a 2026, reembolsos da assembleia</div>
+        <p class="frase">Usou mais que <b>${deCada10} de cada 10</b> deputados de ${NOMES_UF[uf]}.</p></div>
+      <div class="kpi"><div class="rotulo">Posição no estado</div>
+        <div class="valor">${posicao}º <span style="font-size:16px;color:var(--muted)">de ${valores.length}</span></div>
+        <div class="detalhe">do que mais usou pro que menos usou</div>
+        <p class="frase">O deputado típico usou <b>${fmtR$(tipico)}</b>.</p></div>
+      <div class="kpi"><div class="rotulo">Por mês, em média</div>
+        <div class="valor">${fmtR$(d.verba_total/meses)}</div>
+        <div class="detalhe">total do mandato dividido por ${meses} meses</div></div>
+    </div>
+    <div class="cartao"><h2>Comparado com os outros de ${NOMES_UF[uf]}</h2>
+      <p class="explica">A barra cinza é o deputado típico: metade usa menos que ele, metade usa mais.</p>
       <div class="grafico">
-        <div class="barra-linha"><span>${esc(d.nome.split(" ")[0])}</span>
+        <div class="barra-linha"><span>${esc(d.nome.split(" ").slice(0,2).join(" "))}</span>
           <div class="barra"><div style="width:${Math.min(100,d.verba_total/Math.max(...valores)*100)}%"></div></div>
           <b>${fmtR$(d.verba_total)}</b></div>
         <div class="barra-linha"><span>Deputado típico</span>
           <div class="barra cinza"><div style="width:${Math.min(100,tipico/Math.max(...valores)*100)}%"></div></div>
           <b>${fmtR$(tipico)}</b></div>
       </div>
-      <h3 style="margin-top:20px">Ano a ano</h3>
-      <div class="colunas">${anos.map(([ano,v])=>`
-        <div class="coluna"><span class="coluna-valor">${fmtR$(v)}</span>
-        <div class="coluna-barra" style="height:${Math.max(4,v/maxAno*120)}px"></div>
-        <span class="nota">${ano}</span></div>`).join("")}</div>
+    </div>
+    <div class="cartao"><h2>Ano a ano</h2>
+      <div class="grafico">${anos.map(([ano,v])=>`
+        <div class="barra-linha"><span>${ano}</span>
+          <div class="barra"><div style="width:${Math.max(2,v/maxAno*100)}%"></div></div>
+          <b>${fmtR$(v)}</b></div>`).join("")}
+      </div>
       <p class="nota">Fonte oficial: ${esc(e.fonte)}.
       <a href="${d.fonte}" target="_blank" rel="noopener">Página na assembleia</a></p>
     </div>`;
