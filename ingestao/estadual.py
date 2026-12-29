@@ -440,7 +440,7 @@ def coletar_pr():
     return _montar("PR", "Assembleia Legislativa do Paraná",
                    "Ressarcimento de despesas (verba)",
                    "API pública da Assembleia do Paraná (webservices.assembleia.pr.leg.br)",
-                   somas, 45, 75, "https://www.assembleia.pr.leg.br/")
+                   somas, 45, 95, "https://www.assembleia.pr.leg.br/")
 
 def coletar_pe():
     base = "https://www.alepe.pe.gov.br/servicos/transparencia"
