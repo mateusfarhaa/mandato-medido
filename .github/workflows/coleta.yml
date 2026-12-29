@@ -23,7 +23,7 @@ concurrency:
 jobs:
   coletar:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -53,11 +53,12 @@ jobs:
           if [ -z "$ANOS" ]; then ANOS="2023 2024 2025 2026"; fi
           echo "Segunda tentativa, anos: $ANOS"
           python3 ingest.py --legislatura 57 --anos $ANOS
-      - name: Coletar deputados estaduais (MG e SP, fontes oficiais)
+      - name: Coletar deputados estaduais (21 estados, fontes oficiais)
         if: always()
+        timeout-minutes: 150
         working-directory: ingestao
         continue-on-error: true
-        run: python3 estadual.py --estados MG SP SC CE DF RJ BA RO MS PR PE SE GO RN
+        run: python3 estadual.py --estados MG SP SC CE DF RJ BA RO MS PR PE SE GO RN TO RR ES PA PI AM PB
       - name: Guardar snapshot bruto como artefato (auditoria)
         if: always()
         uses: actions/upload-artifact@v4
