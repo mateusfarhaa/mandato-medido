@@ -523,10 +523,74 @@ def coletar_go():
                    somas, 35, 85, "https://al.go.leg.br/")
 
 
+def coletar_rn():
+    token = _token_rn()
+    cab = {"Authorization": f"Bearer {token}"}
+    api = "https://api-transparencia.al.rn.leg.br/verbas"
+    somas = {}
+    for ano in ANOS:
+        meses = json.loads(_get(f"{api}/meses/{ano}", cab)).get("meses") or []
+        for mes in meses:
+            try:
+                dados = json.loads(
+                    _get(f"{api}/despesas/?mes_id={mes['mes_id']}", cab)).get("data") or []
+            except Exception:
+                continue
+            for x in dados:
+                nome = ((x.get("deputado") or {}).get("nome") or "").strip()
+                if not nome:
+                    continue
+                somas.setdefault(nome, {})
+                somas[nome][str(ano)] = somas[nome].get(str(ano), 0) + float(x.get("valor") or 0)
+    return _montar("RN", "Assembleia Legislativa do Rio Grande do Norte",
+                   "CEAP (reembolsos)",
+                   "Transparência da ALRN (transparencia.al.rn.leg.br)",
+                   somas, 20, 40, "https://www.al.rn.leg.br/")
+
+
+# ---------------- TO ----------------
+def _texto_pdf(dados):
+    """Texto do PDF só com biblioteca padrão: streams (zlib ou crus),
+    ToUnicode CMaps e blocos TJ com códigos de glifo."""
+    streams = []
+    for s in re.findall(rb"stream\r?\n(.*?)endstream", dados, re.S):
+        streams.append(s)
+        try:
+            streams.append(zlib.decompress(s))
+        except Exception:
+            pass
+    cmaps = []
+    for t in streams:
+        if b"beginbfchar" in t:
+            m = {}
+            for a, b in re.findall(rb"<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>", t):
+                if len(b) >= 4:
+                    m[int(a, 16)] = bytes.fromhex(b.decode()).decode("utf-16-be", "replace")
+            cmaps.append(m)
+    linhas = []
+    for t in streams:
+        if b"TJ" not in t:
+            continue
+        for bloco in re.findall(rb"\[(.*?)\]\s*TJ", t, re.S):
+            codigos = [int(x, 16) for x in re.findall(rb"<([0-9A-Fa-f]{4})>", bloco)]
+            if not codigos:
+                continue
+            # duas fontes, dois CMaps: fica a decodificação com menos '?'
+            textos = ["".join(m.get(c, "?") for c in codigos) for m in cmaps] or [""]
+            linhas.append(min(textos, key=lambda x: x.count("?")))
+    return "\n".join(linhas)
+
+
+def _valor_ressarcido_to(pdf):
+    m = re.search(r"Valor Ressarcido\s+([\d.]+,\d{2})", _texto_pdf(pdf), re.I)
+    return _valor_br(m.group(1)) if m else None
+
+
+
 COLETORES = {"MG": coletar_mg, "SP": coletar_sp, "SC": coletar_sc,
              "CE": coletar_ce, "DF": coletar_df, "RJ": coletar_rj,
              "BA": coletar_ba, "RO": coletar_ro, "MS": coletar_ms,
-             "PR": coletar_pr, "PE": coletar_pe, "SE": coletar_se, "GO": coletar_go}
+             "PR": coletar_pr, "PE": coletar_pe, "SE": coletar_se, "GO": coletar_go, "RN": coletar_rn}
 
 def main():
     ap = argparse.ArgumentParser()
