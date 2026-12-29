@@ -671,7 +671,8 @@ def coletar_to():
 for _mod, _nome in [("coletor_rr", "coletar_rr"), ("coletor_es", "coletar_es"),
                     ("coletor_al_alt", "coletar_al_alt"), ("coletor_pa", "coletar_pa"),
                     ("coletor_pi", "coletar_pi"), ("coletor_am", "coletar_am"),
-                    ("coletor_pb", "coletar_pb")]:
+                    ("coletor_pb", "coletar_pb"),
+                    ("coletor_ap", "coletar_ap")]:
     try:
         globals()[_nome] = getattr(__import__(_mod), _nome)
     except Exception:
@@ -682,14 +683,14 @@ COLETORES = {"MG": coletar_mg, "SP": coletar_sp, "SC": coletar_sc,
              "BA": coletar_ba, "RO": coletar_ro, "MS": coletar_ms,
              "PR": coletar_pr, "PE": coletar_pe, "SE": coletar_se, "GO": coletar_go, "RN": coletar_rn, "TO": coletar_to, "RR": coletar_rr,
              "ES": coletar_es, "AL": coletar_al_alt, "PA": coletar_pa,
-             "PI": coletar_pi, "AM": coletar_am, "PB": coletar_pb}
+             "PI": coletar_pi, "AM": coletar_am, "PB": coletar_pb, "AP": coletar_ap}
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--estados", nargs="*", default=list(COLETORES))
     args = ap.parse_args()
     saida = Path(__file__).parent / "dados" / "estadual.json"
-    atual = json.loads(saida.read_text()) if saida.exists() else {}
+    atual = json.loads(saida.read_text(encoding="utf-8")) if saida.exists() else {}
     for uf in args.estados:
         try:
             atual[uf] = COLETORES[uf]()
@@ -697,7 +698,7 @@ def main():
         except Exception as e:
             print(f"{uf}: FALHOU ({e}) — mantém o que já tinha", file=sys.stderr)
     saida.parent.mkdir(parents=True, exist_ok=True)
-    saida.write_text(json.dumps(atual, ensure_ascii=False, separators=(",", ":")))
+    saida.write_text(json.dumps(atual, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print("gravado", saida)
 
 if __name__ == "__main__":
