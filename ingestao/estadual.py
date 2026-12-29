@@ -669,19 +669,19 @@ def coletar_to():
 
 # Import um a um: faltar um coletor não pode derrubar os outros.
 for _mod, _nome in [("coletor_rr", "coletar_rr"), ("coletor_es", "coletar_es"),
-                    ("coletor_al", "coletar_al"), ("coletor_pa", "coletar_pa"),
+                    ("coletor_al_alt", "coletar_al_alt"), ("coletor_pa", "coletar_pa"),
                     ("coletor_pi", "coletar_pi"), ("coletor_am", "coletar_am"),
                     ("coletor_pb", "coletar_pb")]:
     try:
         globals()[_nome] = getattr(__import__(_mod), _nome)
-    except ImportError:
+    except Exception:
         globals()[_nome] = None
 
 COLETORES = {"MG": coletar_mg, "SP": coletar_sp, "SC": coletar_sc,
              "CE": coletar_ce, "DF": coletar_df, "RJ": coletar_rj,
              "BA": coletar_ba, "RO": coletar_ro, "MS": coletar_ms,
              "PR": coletar_pr, "PE": coletar_pe, "SE": coletar_se, "GO": coletar_go, "RN": coletar_rn, "TO": coletar_to, "RR": coletar_rr,
-             "ES": coletar_es, "AL": coletar_al, "PA": coletar_pa,
+             "ES": coletar_es, "AL": coletar_al_alt, "PA": coletar_pa,
              "PI": coletar_pi, "AM": coletar_am, "PB": coletar_pb}
 
 def main():
