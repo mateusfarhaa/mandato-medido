@@ -30,6 +30,7 @@ import hashlib
 import http.client
 import io
 import json
+import os
 import re
 import sys
 import time
@@ -49,6 +50,56 @@ USER_AGENT = "MandatoMedido/0.1 (observabilidade parlamentar; dados abertos ofic
 
 # Tipos que podem virar norma: entram no número principal de produção.
 TIPOS_MERITO = {"PL", "PLP", "PEC", "PDL", "PDC", "PRC", "PLV", "MPV"}
+
+ANOS_LEGISLATURA_57 = [2023, 2024, 2025, 2026]
+
+
+def gravar_atomico(caminho, dados, compacto=False):
+    """JSON via temporário + replace: timeout no meio não trunca o dado."""
+    caminho = Path(caminho)
+    caminho.parent.mkdir(parents=True, exist_ok=True)
+    tmp = caminho.with_suffix(caminho.suffix + ".tmp")
+    tmp.write_text(json.dumps(dados, ensure_ascii=False,
+                              separators=(",", ":") if compacto else None,
+                              indent=None if compacto else 2),
+                   encoding="utf-8")
+    os.replace(tmp, caminho)
+
+
+def validar_coleta_federal(deputados, metricas, anos):
+    """Travas da coleta completa: fonte que muda de formato ou retorno
+    truncado não pode virar dado público com cara de sucesso.
+    Devolve lista de problemas (vazia = pode publicar)."""
+    problemas = []
+    if list(anos) != ANOS_LEGISLATURA_57:
+        problemas.append(
+            f"anos {list(anos)} != legislatura completa {ANOS_LEGISLATURA_57} "
+            "(total do mandato sairia parcial)")
+    if not 600 <= len(deputados) <= 700:
+        problemas.append(f"{len(deputados)} deputados, fora do esperado (600-700)")
+    if metricas:
+        ceap_total = sum(m.get("ceap_total_periodo") or 0 for m in metricas.values())
+        com_ceap = sum(1 for m in metricas.values()
+                       if (m.get("ceap_total_periodo") or 0) > 0)
+        if ceap_total <= 0 or com_ceap < len(metricas) / 2:
+            problemas.append(
+                f"CEAP suspeita: total R$ {ceap_total:,.0f}, "
+                f"só {com_ceap}/{len(metricas)} deputados com CEAP positiva")
+        erros_pagina = sum(
+            1 for m in metricas.values()
+            if (m.get("pagina_oficial") or {}).get("status") == "erro_coleta_pagina_oficial")
+        if erros_pagina > 0.20 * len(metricas):
+            problemas.append(
+                f"página oficial falhou para {erros_pagina}/{len(metricas)} "
+                "deputados (acima de 20%) — layout da Câmara pode ter mudado")
+        com_salario = sum(
+            1 for m in metricas.values()
+            if ((m.get("pagina_oficial") or {}).get("salario_mensal_bruto")))
+        if com_salario < 0.50 * len(metricas):
+            problemas.append(
+                f"salário localizado para só {com_salario}/{len(metricas)} "
+                "deputados — parser da página oficial pode ter quebrado")
+    return problemas
 
 
 # --------------------------------------------------------------------------
@@ -552,6 +603,15 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
 
     saida = Path(args.saida)
+    parcial = bool(args.amostra or args.so_cadastro or args.sem_presenca)
+    if parcial and saida.name != "parcial":
+        # amostra/teste nunca grava por cima dos dados reais do site
+        saida = saida / "parcial"
+        print(f"modo parcial: escrevendo em {saida} (produção intacta)")
+    if not parcial and list(args.anos) != ANOS_LEGISLATURA_57:
+        print(f"TRAVA: coleta completa exige --anos {' '.join(map(str, ANOS_LEGISLATURA_57))}; "
+              f"recebido {args.anos}. Nada gravado.", file=sys.stderr)
+        return 2
     carimbo = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     coletor = Coletor(saida / "brutos" / carimbo)
 
@@ -559,9 +619,6 @@ def main(argv=None) -> int:
     print(f"deputados coletados da API oficial: {len(deputados)}")
     if args.amostra:
         deputados = deputados[: args.amostra]
-    (saida / "deputados.json").parent.mkdir(parents=True, exist_ok=True)
-    (saida / "deputados.json").write_text(
-        json.dumps(deputados, ensure_ascii=False, indent=2), encoding="utf-8")
 
     metricas: dict[str, dict] = {}
     if not args.so_cadastro:
@@ -603,27 +660,39 @@ def main(argv=None) -> int:
         totais = [m["ceap_total_periodo"] for m in metricas.values()]
         for m in metricas.values():
             m["ceap_percentil"] = percentil(m["ceap_total_periodo"], totais)
-        (saida / "metricas.json").write_text(json.dumps({
+
+    if not parcial:
+        problemas = validar_coleta_federal(deputados, metricas, args.anos)
+        if problemas:
+            for problema in problemas:
+                print(f"TRAVA: {problema}", file=sys.stderr)
+            print("coleta rejeitada pelas travas; dado anterior mantido",
+                  file=sys.stderr)
+            return 1
+    gravar_atomico(saida / "deputados.json", deputados)
+    if metricas:
+        gravar_atomico(saida / "metricas.json", {
             "legislatura": args.legislatura,
             "anos": args.anos,
-            "referencia_ceap": referencia(totais),
+            "referencia_ceap": referencia(
+                [m["ceap_total_periodo"] for m in metricas.values()]),
             "deputados": metricas,
-        }, ensure_ascii=False, indent=2), encoding="utf-8")
+        })
 
     if metricas:
         fundo = {}
-        arquivo_fundo = saida / "fundo_eleitoral.json"
+        arquivo_fundo = Path(args.saida) / "fundo_eleitoral.json"
         if arquivo_fundo.exists():
             fundo = json.loads(arquivo_fundo.read_text(encoding="utf-8"))
         fundo26 = {}
-        arquivo_fundo26 = saida / "fundo_eleitoral_2026.json"
+        arquivo_fundo26 = Path(args.saida) / "fundo_eleitoral_2026.json"
         if arquivo_fundo26.exists():
             fundo26 = json.loads(arquivo_fundo26.read_text(encoding="utf-8"))
-        (saida / "site.json").write_text(json.dumps(
-            dados_site(deputados, metricas, fundo, fundo26), ensure_ascii=False,
-            separators=(",", ":")), encoding="utf-8")
+        gravar_atomico(saida / "site.json",
+                       dados_site(deputados, metricas, fundo, fundo26),
+                       compacto=True)
     coletor.gravar_manifesto()
-    (saida / "coleta.json").write_text(json.dumps({
+    gravar_atomico(saida / "coleta.json", {
         "coletado_em": datetime.now(timezone.utc).isoformat(),
         "legislatura": args.legislatura,
         "anos": args.anos,
@@ -631,7 +700,7 @@ def main(argv=None) -> int:
         "arquivos_oficiais_baixados": len(coletor.manifesto),
         "snapshot_bruto": str(coletor.pasta),
         "regra": "somente fontes oficiais do governo brasileiro",
-    }, ensure_ascii=False, indent=2), encoding="utf-8")
+    })
     print(f"coleta concluída: {len(coletor.manifesto)} arquivos oficiais em {coletor.pasta}")
     return 0
 

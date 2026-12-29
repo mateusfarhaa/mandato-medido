@@ -215,6 +215,10 @@ def coletar_pb():
         "por deputado/mês (al.pb.leg.br)",
         somas, 36, 80,
         "https://www.al.pb.leg.br/transparencia/deputados/viap-v2")
+    if tarefas and len(falhas) / len(tarefas) > 0.05:
+        raise ValueError(
+            f"PB: {len(falhas)}/{len(tarefas)} deputado-mês com falha "
+            "(acima de 5%) — coleta rejeitada, mantém o dado anterior")
     resultado["cobertura"] = {
         "meses": meses, "deputado_meses": sum(por_mes.values()),
         "por_mes": dict(sorted(por_mes.items())), "falhas": falhas}
