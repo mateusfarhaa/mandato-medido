@@ -26,11 +26,11 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-URL_CANDIDATOS = ("https://cdn.tse.jus.br/estatistica/sead/odsele/"
-                  "consulta_cand/consulta_cand_2022.zip")
-URL_RECEITAS = ("https://cdn.tse.jus.br/estatistica/sead/odsele/"
-                "prestacao_contas/"
-                "prestacao_de_contas_eleitorais_candidatos_2022.zip")
+def urls(ano):
+    base = "https://cdn.tse.jus.br/estatistica/sead/odsele/"
+    return (f"{base}consulta_cand/consulta_cand_{ano}.zip",
+            f"{base}prestacao_contas/"
+            f"prestacao_de_contas_eleitorais_candidatos_{ano}.zip")
 PARAR = {"DE", "DA", "DO", "DAS", "DOS", "E"}
 
 
@@ -99,9 +99,10 @@ def receitas_por_candidato(zip_path: Path, sqs: set) -> dict:
                   "total_campanha": 0.0} for sq in sqs}
     with zipfile.ZipFile(zip_path) as z:
         for nome in z.namelist():
-            if not (nome.startswith("receitas_candidatos_2022_")
+            if not (nome.startswith("receitas_candidatos_")
                     and nome.endswith(".csv")
-                    and not nome.endswith("_BRASIL.csv")):
+                    and "doador" not in nome
+                    and not nome.endswith(("_BRASIL.csv", "_BR.csv"))):
                 continue
             with z.open(nome) as f:
                 leitor = csv.DictReader(
@@ -121,6 +122,8 @@ def receitas_por_candidato(zip_path: Path, sqs: set) -> dict:
 
 
 def main() -> int:
+    ano = int(sys.argv[sys.argv.index("--ano") + 1]) if "--ano" in sys.argv else 2022
+    url_cand, url_rec = urls(ano)
     base = Path(__file__).parent
     dados = base / "dados"
     deputados = json.loads((dados / "deputados.json").read_text("utf-8")) \
@@ -129,9 +132,8 @@ def main() -> int:
         print("rode a coleta antes (falta dados/deputados.json)")
         return 1
     cache = Path("/tmp")
-    cand_zip = baixar(URL_CANDIDATOS, cache / "consulta_cand_2022.zip")
-    rec_zip = baixar(URL_RECEITAS,
-                     cache / "prestacao_de_contas_eleitorais_candidatos_2022.zip")
+    cand_zip = baixar(url_cand, cache / f"consulta_cand_{ano}.zip")
+    rec_zip = baixar(url_rec, cache / f"prestacao_de_contas_eleitorais_candidatos_{ano}.zip")
 
     por_uf = candidatos_federais(cand_zip)
     casamento = {}
@@ -146,13 +148,13 @@ def main() -> int:
     for dep_id, sq in casamento.items():
         s = somas[sq]
         saida[dep_id] = {
-            "eleicao": 2022,
+            "eleicao": ano,
             "fundo_eleitoral": round(s["fundo_eleitoral"], 2),
             "fundo_partidario": round(s["fundo_partidario"], 2),
             "total_campanha": round(s["total_campanha"], 2),
-            "fonte_oficial": URL_RECEITAS,
+            "fonte_oficial": url_rec,
         }
-    (dados / "fundo_eleitoral.json").write_text(
+    (dados / ("fundo_eleitoral.json" if ano == 2022 else f"fundo_eleitoral_{ano}.json")).write_text(
         json.dumps(saida, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"gravado dados/fundo_eleitoral.json com {len(saida)} deputados")
     return 0
