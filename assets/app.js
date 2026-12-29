@@ -521,7 +521,21 @@ function graficoLinha(series){
       <circle cx="${x(i)}" cy="${y(s.valores[a])}" r="4.5" fill="#0b1220" stroke="${s.cor}" stroke-width="3">
       <title>${s.rotulo} ${a}: ${fmtR$(s.valores[a])}</title></circle>`).join("")).join("")}
     ${anos.map((a,i)=>`<text x="${x(i)}" y="${H-14}" text-anchor="middle" fill="#8fa3bf" font-size="14">${a}</text>`).join("")}
+    ${anos.map((a,i)=>{
+      const largura=150, altura=26+series.length*20;
+      const bx=Math.min(Math.max(x(i)-largura/2,P),W-PR-largura);
+      return `<g class="ponto-hover">
+      <rect x="${x(i)-(W-P-PR)/Math.max(1,anos.length-1)/2}" y="${PT}" width="${(W-P-PR)/Math.max(1,anos.length-1)}" height="${H-PT-PB}" fill="transparent"/>
+      <line class="guia" x1="${x(i)}" x2="${x(i)}" y1="${PT}" y2="${H-PB}" stroke="rgba(229,237,247,.5)" stroke-dasharray="4 4"/>
+      <g class="caixa">
+        <rect x="${bx}" y="${PT+4}" width="${largura}" height="${altura}" rx="8" fill="#0f1b2d" stroke="rgba(148,163,184,.5)"/>
+        <text x="${bx+12}" y="${PT+24}" fill="#e5edf7" font-size="14" font-weight="700">${a}</text>
+        ${series.map((sr,j)=>`<circle cx="${bx+16}" cy="${PT+42+j*20}" r="4" fill="${sr.cor}"/>
+          <text x="${bx+28}" y="${PT+47+j*20}" fill="#e5edf7" font-size="13">${sr.valores[a]!=null?fmtR$(sr.valores[a]):"—"}</text>`).join("")}
+      </g></g>`;}).join("")}
   </svg>
+  <style>.ponto-hover .guia,.ponto-hover .caixa{opacity:0;pointer-events:none;transition:opacity .12s}
+  .ponto-hover:hover .guia,.ponto-hover:hover .caixa{opacity:1}</style>
   <p class="nota" style="display:flex;gap:18px;flex-wrap:wrap">${series.map(s=>
     `<span><span style="display:inline-block;width:22px;height:3px;background:${s.cor};vertical-align:middle;margin-right:6px"></span>${esc(s.rotulo)}</span>`).join("")}</p>`;
 }
