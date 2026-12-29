@@ -495,6 +495,32 @@ async function telaEstado(uf){
   document.getElementById("busca-est").oninput=ev=>desenhar(ev.target.value);
 }
 
+
+function graficoLinha(series){
+  // series: [{rotulo, cor, valores:{ano:valor}}]
+  const anos=[...new Set(series.flatMap(s=>Object.keys(s.valores)))].sort();
+  const W=680,H=260,P=52;
+  const max=Math.max(...series.flatMap(s=>Object.values(s.valores)),1)*1.15;
+  const x=i=>P+i*(W-2*P)/Math.max(1,anos.length-1);
+  const y=v=>H-40-(v/max)*(H-90);
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" role="img">
+    ${series.map(s=>`<polyline points="${anos.map((a,i)=>s.valores[a]!=null?`${x(i)},${y(s.valores[a])}`:"").filter(Boolean).join(" ")}"
+      fill="none" stroke="${s.cor}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`).join("")}
+    ${series.map(s=>anos.map((a,i)=>s.valores[a]==null?"":`
+      <circle cx="${x(i)}" cy="${y(s.valores[a])}" r="4.5" fill="#0b1220" stroke="${s.cor}" stroke-width="3">
+      <title>${s.rotulo} ${a}: ${fmtR$(s.valores[a])}</title></circle>`).join("")).join("")}
+    ${anos.map((a,i)=>`<text x="${x(i)}" y="${H-12}" text-anchor="middle" fill="#8fa3bf" font-size="14">${a}</text>`).join("")}
+  </svg>
+  <p class="nota" style="display:flex;gap:18px;flex-wrap:wrap">${series.map(s=>
+    `<span><span style="display:inline-block;width:22px;height:3px;background:${s.cor};vertical-align:middle;margin-right:6px"></span>${esc(s.rotulo)}</span>`).join("")}</p>`;
+}
+function mediaPorAno(deputados){
+  const soma={},n={};
+  for(const d of deputados) for(const [ano,v] of Object.entries(d.verba_ano||{})){
+    soma[ano]=(soma[ano]||0)+v; n[ano]=(n[ano]||0)+1;
+  }
+  return Object.fromEntries(Object.keys(soma).map(a=>[a,soma[a]/n[a]]));
+}
 async function telaDeputadoEstadual(uf,id){
   evento("estadual-perfil");
   const dados=await carregarEstadual();
@@ -537,11 +563,12 @@ async function telaDeputadoEstadual(uf,id){
       </div>
     </div>
     <div class="cartao"><h2>Ano a ano</h2>
-      <div class="grafico">${anos.map(([ano,v])=>`
-        <div class="barra-linha"><span>${ano}</span>
-          <div class="barra"><div style="width:${Math.max(2,v/maxAno*100)}%"></div></div>
-          <b>${fmtR$(v)}</b></div>`).join("")}
-      </div>
+      ${graficoLinha([
+        {rotulo:d.nome.split(" ").slice(0,2).join(" "),cor:"#2dd4bf",valores:d.verba_ano},
+        {rotulo:`Média de ${NOMES_UF[uf]}`,cor:"#fbbf24",valores:mediaPorAno(e.deputados)},
+        {rotulo:"Média do Brasil (estados medidos)",cor:"#94a3b8",
+         valores:mediaPorAno(Object.values(dados).flatMap(x=>x.deputados))},
+      ])}
       <p class="nota">Fonte oficial: ${esc(e.fonte)}.
       <a href="${d.fonte}" target="_blank" rel="noopener">Página na assembleia</a></p>
     </div>`;
