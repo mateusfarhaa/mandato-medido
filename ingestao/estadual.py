@@ -403,9 +403,130 @@ def coletar_ms():
                    "Transparência da ALEMS (transparencia2.al.ms.gov.br)",
                    somas, 20, 40, "https://www.al.ms.gov.br/")
 
+def coletar_pr():
+    base = "http://webservices.assembleia.pr.leg.br/api/public/ressarcimento"
+    nomes = {}
+    for ano in ANOS:
+        for mes in range(1, 13):
+            try:
+                d = json.loads(baixar(f"{base}/ressarcimentos/{mes}/{ano}", 2))
+            except Exception:
+                continue
+            for x in d.get("despesas") or []:
+                par = x.get("parlamentar") or {}
+                if par.get("codigo"):
+                    nomes[par["codigo"]] = (par.get("nomePolitico") or par["nome"]).title()
+    def um(par):
+        codigo, nome = par; anos = {}
+        for ano in ANOS:
+            total = 0.0
+            for mes in range(1, 13):
+                try:
+                    d = json.loads(baixar(
+                        f"{base}/despesas-ressarcimento/{mes}/{ano}/{codigo}", 2))
+                except Exception:
+                    continue
+                for desp in d.get("despesas") or []:
+                    for da in desp.get("despesasAnuais") or []:
+                        for dm in da.get("despesasMensais") or []:
+                            for dd in dm.get("despesas") or []:
+                                for item in dd.get("itensDespesa") or []:
+                                    total += (item.get("valor") or 0) - (item.get("valorDevolucao") or 0)
+            if total > 0:
+                anos[str(ano)] = total
+        return nome, anos
+    with ThreadPoolExecutor(max_workers=10) as ex:
+        somas = {n: a for n, a in ex.map(um, nomes.items()) if a}
+    return _montar("PR", "Assembleia Legislativa do Paraná",
+                   "Ressarcimento de despesas (verba)",
+                   "API pública da Assembleia do Paraná (webservices.assembleia.pr.leg.br)",
+                   somas, 45, 75, "https://www.assembleia.pr.leg.br/")
+
+def coletar_pe():
+    base = "https://www.alepe.pe.gov.br/servicos/transparencia"
+    deps = json.loads(baixar(f"{base}/dep/deputados.php?leg=-16"))
+    def um(dep):
+        anos = {}
+        for ano in ANOS:
+            total = 0.0
+            for mes in range(1, 13):
+                try:
+                    d = json.loads(baixar(
+                        f"{base}/adm/verbaindenizatoria.php?dep={dep['id']}&ano={ano}&mes={mes}", 1))
+                except Exception:
+                    continue
+                total += sum(_valor_br(x.get("total")) for x in d)
+            if total > 0:
+                anos[str(ano)] = total
+        return dep["nome"], anos
+    with ThreadPoolExecutor(max_workers=24) as ex:
+        somas = {n: a for n, a in ex.map(um, deps) if a}
+    return _montar("PE", "Assembleia Legislativa de Pernambuco",
+                   "Verba indenizatória (reembolsos)",
+                   "Transparência da Alepe (alepe.pe.gov.br)",
+                   somas, 40, 70, "https://www.alepe.pe.gov.br/")
+
+def coletar_se():
+    import html as html_mod, urllib.parse
+    UA.update({"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"})
+    pagina = baixar("https://al.se.leg.br/portal-da-transparencia/despesas/"
+                    "ressarcimento-dos-deputados/").decode("utf-8", "replace")
+    links = re.findall(r'href="(/converter\.php[^"]*output_type=csv[^"]*)"', pagina)
+    def um(link):
+        url = "https://al.se.leg.br" + html_mod.unescape(link)
+        try:
+            texto = baixar(url.replace(" ", "%20"), 2).decode("utf-8", "replace")
+        except Exception:
+            return []
+        achados, nome, ano = [], None, None
+        for linha in texto.splitlines():
+            linha = linha.strip().strip('"')
+            m = re.match(r"Deputado:\s*(.+)", linha)
+            if m: nome = m.group(1).strip()
+            m = re.match(r"Competência:\s*\d{2}/(\d{4})", linha)
+            if m: ano = m.group(1)
+            m = re.match(r"Total:\s*R\$\s*([\d.,]+)", linha)
+            if m and nome and ano:
+                achados.append((nome, ano, _valor_br(m.group(1))))
+        return achados
+    somas = {}
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for achados in ex.map(um, links):
+            for nome, ano, valor in achados:
+                if int(ano) in ANOS:
+                    somas.setdefault(nome, {})
+                    somas[nome][ano] = somas[nome].get(ano, 0) + valor
+    return _montar("SE", "Assembleia Legislativa de Sergipe",
+                   "Ressarcimento de despesas (verba)",
+                   "Transparência da Alese (al.se.leg.br)",
+                   somas, 20, 40, "https://al.se.leg.br/")
+
+
+def coletar_go():
+    somas = {}
+    for ano in ANOS:
+        for mes in range(1, 13):
+            try:
+                d = json.loads(baixar(
+                    "https://transparencia.al.go.leg.br/api/transparencia/"
+                    f"verbas_indenizatorias.json?ano={ano}&mes={mes}&todos=true", 2))
+            except Exception:
+                continue
+            for x in d:
+                nome = (x.get("deputado") or {}).get("nome")
+                if not nome: continue
+                somas.setdefault(nome, {})
+                somas[nome][str(ano)] = somas[nome].get(str(ano), 0) + float(x.get("valor_indenizado") or 0)
+    return _montar("GO", "Assembleia Legislativa de Goiás",
+                   "Verba indenizatória (reembolsos)",
+                   "Transparência da Alego (transparencia.al.go.leg.br)",
+                   somas, 35, 85, "https://al.go.leg.br/")
+
+
 COLETORES = {"MG": coletar_mg, "SP": coletar_sp, "SC": coletar_sc,
              "CE": coletar_ce, "DF": coletar_df, "RJ": coletar_rj,
-             "BA": coletar_ba, "RO": coletar_ro, "MS": coletar_ms}
+             "BA": coletar_ba, "RO": coletar_ro, "MS": coletar_ms,
+             "PR": coletar_pr, "PE": coletar_pe, "SE": coletar_se, "GO": coletar_go}
 
 def main():
     ap = argparse.ArgumentParser()
