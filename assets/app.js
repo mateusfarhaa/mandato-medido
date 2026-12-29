@@ -416,12 +416,12 @@ const seletorEsfera=ativa=>`<div class="esferas">
 
 const ESTADOS_SEM_DADO={
   AC:"a assembleia não publica a verba por deputado",
-  AL:"a assembleia não publica a verba por deputado",
+  AL:"publica, mas só em PDF escaneado — leitura automática ainda inviável",
   AM:"a assembleia não publica a verba por deputado",
-  AP:"a assembleia não publica a verba por deputado",
+  AP:"publica, mas o portal bloqueia acesso de fora do Brasil",
   ES:"a fonte oficial bloqueia o acesso da nossa coleta",
   GO:"a fonte oficial bloqueia o acesso da nossa coleta",
-  MA:"só publica gasto agregado, sem separar por deputado",
+  MA:"publica por deputado, mas o portal bloqueia acesso de fora do Brasil",
   MT:"paga a verba em lote, sem separar por deputado",
   PA:"a assembleia não publica a verba por deputado",
   PB:"a assembleia não publica a verba por deputado",
@@ -595,7 +595,7 @@ async function telaDeputadoEstadual(uf,id){
          valores:mediaPorAno(Object.values(dados).flatMap(x=>x.deputados))},
       ])}
       <p class="nota">Fonte oficial: ${esc(e.fonte)}.
-      <a href="${d.fonte}" target="_blank" rel="noopener">Página na assembleia</a></p>
+      <a href="${d.fonte}" target="_blank" rel="noopener">Conferir na fonte oficial</a></p>
     </div>`;
 }
 
