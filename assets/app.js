@@ -19,11 +19,15 @@ function referencia(valores){ // valores: Map id->numero (só em exercício)
           maisQue: v => v==null?null:xs.filter(x=>x<v).length,   // quantos gastam menos
           posicao: v => v==null?null:xs.filter(x=>x>v).length+1}; // 1 = o que mais gasta
 }
-const deCada10 = (ref,v) => Math.round(10*ref.maisQue(v)/ref.total);
-const verba = d => d.verba_gabinete ?? null;
+const normalizar=t=>(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const deCada10 = (ref,v) => Math.min(9, Math.round(10*ref.maisQue(v)/ref.total));
+const verba = d => (d.verba_gabinete>0 ? d.verba_gabinete : null);
 const salario = d => d.salario ?? null;
-function custo2026(d){ const v=verba(d), s=salario(d);
-  return (v==null||s==null) ? null : d.ceap_2026+v+s*12; }
+const auxilioValor = d => (d.auxilio_moradia_valor>0 ? d.auxilio_moradia_valor : null);
+function custo2026(d){ const v=verba(d), s=salario(d), a=auxilioValor(d);
+  return (v==null||s==null) ? null : d.ceap_2026+v+s*12+(a?a*12:0); }
+const diasPlenario = d => (d.presenca||[]).reduce((a,v)=>a+(v||0),0);
+const periodoCheio2026 = d => diasPlenario(d)>=90;
 function refDe(fn){ const map=new Map();
   for (const d of DEPUTADOS) if (d.em_exercicio) { const v=fn(d); if(v!=null) map.set(d.id,v); }
   return referencia(map); }
@@ -65,7 +69,7 @@ function telaLista(){
     <div class="kpis">
       <div class="kpi"><div class="rotulo">Um deputado típico custa</div>
         <div class="valor">${fmtR$(refCusto.tipico)}</div>
-        <div class="detalhe">em 2026: cota + gabinete + salário. Metade custa menos que isso, metade custa mais.</div></div>
+        <div class="detalhe">em 2026: cota + gabinete + salário + auxílio-moradia de quem recebe. Metade custa menos que isso, metade custa mais.</div></div>
       <div class="kpi"><div class="rotulo">Cota típica no mandato</div>
         <div class="valor">${fmtR$(refCeap.tipico)}</div>
         <div class="detalhe">só a cota parlamentar (CEAP), somando 2023 a 2026.</div></div>
@@ -83,11 +87,13 @@ function telaLista(){
     <div class="grade" id="grade"></div>`;
   const grade=document.getElementById("grade");
   const desenhar=()=>{
-    const q=document.getElementById("q").value.toLowerCase();
+    const q=normalizar(document.getElementById("q").value);
     const p=document.getElementById("partido").value, u=document.getElementById("uf").value;
-    const lista=DEPUTADOS.filter(d=>(!q||d.nome.toLowerCase().includes(q))
+    const lista=DEPUTADOS.filter(d=>(!q||normalizar(d.nome).includes(q))
       &&(!p||d.partido===p)&&(!u||d.uf===u));
-    grade.innerHTML=lista.map(cartaoDep).join("")||'<p class="nota">Nenhum deputado encontrado.</p>';
+    grade.innerHTML=(lista.slice(0,120).map(cartaoDep).join("")
+      ||'<p class="nota">Nenhum deputado encontrado.</p>')
+      +(lista.length>120?`<p class="nota">Mostrando 120 de ${lista.length} — refine a busca pra ver os outros.</p>`:"");
   };
   for (const id of ["q","partido","uf"])
     document.getElementById(id).addEventListener("input",()=>{evento("busca");desenhar();});
@@ -110,7 +116,8 @@ function graficoComparativo(titulo, valor, ref, nome, verbo="Gasta"){
       ? `<span class="mais">${fmtR$(dif)} a mais</span> que o deputado típico (${fmtR$(ref.tipico)}).`
       : `<span class="menos">${fmtR$(dif)} a menos</span> que o deputado típico (${fmtR$(ref.tipico)}).`}
       ${verbo} mais que <b>${deCada10(ref,valor)} de cada 10</b> deputados —
-      é o <b>${ref.posicao(valor)}º</b> da lista, de ${ref.total}.</p></div>`;
+      é o <b>${Math.min(ref.posicao(valor),ref.total)}º</b> da lista, entre os
+      ${ref.total} em exercício com esse dado.</p></div>`;
 }
 
 function barraPresenca(titulo, valores, unidade){
@@ -145,10 +152,13 @@ function telaPerfil(id){
   const custo=custo2026(d);
   const imovel=d.imovel_funcional?.faz_uso
     ? `<span class="selo">mora em imóvel da Câmara desde ${esc(d.imovel_funcional.desde||"")}</span>` : "";
-  const aux=d.auxilio_moradia ? "recebe auxílio-moradia" : "não recebe auxílio-moradia";
+  const auxV=auxilioValor(d);
+  const aux=auxV?`auxílio-moradia de ${fmtR$(auxV)} por mês (entra no custo)`
+    :d.auxilio_moradia?"recebe auxílio-moradia (valor não localizado — fora do custo)"
+    :"não recebe auxílio-moradia";
   const totalDias=(presencas||0)+(just||0)+(naoJust||0);
   const pct=n=>totalDias?100*(n||0)/totalDias:0;
-  const maiorAno=Math.max(1,...prod.map(([,v])=>v[0]+v[1]));
+  const maiorAno=Math.max(1,...prod.map(([,v])=>v[0]));
   app.innerHTML=`
     <div class="perfil-cabeca"><img src="${esc(d.foto)}" alt="">
       <div><h1>${esc(d.nome)}</h1>
@@ -157,7 +167,7 @@ function telaPerfil(id){
     <div class="kpis">
       <div class="kpi"><div class="rotulo">Custa em 2026</div>
         <div class="valor">${fmtR$(custo)}</div>
-        <div class="detalhe">cota + gabinete + salário do ano</div>
+        <div class="detalhe">cota + gabinete + salário${auxV?" + auxílio-moradia":""} do ano</div>
         ${custo!=null?`<p class="frase">Gasta mais que <b>${deCada10(refCusto,custo)} de cada 10</b> deputados.</p>`:""}</div>
       <div class="kpi"><div class="rotulo">Foi trabalhar em 2026</div>
         <div class="valor">${presencas==null?"—":presencas+" dias"}</div>
@@ -175,8 +185,8 @@ function telaPerfil(id){
       ${graficoComparativo("Custo total em 2026", custo, refCusto, d.nome)}
       ${graficoComparativo("Cota parlamentar no mandato inteiro (2023–2026)", d.ceap_total, refCeap, d.nome)}
       ${graficoComparativo("Equipe do gabinete em 2026", verba(d), refVerba, d.nome)}
-      <p class="nota">Salário: ${fmtR$(salario(d))} por mês · ${aux}.
-      O gasto com a equipe cobre os meses que a Câmara já publicou em 2026 (pode estar parcial).
+      <p class="nota">Salário: ${fmtR$(salario(d))} por mês (×12 no custo, sem 13º nem descontos) · ${aux}.
+      O gasto com a equipe cobre ${d.verba_gabinete_meses?`os ${d.verba_gabinete_meses} meses`:"os meses"} que a Câmara já publicou em 2026 (pode estar parcial).
       Mostramos o valor cheio, sem desconto por estado: quem gasta mais, aparece gastando mais.</p></div>
 
     <div class="cartao"><h2>Dinheiro da campanha de 2022</h2>
@@ -186,6 +196,7 @@ function telaPerfil(id){
       ${d.total_campanha!=null?`<p class="nota">A campanha inteira arrecadou
         ${fmtR$(d.total_campanha)}${d.fundo_eleitoral!=null&&d.total_campanha>0
           ? ` — o fundo eleitoral foi ${Math.round(100*d.fundo_eleitoral/d.total_campanha)}% disso` : ""}.
+        ${d.fundo_partidario>0?`Do fundo partidário (outro dinheiro público) foram ${fmtR$(d.fundo_partidario)}. `:""}
         Fonte: TSE, prestação de contas eleitorais 2022.</p>`:""}
       ${d.fundo_eleitoral_2026!=null?`
       <h3 style="margin-top:20px">E na campanha de 2026</h3>
@@ -198,23 +209,28 @@ function telaPerfil(id){
 
     <div class="cartao"><h2>Presença em 2026: plenário e comissões</h2>
       <p class="explica">Atenção ao truque: no plenário, a Câmara só conta os dias
-      com votação — em 2026 foram ${totalDias||98} dias no ano inteiro, e basta
-      registrar presença naquele dia. Nas comissões é onde o trabalho de verdade
-      acontece toda semana, então olhe os dois juntos.</p>
+      com votação${totalDias>=90?` — em 2026 foram ${totalDias} dias no ano inteiro`
+        :` — para este deputado foram ${totalDias} dias no período dele em 2026 (entrou ou saiu no meio do ano)`},
+      e basta registrar presença naquele dia. Nas comissões é onde o trabalho de
+      verdade acontece toda semana, então olhe os dois juntos.</p>
       ${barraPresenca("Plenário (dias de votação)", d.presenca, "dias")}
       ${barraPresenca("Comissões (reuniões)", d.comissoes, "reuniões")}
-      ${!(d.comissoes||[]).some(v=>v!=null)?'<p class="nota">Presença em comissões entra na próxima coleta diária.</p>':""}
+      ${!(d.comissoes||[]).some(v=>v>0)?'<p class="nota">Sem reuniões de comissão registradas para este deputado (não é membro de comissão ou a Câmara não publicou).</p>':""}
     </div>
 
     <div class="cartao"><h2>Projetos por ano</h2>
       <p class="explica">Só projetos de verdade (lei, PEC…), sem contar requerimento e homenagem.</p>
-      <div class="colunas">${prod.map(([ano,v])=>`
+      <div class="colunas">${[2023,2024,2025,2026].map(ano=>{const v=d.producao[ano]||[0,0];return `
         <div class="coluna"><span class="n">${v[0]}</span>
         <div class="barra-v" style="height:${Math.max(3,100*v[0]/maiorAno)}%"></div>
-        <span class="ano">${ano}</span></div>`).join("")}</div>
-      ${Object.keys(situacoes).length?`<p class="nota">Onde esses projetos estão hoje:
+        <span class="ano">${ano}</span></div>`;}).join("")}</div>
+      ${Object.keys(situacoes).length?`<p class="nota">Onde estão hoje os projetos
+        que ele apresentou ou assinou junto:
         ${Object.entries(situacoes).sort((a,b)=>b[1]-a[1]).slice(0,5)
           .map(([s,n])=>`${esc(s)} (${n})`).join(" · ")}</p>`:""}
+      ${d.outras_producao?`<p class="nota">Fora do número principal (requerimento,
+        homenagem etc.): ${Object.entries(d.outras_producao).sort((a,b)=>b[1]-a[1])
+          .map(([t,n])=>`${esc(t)} ${n}`).join(" · ")}.</p>`:""}
     </div>
     <p class="nota">Confira na fonte: <a href="${esc(d.fonte)}">cadastro oficial na Câmara</a>
     ${d.pagina_fonte?`· <a href="${esc(d.pagina_fonte)}">página oficial do deputado</a>`:""}</p>`;
@@ -222,38 +238,57 @@ function telaPerfil(id){
 
 function telaRankings(){
   evento("rankings");
-  // [função, ordem] — "desc" maior primeiro, "asc" menor primeiro
+  const cheio=d=>periodoCheio2026(d);
+  const taxaComissao=d=>{const c=d.comissoes||[];const t=(c[0]||0)+(c[1]||0)+(c[2]||0);
+    return t>=20?(c[2]||0)/t:null;};
+  // [função, ordem, filtro extra, nota da base]
   const criterios={
-    "Quem mais custa em 2026": [custo2026,"desc"],
-    "Quem menos custa em 2026": [custo2026,"asc"],
-    "Quem mais gastou da cota no mandato": [d=>d.ceap_total,"desc"],
-    "Quem menos gastou da cota no mandato": [d=>d.ceap_total,"asc"],
-    "Quem mais faltou sem justificativa": [d=>d.presenca[2] ?? null,"desc"],
-    "Quem mais faltou em comissões": [d=>(d.comissoes||[])[2] ?? null,"desc"],
-    "Quem mais recebeu do fundo eleitoral": [d=>d.fundo_eleitoral ?? null,"desc"],
-    "Quem menos recebeu do fundo eleitoral": [d=>d.fundo_eleitoral ?? null,"asc"],
-    "Quem mais recebeu do fundo eleitoral em 2026": [d=>d.fundo_eleitoral_2026 ?? null,"desc"],
-    "Quem menos recebeu do fundo eleitoral em 2026": [d=>d.fundo_eleitoral_2026 ?? null,"asc"],
-    "Quem mais apresentou projetos": [meritoTotal,"desc"],
-    "Quem menos apresentou projetos": [meritoTotal,"asc"],
+    "Quem mais custa em 2026": [custo2026,"desc",null,""],
+    "Quem menos custa em 2026": [custo2026,"asc",cheio,
+      "Só quem estava em exercício o ano quase todo — quem entrou no meio não entra, pra não premiar ausência."],
+    "Quem mais gastou da cota no mandato": [d=>d.ceap_total,"desc",null,""],
+    "Quem menos gastou da cota no mandato": [d=>d.ceap_total,"asc",
+      d=>cheio(d)&&d.ceap_total>0,
+      "Só quem estava em exercício o ano quase todo e gastou alguma cota."],
+    "Quem mais faltou sem justificativa": [d=>d.presenca[2] ?? null,"desc",null,
+      "Faltas em dias de votação no plenário."],
+    "Quem mais faltou em comissões": [taxaComissao,"desc",null,
+      "Proporção de faltas sem justificativa nas reuniões de comissão (só quem tem 20+ reuniões)."],
+    "Quem mais recebeu do fundo eleitoral": [d=>d.fundo_eleitoral ?? null,"desc",null,""],
+    "Quem menos recebeu do fundo eleitoral": [d=>d.fundo_eleitoral ?? null,"asc",
+      d=>d.total_campanha>0,
+      "Só quem tem campanha localizada no TSE — sem receita localizada não vira zero."],
+    "Quem mais recebeu do fundo eleitoral em 2026": [d=>d.fundo_eleitoral_2026 ?? null,"desc",null,""],
+    "Quem menos recebeu do fundo eleitoral em 2026": [d=>d.fundo_eleitoral_2026 ?? null,"asc",
+      d=>d.total_campanha_2026>0,
+      "Só quem concorreu e tem campanha localizada no TSE em 2026."],
+    "Quem mais apresentou projetos": [meritoTotal,"desc",null,""],
+    "Quem menos apresentou projetos": [meritoTotal,"asc",cheio,
+      "Só quem estava em exercício o ano quase todo."],
   };
   app.innerHTML=`<h1>Rankings</h1><p class="sub">Os 50 primeiros de cada lista, só deputados em exercício hoje.</p>
     <div class="abas">${Object.keys(criterios).map((c,i)=>
       `<button data-c="${esc(c)}" class="${i===0?"ativa":""}">${esc(c)}</button>`).join("")}</div>
     <div id="tabela"></div>`;
   const desenhar=nome=>{
-    const [fn,ordem]=criterios[nome];
-    const linhas=DEPUTADOS.filter(d=>EM_EXERCICIO.has(String(d.id)))
+    const [fn,ordem,filtro,nota]=criterios[nome];
+    const linhas=DEPUTADOS.filter(d=>EM_EXERCICIO.has(String(d.id))&&(!filtro||filtro(d)))
       .map(d=>[d,fn(d)]).filter(([,v])=>v!=null)
       .sort((a,b)=>ordem==="desc"?b[1]-a[1]:a[1]-b[1]).slice(0,50);
     const dinheiro = nome.includes("custa")||nome.includes("cota")||nome.includes("fundo");
     const teto = Math.max(1,...linhas.map(([,v])=>v));
-    document.getElementById("tabela").innerHTML=`<table>
+    let posicao=0, anterior=null;
+    const comPosicao=linhas.map(([d,v],i)=>{
+      if(v!==anterior){posicao=i+1;anterior=v;} return [d,v,posicao];});
+    document.getElementById("tabela").innerHTML=
+      (nota?`<p class="nota">${nota}</p>`:"")+`<table>
       <tr><th></th><th>Deputado</th><th>Partido/UF</th><th class="num">Total</th></tr>
-      ${linhas.map(([d,v],i)=>`<tr><td class="pos">${i+1}º</td>
+      ${comPosicao.map(([d,v,pos])=>`<tr><td class="pos">${pos}º</td>
         <td><a href="#/deputado/${d.id}">${esc(d.nome)}</a></td>
         <td>${esc(d.partido)}/${esc(d.uf)}</td>
-        <td class="num">${dinheiro?fmtR$(v):fmtN(v)}
+        <td class="num">${nome.includes("comissões")
+          ?`${d.comissoes[2]} de ${(d.comissoes[0]||0)+(d.comissoes[1]||0)+(d.comissoes[2]||0)} (${Math.round(v*100)}%)`
+          :dinheiro?fmtR$(v):fmtN(v)}
           <div class="mini"><i style="width:${100*v/teto}%"></i></div></td></tr>`).join("")}
       </table>`;
   };
@@ -267,7 +302,7 @@ function telaComparar(){
   evento("comparar");
   const opcoes=DEPUTADOS.map(d=>`<option value="${d.id}">${esc(d.nome)} (${esc(d.partido)}/${esc(d.uf)})</option>`).join("");
   app.innerHTML=`<h1>Comparar deputados</h1>
-    <p class="sub">Escolha dois nomes. O número em vermelho é o maior dos dois.</p>
+    <p class="sub">Escolha dois nomes. O número em negrito é o maior dos dois.</p>
     <div class="busca"><select id="a">${opcoes}</select><select id="b">${opcoes}</select></div>
     <div id="resultado"></div>`;
   const desenhar=()=>{
@@ -294,7 +329,7 @@ function telaComparar(){
         const vals=ids.map(id=>fn(DEPUTADOS.find(x=>String(x.id)===id)));
         const maior=Math.max(...vals.filter(v=>v!=null));
         return `<tr><td>${r}</td>${vals.map(v=>
-          `<td class="num ${v===maior&&vals[0]!==vals[1]?"vencedor":""}">${fmt(v)}</td>`).join("")}</tr>`;}).join("")}
+          `<td class="num" ${v===maior&&vals[0]!==vals[1]?'style="font-weight:800"':""}>${fmt(v)}</td>`).join("")}</tr>`;}).join("")}
       </table>`;
   };
   document.getElementById("a").onchange=document.getElementById("b").onchange=desenhar;
@@ -328,7 +363,7 @@ async function telaMapa(){
     "Quanto custa um deputado típico em 2026":[custo2026,fmtR$],
     "Cota típica no mandato":[d=>d.ceap_total,fmtR$],
     "Fundo eleitoral típico em 2022":[d=>d.fundo_eleitoral ?? null,fmtR$],
-    "Faltas em comissões (média)":[d=>(d.comissoes||[])[2] ?? null,v=>v.toFixed(1).replace(".",",")],
+    "Faltas em comissões (típico)":[d=>(d.comissoes||[])[2] ?? null,fmtN],
     "Projetos apresentados (típico)":[meritoTotal,fmtN],
   };
   app.innerHTML=`<h1>O Brasil no mapa</h1>
@@ -351,8 +386,7 @@ async function telaMapa(){
     }
     const saida={};
     for(const [uf,xs] of Object.entries(porUF))
-      saida[uf]={valor:metricaAtual.includes("média")
-        ? xs.reduce((a,b)=>a+b,0)/xs.length : mediana(xs), n:xs.length};
+      saida[uf]={valor:mediana(xs), n:xs.length};
     return saida;
   };
   const desenharPainel=()=>{
@@ -389,13 +423,18 @@ async function telaMapa(){
         const v=valores[uf];
         const t=v?(v.valor-min)/((max-min)||1):0;
         return `<path d="${d}" data-uf="${uf}" fill="${v?corMapa(t):"#1c2636"}"
-          class="${uf===ufAtual?"selecionado":""}">
+          class="${uf===ufAtual?"selecionado":""}" tabindex="0" role="button"
+          aria-label="${NOMES_UF[uf]}: ${v?fmt(v.valor):"sem dados"}">
           <title>${NOMES_UF[uf]}: ${v?fmt(v.valor):"sem dados"}</title></path>`;}).join("")}
       ${Object.entries(SIGLA_XY).map(([uf,[x,y]])=>
         `<text x="${x}" y="${y}">${uf}</text>`).join("")}
       </svg>`;
-    document.querySelectorAll("#mapa path").forEach(p=>p.onclick=()=>{
-      ufAtual=p.dataset.uf; evento("mapa-estado"); desenharMapa(); desenharPainel();});
+    document.querySelectorAll("#mapa path").forEach(p=>{
+      const escolher=()=>{ufAtual=p.dataset.uf; evento("mapa-estado");
+        desenharMapa(); desenharPainel();};
+      p.onclick=escolher;
+      p.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();escolher();}};
+    });
   };
   document.querySelectorAll(".abas button").forEach(b=>b.onclick=()=>{
     document.querySelectorAll(".abas button").forEach(x=>x.classList.remove("ativa"));
@@ -405,7 +444,6 @@ async function telaMapa(){
 }
 
 
-const normalizar=t=>(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 let ESTADUAL=null;
 async function carregarEstadual(){
   if(ESTADUAL) return ESTADUAL;
@@ -432,10 +470,19 @@ const ESTADOS_EM_REVISAO={
 };
 const REVISAO_GRAVE=new Set(["RJ","DF","RS"]);
 const ESTADOS_MANUAIS=new Set(["AP","MA","RS"]); // portal bloqueia coleta automática
+const ESTADOS_NOTAS={
+  RR:"Quase todos os deputados ficam no teto de R$ 50 mil/mês — o ranking discrimina pouco.",
+  AM:"O ano é o do pagamento, não o da despesa: pagamento atrasado cai no ano seguinte.",
+  ES:"A série oficial só começa em agosto de 2024.",
+};
 const avisoRevisao=uf=>ESTADOS_EM_REVISAO[uf]?`<div class="aviso-revisao">
   <b>Número em revisão.</b> Neste estado, ${ESTADOS_EM_REVISAO[uf]}.
   ${REVISAO_GRAVE.has(uf)?"Por isso a gente escondeu os valores até corrigir — número errado a gente não mostra como se fosse certo."
     :"Use com cuidado até a coleta voltar."}</div>`:"";
+const baseTipicoEstadual=e=>{
+  const completos=e.deputados.filter(d=>anosDoDeputado(d).length>=4);
+  return completos.length>=5?completos:e.deputados;
+};
 const dataColeta=e=>e.coletado_em
   ?`Atualizado em ${new Date(e.coletado_em).toLocaleDateString("pt-BR")}.`
   :"Sem data de coleta registrada (coleta manual ou anterior a esta marcação).";
@@ -469,7 +516,7 @@ async function telaEstadual(){
       ${REVISAO_GRAVE.has(e.uf)
         ?`<p class="nota selo-revisao">número em revisão — valor escondido até corrigir</p>`
         :`<p class="nota">${esc(e.rotulo_verba)}: deputado típico
-          <b>${fmtR$(mediana(e.deputados.map(d=>d.verba_total)))}</b> no mandato</p>
+          <b>${fmtR$(mediana(baseTipicoEstadual(e).map(d=>d.verba_total)))}</b> no mandato</p>
           ${ESTADOS_EM_REVISAO[e.uf]?`<p class="nota selo-revisao">coleta travada — número pode estar velho</p>`:""}`}
       <p class="nota">${dataColeta(e)}</p>
     </a>`).join("")}
@@ -492,7 +539,7 @@ async function telaEstado(uf){
   if(!e){ app.innerHTML=`${seletorEsfera("estadual")}<h1>${NOMES_UF[uf]||uf}</h1>
     <p class="sub">Este estado ainda não está ligado: ou a assembleia não
     publica os dados em formato utilizável, ou a gente ainda não chegou nele.</p>`; return; }
-  const tipico=mediana(e.deputados.map(d=>d.verba_total));
+  const tipico=mediana(baseTipicoEstadual(e).map(d=>d.verba_total));
   const ordenados=[...e.deputados].sort((a,b)=>b.verba_total-a.verba_total);
   const max=ordenados[0]?.verba_total||1;
   const grave=REVISAO_GRAVE.has(uf);
@@ -500,9 +547,10 @@ async function telaEstado(uf){
     <h1>Deputados estaduais de ${NOMES_UF[uf]}</h1>
     ${avisoRevisao(uf)}
     <p class="sub">${e.casa}. ${esc(e.rotulo_verba)} de 2023 a 2026${grave?"":", do maior pro menor"}.
-    ${grave?"":`O deputado típico usou <b>${fmtR$(tipico)}</b>.`}
+    ${grave?"":`O deputado típico (entre quem tem dado dos 4 anos) usou <b>${fmtR$(tipico)}</b>.`}
     Fonte: ${esc(e.fonte)}. ${dataColeta(e)}
     ${ESTADOS_MANUAIS.has(uf)?"Este estado é coletado à mão, porque o portal bloqueia a coleta automática.":""}</p>
+    ${ESTADOS_NOTAS[uf]?`<p class="sub">${ESTADOS_NOTAS[uf]}</p>`:""}
     ${AVISO_COMPARABILIDADE}
     <input class="busca" id="busca-est" type="search" placeholder="Buscar pelo nome…">
     <div id="lista-est"></div>`;
@@ -541,8 +589,15 @@ function graficoLinha(series){
       <text x="${P-10}" y="${y(v)+5}" text-anchor="end" fill="#8fa3bf" font-size="13">${rotulo(v)}</text>`).join("")}
     <line x1="${P}" x2="${P}" y1="${PT}" y2="${H-PB}" stroke="rgba(148,163,184,.45)"/>
     <line x1="${P}" x2="${W-PR}" y1="${H-PB}" y2="${H-PB}" stroke="rgba(148,163,184,.45)"/>
-    ${series.map(s=>`<polyline points="${anos.map((a,i)=>s.valores[a]!=null?`${x(i)},${y(s.valores[a])}`:"").filter(Boolean).join(" ")}"
-      fill="none" stroke="${s.cor}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`).join("")}
+    ${series.map(s=>{
+      const segmentos=[]; let atual=[];
+      anos.forEach((a,i)=>{ if(s.valores[a]!=null) atual.push(`${x(i)},${y(s.valores[a])}`);
+        else if(atual.length){segmentos.push(atual);atual=[];} });
+      if(atual.length) segmentos.push(atual);
+      return segmentos.filter(seg=>seg.length>1).map(seg=>
+        `<polyline points="${seg.join(" ")}" fill="none" stroke="${s.cor}"
+          stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`).join("");
+    }).join("")}
     ${series.map(s=>anos.map((a,i)=>s.valores[a]==null?"":`
       <circle cx="${x(i)}" cy="${y(s.valores[a])}" r="4.5" fill="#0b1220" stroke="${s.cor}" stroke-width="3">
       <title>${s.rotulo} ${a}: ${fmtR$(s.valores[a])}</title></circle>`).join("")).join("")}
@@ -577,10 +632,11 @@ async function telaDeputadoEstadual(uf,id){
   const dados=await carregarEstadual();
   const e=dados[uf]; const d=e?.deputados.find(x=>String(x.id)===String(id));
   if(!d){ app.innerHTML=`<p>Deputado não localizado.</p>`; return; }
-  const valores=e.deputados.map(x=>x.verba_total);
+  const base=baseTipicoEstadual(e);
+  const valores=base.map(x=>x.verba_total);
   const tipico=mediana(valores);
   const acima=valores.filter(v=>v<d.verba_total).length;
-  const deCada10=Math.round(acima/valores.length*10);
+  const deCada10=Math.min(9,Math.round(acima/valores.length*10));
   const anos=Object.entries(d.verba_ano).sort();
   const maxAno=Math.max(...anos.map(([,v])=>v),1);
   const posicao=[...valores].sort((a,b)=>b-a).indexOf(d.verba_total)+1;
@@ -595,11 +651,11 @@ async function telaDeputadoEstadual(uf,id){
       <div class="kpi"><div class="rotulo">${esc(e.rotulo_verba)} no mandato</div>
         <div class="valor">${fmtR$(d.verba_total)}</div>
         <div class="detalhe">${periodoTexto(uf,d)}</div>
-        <p class="frase">Usou mais que <b>${deCada10} de cada 10</b> deputados de ${NOMES_UF[uf]}.</p></div>
+        <p class="frase">Usou mais que <b>${deCada10} de cada 10</b> deputados de ${NOMES_UF[uf]} com dado dos 4 anos.</p></div>
       <div class="kpi"><div class="rotulo">Posição no estado</div>
         <div class="valor">${posicao}º <span style="font-size:16px;color:var(--muted)">de ${valores.length}</span></div>
         <div class="detalhe">do que mais usou pro que menos usou</div>
-        <p class="frase">O deputado típico usou <b>${fmtR$(tipico)}</b>.</p></div>
+        <p class="frase">O deputado típico (4 anos de dado) usou <b>${fmtR$(tipico)}</b>.</p></div>
       <div class="kpi"><div class="rotulo">Por mês, em média</div>
         <div class="valor">${fmtR$(d.verba_total/meses)}</div>
         <div class="detalhe">total do mandato dividido por ${meses} meses</div></div>
@@ -626,8 +682,10 @@ async function telaDeputadoEstadual(uf,id){
       (e períodos diferentes, como o ES, que só tem dado de ago/2024 em diante) —
       serve de referência grossa, não de comparação justa. Estados em revisão
       (RJ, DF, RS) ficam fora dela.</p>
+      ${ESTADOS_NOTAS[uf]?`<p class="nota">${ESTADOS_NOTAS[uf]}</p>`:""}
       <p class="nota">Fonte oficial: ${esc(e.fonte)}. ${dataColeta(e)}
-      <a href="${d.fonte}" target="_blank" rel="noopener">Conferir na fonte oficial</a></p>
+      <a href="${d.fonte}" target="_blank" rel="noopener">${e.deputados.some(x=>x.fonte!==d.fonte)
+        ?"Conferir na fonte oficial":"Página da fonte oficial (consulta geral da casa)"}</a></p>
     </div>`}`;
 }
 
@@ -641,7 +699,10 @@ function telaMetodologia(){
     Se a fonte não publica, a gente escreve “não localizado” — nunca chuta
     um número.</p>
     <p><strong>Custo é o valor cheio.</strong> Somamos cota parlamentar,
-    equipe do gabinete e salário, mostrando cada parte separada. Não
+    equipe do gabinete, salário (mensal ×12, sem a parcela de dezembro nem
+    descontos) e o auxílio-moradia de quem recebe, mostrando cada parte
+    separada. O ano da cota é o do arquivo de reembolso da Câmara: estorno
+    de ano anterior pode aparecer como valor negativo. Não
     descontamos nada por causa do estado do deputado: quem gasta mais,
     aparece gastando mais. Quem mora em imóvel da Câmara ganha um selo, sem
     inventarmos um preço pra isso.</p>
