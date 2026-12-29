@@ -1,34 +1,56 @@
 # Mandato Medido
 
 Site público e gratuito de observabilidade de políticos brasileiros:
-presença, faltas, produção legislativa e custo total efetivo do mandato
-(subsídio, auxílio-moradia ou imóvel funcional, CEAP e verba de gabinete),
-sempre em valor absoluto, com média, mediana e percentil da Casa.
+quanto custa, quantas vezes faltou, quantos projetos apresentou — em
+linguagem simples, só com número oficial.
+
+No ar em https://mandatomedido.vercel.app
 
 **Regra de ouro:** só entra dado de fonte oficial do governo brasileiro —
-API de Dados Abertos da Câmara, arquivos oficiais em lote (CSV/ZIP) e
-páginas oficiais da Câmara. Cada coleta guarda o snapshot bruto com URL
-de origem, data/hora e SHA-256 para auditoria.
+Câmara dos Deputados, TSE e as assembleias estaduais. Se a fonte não
+publica, o site diz isso em vez de inventar número. Número errado
+conhecido fica escondido com aviso de revisão até corrigir.
 
-## Estrutura
+## O que tem
 
-- `ingestao/` — script de coleta oficial (Python puro, sem dependências)
-  e seus testes. Veja `ingestao/README.md`.
-- `.github/workflows/coleta.yml` — coleta completa diária no GitHub
-  Actions: baixa os dados oficiais de todos os deputados da legislatura,
-  guarda o snapshot bruto como artefato e commita os JSONs em
-  `ingestao/dados/`.
+- **Deputados federais** (legislatura 57, 2023–2026): custo em 2026 com
+  parcelas visíveis (cota CEAP + equipe do gabinete + salário +
+  auxílio-moradia de quem recebe; imóvel funcional é selo, sem preço
+  inventado), presença em plenário (só dias de votação) e em comissões,
+  produção de mérito (autoria separada de coautoria), fundo eleitoral
+  TSE 2022 e 2026, rankings, comparador e mapa.
+- **Deputados estaduais** (25 estados com dado; AC e MT sem publicação
+  por deputado, declarado no site): verba da assembleia por deputado,
+  ano a ano. Cada estado tem regra e teto próprios — o site avisa que
+  não é comparável entre estados nem com o custo federal.
+
+## Como funciona
+
+- `ingestao/` — coletores em Python puro (sem dependências), um por
+  fonte oficial, com travas: cobertura de meses, regressão de total,
+  contagem esperada. Falha mantém o dado anterior e marca no resumo
+  (`ingestao/dados/coleta-estadual.json`); soma parcial nunca publica
+  como total. Veja `ingestao/README.md`.
+- `.github/workflows/coleta.yml` — coleta diária no GitHub Actions
+  (cron 23:17, pelo atraso do GitHub cai de manhã), commita os JSONs em
+  `ingestao/dados/` e fica **vermelho** se algo falhar. AP, MA e RS são
+  coletados à mão (portal bloqueia IP de fora do Brasil).
+- `.github/workflows/ci.yml` — testes e lint em todo push/PR.
+- Site estático (`index.html`, `assets/`) lendo os JSONs commitados;
+  deploy automático na Vercel a cada push. Métricas de uso com Umami
+  (sem cookies).
 
 ## Rodar localmente
 
 ```bash
 cd ingestao
 python3 -m unittest discover -s tests
-python3 ingest.py --legislatura 57 --anos 2026 --amostra 5
+python3 ingest.py --legislatura 57 --anos 2026 --amostra 5   # teste, grava em dados/parcial/
+python3 estadual.py --estados MG SP                          # coleta estadual pontual
 ```
 
-## Estado
+## Auditoria
 
-MVP em construção: deputados federais da legislatura 57. Depois:
-senadores, assembleias estaduais e câmaras municipais, nessa ordem,
-com cobertura honesta onde a fonte oficial não publica.
+Em 29/12/2026 o projeto passou por auditoria completa (fontes, fórmulas,
+pipeline e tela). As correções são aplicadas em ondas; estados com
+número em revisão aparecem sinalizados no próprio site.

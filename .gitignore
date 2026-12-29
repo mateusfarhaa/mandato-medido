@@ -1,5 +1,11 @@
 __pycache__/
 *.pyc
 ingestao/dados/brutos/
+ingestao/dados/parcial/
 sonda.txt
 sonda-*.html
+ap_amostra.html
+*.pdf
+*.zip
+.env
+*.tmp
