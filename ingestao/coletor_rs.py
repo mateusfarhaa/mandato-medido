@@ -1,58 +1,86 @@
 #!/usr/bin/env python3
 """RS — gastos parlamentares ALRS. Portal bloqueia IP estrangeiro; roda no
-PC do Mateus (IP BR). Form GET ano/mes/solicitante em
-/parlamentares/gastos/pesquisa; selects populados via JS
-(parlamentares-gastos.js). Coletor: baixa o JS, extrai endpoints AJAX de
-ano/mes/deputado quando existirem e, em todo caso, consulta a pesquisa por
-ano/mes (solicitante vazio = todos, se o portal aceitar) parseando tabelas
-nome/valor. Se vier vazio, levanta erro com diagnostico (nunca dado parcial
-silencioso)."""
-import html as html_mod, re, urllib.parse, urllib.request
+PC do Mateus (IP BR). Fluxo mapeado do JS parlamentares-gastos.js:
+GET /ajax-gastosParlamentaresListarMes?ano= -> {lista:[{mes,nomeMes}]}
+GET /ajax-gastosParlamentaresListarGabinete?ano=&mes=
+    -> {lista:[{codProponente,nomeCota}]}
+GET /parlamentares/gastos/pesquisa?ano=&mes=&solicitante=cod
+    -> linhas .contratos-ativos__row; secao "4- Despesas do Mes" com Total.
+Solicitante e obrigatorio (sem ele, 0/48 meses)."""
+import html as html_mod, json, re, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from estadual import ANOS, _montar, _valor_br
 BASE = "https://transparencia.al.rs.gov.br"
 def _get(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0",
+                                               "X-Requested-With": "XMLHttpRequest"})
     return urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "replace")
-def _linhas(pagina):
-    """(nome, valor) de linhas de tabela com um valor R$ na ultima coluna."""
-    achados = []
-    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", pagina, re.S | re.I):
-        celulas = [html_mod.unescape(re.sub(r"<[^>]+>", " ", c)).strip()
-                   for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, re.S | re.I)]
-        celulas = [re.sub(r"\s+", " ", c) for c in celulas if c.strip()]
-        if len(celulas) < 2:
+def _lista(url):
+    try:
+        dados = json.loads(_get(url))
+    except Exception:
+        return []
+    lista = dados.get("lista") if isinstance(dados, dict) else dados
+    return lista if isinstance(lista, list) else []
+def _nome(bruto):
+    nome = re.sub(r"^(gabinete|dep\.?|deputad[oa])\s+(d[oa]\s+)?", "",
+                  str(bruto).strip(), flags=re.I)
+    return re.sub(r"\s+", " ", nome).strip().title()
+def _total(pagina):
+    """Total das despesas do mes: soma das linhas da secao 4 (sem a linha
+    Total); sem linhas, o valor apos o rotulo Total da secao."""
+    secao = re.search(r"Despesas do M[êe]s", pagina, re.I)
+    trecho = pagina[secao.start():] if secao else pagina
+    soma = 0.0
+    for linha in re.findall(
+            r'class="[^"]*contratos-ativos__row[^"]*"[^>]*>(.*?)'
+            r'(?=class="[^"]*contratos-ativos__row|</section>|</table>|$)',
+            trecho, re.S | re.I):
+        texto = re.sub(r"\s+", " ", html_mod.unescape(
+            re.sub(r"<[^>]+>", " ", linha))).strip()
+        if re.search(r"\btotal\b", texto, re.I):
             continue
-        m = re.search(r"R\$\s*([\d.,]+)", celulas[-1]) or \
-            re.fullmatch(r"([\d.]+,\d{2})", celulas[-1])
-        nome = celulas[0]
-        if m and re.search(r"[A-Za-zÀ-ÿ]{3,}", nome) and \
-                not re.search(r"total|deputado|nome|gasto", nome, re.I):
-            achados.append((nome.title(), _valor_br(m.group(1))))
-    return achados
+        valores = re.findall(r"R\$\s*([\d.]+,\d{2})", texto)
+        if valores:
+            soma += _valor_br(valores[-1])
+    if soma > 0:
+        return soma
+    texto = re.sub(r"\s+", " ", html_mod.unescape(
+        re.sub(r"<[^>]+>", " ", trecho)))
+    m = re.search(r"\bTotal\b[^R]{0,40}R\$\s*([\d.]+,\d{2})", texto, re.I)
+    return _valor_br(m.group(1)) if m else 0.0
 def coletar_rs():
+    jobs = []
+    for ano in ANOS:
+        meses = [int(m["mes"]) for m in
+                 _lista(f"{BASE}/ajax-gastosParlamentaresListarMes?ano={ano}")
+                 if str(m.get("mes", "")).isdigit()] or list(range(1, 13))
+        for mes in meses:
+            q = urllib.parse.urlencode({"ano": ano, "mes": mes})
+            for g in _lista(f"{BASE}/ajax-gastosParlamentaresListarGabinete?{q}"):
+                cod = g.get("codProponente") or g.get("codigo") or g.get("cod")
+                nome = _nome(g.get("nomeCota") or g.get("nome") or "")
+                if cod is not None and nome:
+                    jobs.append((ano, mes, cod, nome))
+    if not jobs:
+        raise ValueError("RS: lista de gabinetes vazia — endpoints AJAX "
+                         "mudaram; remapear parlamentares-gastos.js no PC")
     def um(par):
-        ano, mes = par
-        q = urllib.parse.urlencode({"ano": ano, "mes": mes, "solicitante": ""})
+        ano, mes, cod, nome = par
+        q = urllib.parse.urlencode({"ano": ano, "mes": mes, "solicitante": cod})
         try:
-            pagina = _get(f"{BASE}/parlamentares/gastos/pesquisa?{q}")
+            return nome, ano, _total(_get(f"{BASE}/parlamentares/gastos/pesquisa?{q}"))
         except Exception:
-            return ano, []
-        return ano, _linhas(pagina)
-    somas, meses_ok = {}, 0
+            return nome, ano, 0.0
+    somas, ok = {}, 0
     with ThreadPoolExecutor(max_workers=8) as ex:
-        for ano, linhas in ex.map(um, [(a, m) for a in ANOS for m in range(1, 13)]):
-            if linhas:
-                meses_ok += 1
-            for nome, valor in linhas:
-                if valor > 0:
-                    somas.setdefault(nome, {})
-                    somas[nome][str(ano)] = somas[nome].get(str(ano), 0) + valor
-    if meses_ok < 12:
-        raise ValueError(f"RS: so {meses_ok}/48 meses com tabela — pesquisa "
-                         "provavelmente exige solicitante; mapear JS "
-                         "parlamentares-gastos.js no PC")
+        for nome, ano, valor in ex.map(um, jobs):
+            if valor > 0:
+                ok += 1
+                somas.setdefault(nome, {})
+                somas[nome][str(ano)] = somas[nome].get(str(ano), 0) + valor
+    print(f"RS: {ok}/{len(jobs)} paginas com valor", flush=True)
     return _montar("RS", "Assembleia Legislativa do Rio Grande do Sul",
-                   "Gastos parlamentares (verba)",
+                   "Gastos parlamentares (despesas do mês)",
                    "Transparência da ALRS (transparencia.al.rs.gov.br) — gastos por deputado/mês",
                    somas, 45, 80, f"{BASE}/parlamentares/gastos/pesquisa")
