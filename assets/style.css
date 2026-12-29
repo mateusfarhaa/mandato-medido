@@ -140,3 +140,7 @@ td .mini i{display:block;height:100%;background:var(--alerta);border-radius:999p
 .numero-grande{font-size:40px;font-weight:800;margin:6px 0}
 .busca{width:100%;padding:13px 16px;border-radius:12px;border:1px solid var(--borda);
   background:var(--card);color:var(--texto);font-size:16px;margin:14px 0}
+.aviso-revisao{border:1px solid var(--ambar);border-radius:var(--raio);
+  padding:12px 16px;margin:16px 0;color:var(--texto)}
+.aviso-revisao b{color:var(--ambar)}
+.selo-revisao{color:var(--ambar);font-weight:700}

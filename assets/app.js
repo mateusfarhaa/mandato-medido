@@ -30,13 +30,17 @@ function refDe(fn){ const map=new Map();
 const meritoTotal = d => Object.values(d.producao).reduce((a,v)=>a+v[0],0);
 
 async function carregar(){
-  const [dep, col] = await Promise.all([
-    fetch("ingestao/dados/site.json").then(r=>r.json()),
-    fetch("ingestao/dados/coleta.json").then(r=>r.json())]);
-  DEPUTADOS = dep; COLETA = col;
+  const dep = await fetch("ingestao/dados/site.json")
+    .then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); });
+  DEPUTADOS = dep;
   EM_EXERCICIO = new Set(dep.filter(d=>d.em_exercicio).map(d=>String(d.id)));
-  document.getElementById("coleta-info").textContent =
-    `Última coleta oficial: ${new Date(col.coletado_em).toLocaleDateString("pt-BR")}.`;
+  try{
+    const col = await fetch("ingestao/dados/coleta.json")
+      .then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); });
+    COLETA = col;
+    if(col.coletado_em) document.getElementById("coleta-info").textContent =
+      `Última coleta oficial: ${new Date(col.coletado_em).toLocaleDateString("pt-BR")}.`;
+  }catch(e){ /* sem a data da coleta o site continua de pé */ }
   rotear();
 }
 
@@ -415,25 +419,37 @@ const seletorEsfera=ativa=>`<div class="esferas">
 </div>`;
 
 const ESTADOS_SEM_DADO={
-  AC:"a assembleia não publica a verba por deputado",
-  AL:"publica, mas só em PDF escaneado — leitura automática ainda inviável",
-  AM:"a assembleia não publica a verba por deputado",
-  AP:"publica, mas o portal bloqueia acesso de fora do Brasil",
-  ES:"a fonte oficial bloqueia o acesso da nossa coleta",
-  GO:"a fonte oficial bloqueia o acesso da nossa coleta",
-  MA:"publica por deputado, mas o portal bloqueia acesso de fora do Brasil",
+  AC:"a verba fica dentro da folha agregada, sem separar por deputado",
   MT:"paga a verba em lote, sem separar por deputado",
-  PA:"a assembleia não publica a verba por deputado",
-  PB:"a assembleia não publica a verba por deputado",
-  PE:"a assembleia não publica a verba por deputado",
-  PI:"só publica gasto agregado, sem separar por deputado",
-  PR:"a consulta oficial exige captcha, sem arquivo aberto",
-  RN:"a verba fica atrás de acesso restrito na API oficial",
-  RR:"em investigação: planilhas oficiais por deputado",
-  RS:"a fonte oficial bloqueia o acesso da nossa coleta",
-  SE:"a assembleia não publica a verba por deputado",
-  TO:"só publica PDF escaneado, sem texto pra ler",
 };
+// Auditoria de 29/12/2026: estes números estão errados ou congelados.
+// RJ/DF/RS têm o valor escondido até corrigir; RN mostra com aviso.
+const ESTADOS_EM_REVISAO={
+  RJ:"a gente somou o campo errado da fonte oficial e o total saiu inflado",
+  DF:"a mesma pessoa aparece partida em mais de um registro",
+  RS:"25 deputados aparecem duplicados na lista",
+  RN:"a coleta deste estado travou e o número pode estar velho",
+};
+const REVISAO_GRAVE=new Set(["RJ","DF","RS"]);
+const ESTADOS_MANUAIS=new Set(["AP","MA","RS"]); // portal bloqueia coleta automática
+const avisoRevisao=uf=>ESTADOS_EM_REVISAO[uf]?`<div class="aviso-revisao">
+  <b>Número em revisão.</b> Neste estado, ${ESTADOS_EM_REVISAO[uf]}.
+  ${REVISAO_GRAVE.has(uf)?"Por isso a gente escondeu os valores até corrigir — número errado a gente não mostra como se fosse certo."
+    :"Use com cuidado até a coleta voltar."}</div>`:"";
+const dataColeta=e=>e.coletado_em
+  ?`Atualizado em ${new Date(e.coletado_em).toLocaleDateString("pt-BR")}.`
+  :"Sem data de coleta registrada (coleta manual ou anterior a esta marcação).";
+const anosDoDeputado=d=>Object.keys(d.verba_ano||{}).sort();
+function periodoTexto(uf,d){
+  const anos=anosDoDeputado(d);
+  if(uf==="ES") return "série oficial só começa em agosto de 2024 — não é o mandato inteiro";
+  if(anos.length>=4) return "de 2023 a 2026, reembolsos da assembleia";
+  return `só tem dado de ${anos.join(", ")} (${anos.length} de 4 anos) — não é o mandato inteiro`;
+}
+const AVISO_COMPARABILIDADE=`<p class="sub">Aqui entra <b>só a verba da assembleia</b>
+  (sem salário e sem equipe do gabinete) e cada estado tem sua regra e seu teto:
+  <b>não dá pra comparar um estado com o outro</b>, nem com o custo do deputado
+  federal, como se fosse a mesma coisa.</p>`;
 async function telaEstadual(){
   evento("estadual");
   const dados=await carregarEstadual();
@@ -444,13 +460,18 @@ async function telaEstadual(){
     <p class="sub">Cada assembleia publica do seu jeito. A gente liga um estado
     de cada vez, só com fonte oficial — onde a assembleia não publica em
     formato utilizável, a gente diz isso em vez de inventar número.</p>
+    ${AVISO_COMPARABILIDADE}
     <div class="grade">
     ${ligados.map(e=>`<a class="estado-card" href="#/estadual/${e.uf}">
       <h3>${NOMES_UF[e.uf]} <span class="nota">(${e.uf})</span></h3>
       <p class="nota">${e.casa}</p>
       <p><b>${e.deputados.length}</b> deputados medidos</p>
-      <p class="nota">${esc(e.rotulo_verba)}: deputado típico
-        <b>${fmtR$(mediana(e.deputados.map(d=>d.verba_total)))}</b> no mandato</p>
+      ${REVISAO_GRAVE.has(e.uf)
+        ?`<p class="nota selo-revisao">número em revisão — valor escondido até corrigir</p>`
+        :`<p class="nota">${esc(e.rotulo_verba)}: deputado típico
+          <b>${fmtR$(mediana(e.deputados.map(d=>d.verba_total)))}</b> no mandato</p>
+          ${ESTADOS_EM_REVISAO[e.uf]?`<p class="nota selo-revisao">coleta travada — número pode estar velho</p>`:""}`}
+      <p class="nota">${dataColeta(e)}</p>
     </a>`).join("")}
     </div>
     <h2 style="margin-top:32px">Estados sem número pra mostrar</h2>
@@ -474,21 +495,26 @@ async function telaEstado(uf){
   const tipico=mediana(e.deputados.map(d=>d.verba_total));
   const ordenados=[...e.deputados].sort((a,b)=>b.verba_total-a.verba_total);
   const max=ordenados[0]?.verba_total||1;
+  const grave=REVISAO_GRAVE.has(uf);
   app.innerHTML=`${seletorEsfera("estadual")}
     <h1>Deputados estaduais de ${NOMES_UF[uf]}</h1>
-    <p class="sub">${e.casa}. ${esc(e.rotulo_verba)} de 2023 a 2026,
-    do maior pro menor. O deputado típico usou <b>${fmtR$(tipico)}</b>.
-    Fonte: ${esc(e.fonte)}.</p>
+    ${avisoRevisao(uf)}
+    <p class="sub">${e.casa}. ${esc(e.rotulo_verba)} de 2023 a 2026${grave?"":", do maior pro menor"}.
+    ${grave?"":`O deputado típico usou <b>${fmtR$(tipico)}</b>.`}
+    Fonte: ${esc(e.fonte)}. ${dataColeta(e)}
+    ${ESTADOS_MANUAIS.has(uf)?"Este estado é coletado à mão, porque o portal bloqueia a coleta automática.":""}</p>
+    ${AVISO_COMPARABILIDADE}
     <input class="busca" id="busca-est" type="search" placeholder="Buscar pelo nome…">
     <div id="lista-est"></div>`;
   const desenhar=q=>{
     const lista=ordenados.filter(d=>normalizar(d.nome).includes(normalizar(q||"")));
     document.getElementById("lista-est").innerHTML=lista.map((d,i)=>`
       <a class="linha-ranking" href="#/estadual/${uf}/${d.id}">
-        <span class="pos">${ordenados.indexOf(d)+1}</span>
+        <span class="pos">${grave?"–":ordenados.indexOf(d)+1}</span>
         <span class="nome">${esc(d.nome)} <span class="nota">${esc(d.partido||"")}</span>
-          <span class="mini-barra"><span style="width:${Math.max(2,d.verba_total/max*100)}%"></span></span></span>
-        <b>${fmtR$(d.verba_total)}</b>
+          ${anosDoDeputado(d).length<4?`<span class="nota">(dado de ${anosDoDeputado(d).length} de 4 anos)</span>`:""}
+          ${grave?"":`<span class="mini-barra"><span style="width:${Math.max(2,d.verba_total/max*100)}%"></span></span>`}</span>
+        <b>${grave?"em revisão":fmtR$(d.verba_total)}</b>
       </a>`).join("")||`<p class="nota">Ninguém com esse nome.</p>`;
   };
   desenhar("");
@@ -563,10 +589,12 @@ async function telaDeputadoEstadual(uf,id){
     <p><a href="#/estadual/${uf}">← Deputados de ${NOMES_UF[uf]}</a></p>
     <h1>${esc(d.nome)}</h1>
     <p class="sub">Deputado estadual${d.partido?` · ${esc(d.partido)}`:""} · ${NOMES_UF[uf]} (${uf}) · ${esc(e.casa)}</p>
+    ${avisoRevisao(uf)}
+    ${REVISAO_GRAVE.has(uf)?`<p class="sub">Os valores deste estado ficam escondidos até a gente corrigir a coleta. ${dataColeta(e)}</p>`:`
     <div class="kpis">
       <div class="kpi"><div class="rotulo">${esc(e.rotulo_verba)} no mandato</div>
         <div class="valor">${fmtR$(d.verba_total)}</div>
-        <div class="detalhe">de 2023 a 2026, reembolsos da assembleia</div>
+        <div class="detalhe">${periodoTexto(uf,d)}</div>
         <p class="frase">Usou mais que <b>${deCada10} de cada 10</b> deputados de ${NOMES_UF[uf]}.</p></div>
       <div class="kpi"><div class="rotulo">Posição no estado</div>
         <div class="valor">${posicao}º <span style="font-size:16px;color:var(--muted)">de ${valores.length}</span></div>
@@ -592,21 +620,26 @@ async function telaDeputadoEstadual(uf,id){
         {rotulo:d.nome.split(" ").slice(0,2).join(" "),cor:"#2dd4bf",valores:d.verba_ano},
         {rotulo:`Média de ${NOMES_UF[uf]}`,cor:"#fbbf24",valores:mediaPorAno(e.deputados)},
         {rotulo:"Média do Brasil (estados medidos)",cor:"#94a3b8",
-         valores:mediaPorAno(Object.values(dados).flatMap(x=>x.deputados))},
+         valores:mediaPorAno(Object.values(dados).filter(x=>!REVISAO_GRAVE.has(x.uf)).flatMap(x=>x.deputados))},
       ])}
-      <p class="nota">Fonte oficial: ${esc(e.fonte)}.
+      <p class="nota">A linha cinza mistura estados com regras e tetos diferentes
+      (e períodos diferentes, como o ES, que só tem dado de ago/2024 em diante) —
+      serve de referência grossa, não de comparação justa. Estados em revisão
+      (RJ, DF, RS) ficam fora dela.</p>
+      <p class="nota">Fonte oficial: ${esc(e.fonte)}. ${dataColeta(e)}
       <a href="${d.fonte}" target="_blank" rel="noopener">Conferir na fonte oficial</a></p>
-    </div>`;
+    </div>`}`;
 }
 
 function telaMetodologia(){
   evento("metodologia");
   app.innerHTML=`<h1>Como a gente mede</h1>
   <div class="cartao">
-    <p><strong>Só número oficial.</strong> Tudo vem da própria Câmara dos
-    Deputados: o cadastro oficial, os arquivos de gastos e de projetos e a
-    página oficial de cada deputado. Se a Câmara não publica, a gente escreve
-    “não localizado” — nunca chuta um número.</p>
+    <p><strong>Só número oficial.</strong> O federal vem da própria Câmara dos
+    Deputados (cadastro oficial, arquivos de gastos e de projetos e a página
+    oficial de cada deputado) e o estadual, da assembleia de cada estado.
+    Se a fonte não publica, a gente escreve “não localizado” — nunca chuta
+    um número.</p>
     <p><strong>Custo é o valor cheio.</strong> Somamos cota parlamentar,
     equipe do gabinete e salário, mostrando cada parte separada. Não
     descontamos nada por causa do estado do deputado: quem gasta mais,
@@ -620,12 +653,26 @@ function telaMetodologia(){
     em exercício gasta menos que ele, metade gasta mais. É com ele que cada
     barra cinza compara.</p>
     <p><strong>Fundo eleitoral</strong> vem da prestação de contas oficial do
-    TSE da eleição de 2022 (a que elegeu esta legislatura): é quanto cada
-    deputado declarou ter recebido do fundo público de campanha. Quem não
-    casamos com segurança no cadastro do TSE aparece como “não localizado”.</p>
-    <p>Os dados são recolhidos todo dia, direto da fonte, e guardamos a cópia
-    original com data para qualquer um conferir.
-    Última coleta: ${esc(COLETA.coletado_em||"")}.</p>
+    TSE, das eleições de 2022 (a que elegeu esta legislatura) e de 2026: é
+    quanto cada deputado declarou ter recebido do fundo público de campanha.
+    Quem não casamos com segurança no cadastro do TSE, ou não concorreu a
+    deputado federal naquela eleição, aparece sem número — a gente não chuta.</p>
+    <p><strong>Estadual é só a verba da assembleia</strong> (sem salário e sem
+    equipe do gabinete), e cada estado tem sua regra e seu teto: não dá pra
+    comparar um estado com o outro, nem com o custo federal, como se fosse a
+    mesma coisa. Nem todo deputado tem dado dos 4 anos — suplente e quem saiu
+    no meio aparecem com o período que têm, avisado no perfil. O Espírito
+    Santo só tem série oficial de agosto de 2024 em diante.</p>
+    <p><strong>Estados em revisão:</strong> numa auditoria em 29/12/2026 a gente
+    achou erro no número do RJ, do DF e do RS e coleta travada no RN. Os três
+    primeiros ficam com o valor escondido até corrigir; o RN mostra com aviso.
+    AC e MT não publicam a verba por deputado, então ficam sem número.</p>
+    <p>Os dados federais e de 21 estados são recolhidos todo dia, direto da
+    fonte. AP, MA e RS são coletados à mão, porque o portal bloqueia a coleta
+    automática — a data da última coleta aparece em cada estado. Se uma coleta
+    falhar, a gente mantém o dado anterior e marca a falha, em vez de publicar
+    número parcial como se fosse total.
+    Última coleta federal: ${esc(COLETA.coletado_em||"não registrada")}.</p>
   </div>`;
 }
 
