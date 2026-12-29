@@ -133,7 +133,7 @@ function telaPerfil(id){
   if(!d){ app.innerHTML="<p>Deputado não encontrado.</p>"; return; }
   const [presencas, just, naoJust] = d.presenca;
   const refCusto=refDe(custo2026), refCeap=refDe(x=>x.ceap_total), refVerba=refDe(verba),
-        refFundo=refDe(x=>x.fundo_eleitoral ?? null);
+        refFundo=refDe(x=>x.fundo_eleitoral ?? null), refFundo26=refDe(x=>x.fundo_eleitoral_2026 ?? null);
   const prod=Object.entries(d.producao).sort();
   const merito=prod.reduce((a,[,v])=>a+v[0],0);
   const coautoria=prod.reduce((a,[,v])=>a+v[1],0);
@@ -183,6 +183,13 @@ function telaPerfil(id){
         ${fmtR$(d.total_campanha)}${d.fundo_eleitoral!=null&&d.total_campanha>0
           ? ` — o fundo eleitoral foi ${Math.round(100*d.fundo_eleitoral/d.total_campanha)}% disso` : ""}.
         Fonte: TSE, prestação de contas eleitorais 2022.</p>`:""}
+      ${d.fundo_eleitoral_2026!=null?`
+      <h3 style="margin-top:20px">E na campanha de 2026</h3>
+      ${graficoComparativo("Fundo eleitoral recebido em 2026", d.fundo_eleitoral_2026, refFundo26, d.nome, "Recebeu")}
+      <p class="nota">A campanha de 2026 arrecadou ${fmtR$(d.total_campanha_2026)}.
+        Fonte: TSE, prestação de contas eleitorais 2026.</p>`
+      :`<p class="nota">Sem campanha de 2026 localizada para este deputado
+        (não concorreu a deputado federal ou não casamos o nome no TSE).</p>`}
     </div>
 
     <div class="cartao"><h2>Presença em 2026: plenário e comissões</h2>
@@ -221,6 +228,8 @@ function telaRankings(){
     "Quem mais faltou em comissões": [d=>(d.comissoes||[])[2] ?? null,"desc"],
     "Quem mais recebeu do fundo eleitoral": [d=>d.fundo_eleitoral ?? null,"desc"],
     "Quem menos recebeu do fundo eleitoral": [d=>d.fundo_eleitoral ?? null,"asc"],
+    "Quem mais recebeu do fundo eleitoral em 2026": [d=>d.fundo_eleitoral_2026 ?? null,"desc"],
+    "Quem menos recebeu do fundo eleitoral em 2026": [d=>d.fundo_eleitoral_2026 ?? null,"asc"],
     "Quem mais apresentou projetos": [meritoTotal,"desc"],
     "Quem menos apresentou projetos": [meritoTotal,"asc"],
   };
@@ -271,6 +280,7 @@ function telaComparar(){
       ["Faltas em comissões com justificativa",d=>(d.comissoes||[])[1] ?? null,fmtN],
       ["Faltas em comissões sem justificativa",d=>(d.comissoes||[])[2] ?? null,fmtN],
       ["Fundo eleitoral recebido em 2022",d=>d.fundo_eleitoral ?? null,fmtR$],
+      ["Fundo eleitoral recebido em 2026",d=>d.fundo_eleitoral_2026 ?? null,fmtR$],
       ["Total arrecadado na campanha 2022",d=>d.total_campanha ?? null,fmtR$],
       ["Projetos apresentados",meritoTotal,fmtN],
     ];
