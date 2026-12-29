@@ -31,7 +31,8 @@ def urls(ano):
     return (f"{base}consulta_cand/consulta_cand_{ano}.zip",
             f"{base}prestacao_contas/"
             f"prestacao_de_contas_eleitorais_candidatos_{ano}.zip")
-PARAR = {"DE", "DA", "DO", "DAS", "DOS", "E"}
+PARAR = {"DE", "DA", "DO", "DAS", "DOS", "E", "DR", "DRA", "PR", "PROF",
+         "PROFA", "DEPUTADO", "DEPUTADA"}
 
 
 def tokens(nome: str) -> frozenset:
@@ -41,9 +42,23 @@ def tokens(nome: str) -> frozenset:
 
 
 def baixar(url: str, destino: Path) -> Path:
-    if not destino.exists():
-        print(f"baixando {url}")
-        urllib.request.urlretrieve(url, destino)
+    """Cache só vale se o tamanho bate com o servidor (retificação do TSE
+    ou download truncado não ficam congelados para sempre)."""
+    if destino.exists():
+        try:
+            req = urllib.request.Request(url, method="HEAD")
+            with urllib.request.urlopen(req, timeout=60) as r:
+                tamanho = int(r.headers.get("Content-Length") or 0)
+            if tamanho and tamanho == destino.stat().st_size:
+                return destino
+            print(f"cache desatualizado ({destino.name}); baixando de novo")
+        except Exception as e:
+            print(f"não deu pra conferir cache de {destino.name} ({e}); usando o local")
+            return destino
+    print(f"baixando {url}")
+    tmp = destino.with_suffix(destino.suffix + ".tmp")
+    urllib.request.urlretrieve(url, tmp)
+    tmp.replace(destino)
     return destino
 
 
@@ -62,6 +77,7 @@ def candidatos_federais(zip_path: Path) -> dict:
                         continue
                     por_uf.setdefault(linha["SG_UF"], []).append({
                         "sq": linha["SQ_CANDIDATO"],
+                        "nome_urna": linha["NM_URNA_CANDIDATO"],
                         "nomes": [tokens(linha[c]) for c in (
                             "NM_URNA_CANDIDATO", "NM_CANDIDATO",
                             "NM_SOCIAL_CANDIDATO")],
@@ -82,7 +98,8 @@ def casar(deputado: dict, candidatos: list):
                          if any(alvo <= n for n in c["nomes"])]
     if len(achados) > 1:
         eleitos = [c for c in achados
-                   if "ELEITO" in c["situacao"] or "SUPLENTE" in c["situacao"]]
+                   if c["situacao"].startswith("ELEITO")
+                   or "SUPLENTE" in c["situacao"]]
         if eleitos:
             achados = eleitos
     if len(achados) > 1:
@@ -90,7 +107,7 @@ def casar(deputado: dict, candidatos: list):
                          if c["partido"] == deputado.get("partido")]
         if mesmo_partido:
             achados = mesmo_partido
-    return achados[0]["sq"] if len(achados) == 1 else None
+    return achados[0] if len(achados) == 1 else None
 
 
 def receitas_por_candidato(zip_path: Path, sqs: set) -> dict:
@@ -107,10 +124,15 @@ def receitas_por_candidato(zip_path: Path, sqs: set) -> dict:
             with z.open(nome) as f:
                 leitor = csv.DictReader(
                     io.TextIOWrapper(f, encoding="latin-1"), delimiter=";")
+                vistas = set()
                 for linha in leitor:
                     soma = somas.get(linha["SQ_CANDIDATO"])
                     if soma is None:
                         continue
+                    chave = tuple(sorted(linha.items()))
+                    if chave in vistas:  # linha repetida no arquivo do TSE
+                        continue
+                    vistas.add(chave)
                     valor = float(linha["VR_RECEITA"].replace(".", "")
                                   .replace(",", ".") or 0)
                     soma["total_campanha"] += valor
@@ -138,21 +160,29 @@ def main() -> int:
     por_uf = candidatos_federais(cand_zip)
     casamento = {}
     for dep in deputados:
-        sq = casar(dep, por_uf.get(dep["uf"], []))
-        if sq:
-            casamento[str(dep["id"])] = sq
+        candidato = casar(dep, por_uf.get(dep["uf"], []))
+        if candidato:
+            casamento[str(dep["id"])] = candidato
     print(f"casados: {len(casamento)} de {len(deputados)} deputados")
 
-    somas = receitas_por_candidato(rec_zip, set(casamento.values()))
+    somas = receitas_por_candidato(
+        rec_zip, {c["sq"] for c in casamento.values()})
+    from datetime import datetime, timezone
     saida = {}
-    for dep_id, sq in casamento.items():
-        s = somas[sq]
+    for dep_id, candidato in casamento.items():
+        s = somas[candidato["sq"]]
         saida[dep_id] = {
             "eleicao": ano,
+            "sq_candidato": candidato["sq"],
+            "nome_casado": candidato.get("nome_urna"),
+            "partido_candidato": candidato.get("partido"),
             "fundo_eleitoral": round(s["fundo_eleitoral"], 2),
             "fundo_partidario": round(s["fundo_partidario"], 2),
             "total_campanha": round(s["total_campanha"], 2),
+            # casou mas nenhuma receita: não é "recebeu zero"
+            "sem_receita_localizada": s["total_campanha"] == 0,
             "fonte_oficial": url_rec,
+            "coletado_em": datetime.now(timezone.utc).isoformat(),
         }
     (dados / ("fundo_eleitoral.json" if ano == 2022 else f"fundo_eleitoral_{ano}.json")).write_text(
         json.dumps(saida, ensure_ascii=False, indent=2), encoding="utf-8")

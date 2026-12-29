@@ -93,7 +93,7 @@ def coletar_pa():
             raise ValueError(f"PA: ano {ano} sem liquidações")
     return _montar(
         "PA", "Assembleia Legislativa do Pará",
-        "Verba indenizatória + auxílio-transporte (liquidações)",
+        "Verba indenizatória + auxílio-transporte (valor bruto liquidado, com retenções)",
         "Transparência da Alepa (alepa.pa.gov.br) — dashboard de "
         "liquidações (NL) por deputado",
         somas, 35, 60,

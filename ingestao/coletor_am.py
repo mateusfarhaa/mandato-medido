@@ -239,7 +239,7 @@ def coletar_am():
             somas.setdefault(nome, {})[str(ano)] = total
     return _montar(
         "AM", "Assembleia Legislativa do Amazonas",
-        "Cotas indenizatórias pagas (CEAP, cota parlamentar e comunicação)",
+        "Cotas indenizatórias pagas, pelo ano do pagamento (CEAP, cota e comunicação)",
         "Portal da Transparência Fiscal da SEFAZ-AM, execução "
         "orçamentária AFI (sistemas.sefaz.am.gov.br)",
         somas, 24, 45,

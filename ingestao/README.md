@@ -1,68 +1,56 @@
 # Mandato Medido — ingestão oficial
 
-Script que alimenta o site **somente com fontes oficiais do governo
-brasileiro**: API de Dados Abertos da Câmara, arquivos oficiais em lote
-(CSV) e páginas oficiais da Câmara. Nenhum agregador de terceiros entra
-na produção.
+Coletores que alimentam o site **somente com fontes oficiais do governo
+brasileiro**. Python 3.10+, sem nenhuma biblioteca externa.
 
-## Como rodar
+## Arquivos
 
-Requer Python 3.10+, sem nenhuma biblioteca externa.
+| Arquivo | O que faz |
+|---|---|
+| `ingest.py` | Federal: cadastro, CEAP em lote, produção, página oficial do deputado |
+| `estadual.py` | Estaduais MG SP SC CE DF RJ BA RO MS PR PE SE GO RN TO + orquestra os demais |
+| `coletor_*.py` | Um coletor por estado (RR ES AL PA PI AM PB AP MA RS) |
+| `fundo_eleitoral.py` | Fundo eleitoral TSE 2022/2026 (roda de vez em quando, arquivo de ~466 MB) |
+| `comum.py` | Helpers únicos: HTTP, valor BR, identidade/fusão de nomes, travas, escrita atômica |
+| `arquivo/` | Código aposentado (sondas, OCR do AL) — nada roda em produção |
+| `tests/` | Testes (`python3 -m unittest discover -s tests`) |
 
-```bash
-# teste rápido com 5 deputados
-python3 ingest.py --legislatura 57 --anos 2026 --amostra 5
-
-# coleta completa da legislatura
-python3 ingest.py --legislatura 57 --anos 2023 2024 2025 2026
-```
-
-> Rode fora de ambientes que bloqueiam o domínio
-> `dadosabertos.camara.leg.br` (a rede de construção do protótipo
-> bloqueava). Num computador comum, num servidor ou no GitHub Actions,
-> a API pública responde sem chave.
-
-## O que ele coleta hoje
+## Fontes federais
 
 | Métrica | Fonte oficial | Como |
 |---|---|---|
-| Cadastro (nome, partido, UF, foto) | API `/deputados` | JSON paginado |
-| CEAP por deputado/ano/categoria/mês | API `/deputados/{id}/despesas` | JSON paginado |
-| Produção (mérito x demais tipos, autoria/coautoria, situação) | Arquivos `proposicoes-{ano}.csv` e `proposicoesAutores-{ano}.csv` | CSV em lote |
-| Presença e faltas no plenário | Página oficial do deputado em `camara.leg.br` | HTML oficial + parser por rótulo |
+| Cadastro + em exercício | API Dados Abertos `/deputados` | JSON paginado |
+| CEAP | `camara.leg.br/cotas/Ano-{ano}.csv.zip` | CSV em lote; custo = documento − glosa |
+| Produção | arquivos `proposicoes` + `proposicoesAutores` | CSV em lote; mérito sem MPV/PLV, dedupe de autor |
+| Presença, salário, moradia, gabinete | página oficial do deputado | HTML, parser por rótulo |
+| Fundo eleitoral | TSE prestação de contas | CSV em lote; casamento por nome+UF com SQ guardado |
 
-Ainda não coletado (próximas fontes oficiais a ligar): subsídio pago,
-auxílio-moradia/imóvel funcional e folha do gabinete, do Portal da
-Transparência da Câmara; relatoria derivada da tramitação oficial.
+## Regras que o código defende
 
-## Garantias de auditoria
+- **Só fonte oficial**, com origem e data de coleta registradas.
+- **Trava antes de publicar:** cobertura de meses ≥95%, total novo
+  ≥90% do anterior, contagem de deputados na faixa, anos completos no
+  federal. Reprovou → mantém o dado anterior, marca no resumo e o
+  workflow fica vermelho.
+- **Identidade por nome normalizado** (caixa/acento/prefixo não
+  fragmentam a pessoa); duplicado aproximado vira aviso no resumo.
+- **Escrita atômica** e gravação a cada UF: timeout não trunca JSON nem
+  perde o dia inteiro.
+- **Modo parcial não sobrescreve produção:** `--amostra`,
+  `--so-cadastro` e `--sem-presenca` gravam em `dados/parcial/`.
+- Cache só de mês fechado; mês corrente nunca congela parcial.
 
-- Cada resposta oficial é gravada **bruta e intocada** em
-  `dados/brutos/<coleta>/`, com `manifesto.json` contendo URL oficial,
-  data/hora da coleta, tamanho e SHA-256 de cada arquivo.
-- A transformação lê do snapshot; se a fonte mudar de layout, o dado
-  bruto continua lá para corrigir o parser sem recoletar.
-- Quando algo não é localizado na fonte oficial, o campo sai como
-  `nao_localizado` — nunca estimado nem preenchido por terceiros.
-- Coleta interrompida pode ser retomada: arquivos já baixados no
-  snapshot são reutilizados.
-
-## Saída
-
-- `dados/deputados.json` — cadastro normalizado
-- `dados/metricas.json` — CEAP (total, categoria, mês, percentil),
-  produção por ano e presença, com a referência da Casa
-  (média, mediana, mínimo, máximo)
-- `dados/coleta.json` — resumo da coleta
-
-## Agendamento gratuito
-
-`../.github/workflows/coleta.yml` roda a coleta diariamente no GitHub
-Actions e guarda os dados como artefato do repositório. É esse job —
-fora de qualquer ambiente bloqueado — que alimenta o site publicado.
-
-## Testes
+## Rodar
 
 ```bash
-python3 -m unittest discover -s tests
+python3 ingest.py --legislatura 57 --anos 2023 2024 2025 2026   # federal completo
+python3 ingest.py --legislatura 57 --anos 2026 --amostra 5      # teste rápido
+python3 estadual.py                                             # todos os estados
+python3 estadual.py --estados AP MA RS                          # os manuais (IP brasileiro)
+python3 fundo_eleitoral.py --ano 2026                           # TSE
 ```
+
+Saída em `dados/`: `deputados.json`, `metricas.json`, `site.json`,
+`coleta.json`, `estadual.json`, `coleta-estadual.json` (resumo por UF),
+`fundo_eleitoral*.json` e snapshots brutos em `dados/brutos/` (artefato
+de auditoria, fora do repositório).

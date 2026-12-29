@@ -325,7 +325,7 @@ def coletar_rr():
         somas[nomes[chave]][str(ano)] = somas[nomes[chave]].get(str(ano), 0) + valor
     resultado = _montar(
         "RR", "Assembleia Legislativa de Roraima",
-        "Verba indenizatória (despesa indenizada no mês)",
+        "Verba indenizatória (despesa indenizada; quase todos no teto de R$ 50 mil/mês)",
         "Transparência da ALE-RR (transparencia.al.rr.leg.br)",
         somas, 20, 40, BASE + "/download-category/verbas-indenizatorias/")
     meses = sorted({f"{ano}-{mes:02d}" for _c, ano, mes in valores})

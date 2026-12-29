@@ -49,7 +49,8 @@ SITE = "https://www.camara.leg.br"
 USER_AGENT = "MandatoMedido/0.1 (observabilidade parlamentar; dados abertos oficiais)"
 
 # Tipos que podem virar norma: entram no número principal de produção.
-TIPOS_MERITO = {"PL", "PLP", "PEC", "PDL", "PDC", "PRC", "PLV", "MPV"}
+# MPV quem apresenta é o Presidente e PLV é conversão de MPV: fora do mérito.
+TIPOS_MERITO = {"PL", "PLP", "PEC", "PDL", "PDC", "PRC"}
 
 ANOS_LEGISLATURA_57 = [2023, 2024, 2025, 2026]
 
@@ -132,6 +133,15 @@ class Coletor:
                 self._registrar(url, nome, dados)
                 time.sleep(self.pausa)
                 return dados
+            except urllib.error.HTTPError as exc:
+                if exc.code != 429 and exc.code < 500:
+                    raise RuntimeError(
+                        f"fonte oficial respondeu {exc.code} para {url}") from exc
+                erro = exc
+                espera = min(60, 5 * 2 ** tentativa)
+                print(f"  tentativa {tentativa + 1}/{tentativas} falhou "
+                      f"({exc}); nova em {espera}s: {url}", flush=True)
+                time.sleep(espera)
             except (urllib.error.URLError, TimeoutError, ConnectionError,
                     http.client.HTTPException) as exc:  # rede/servidor
                 erro = exc
@@ -156,10 +166,16 @@ class Coletor:
         itens: list[dict] = []
         pagina = 1
         proxima: str | None = url
+        vistas = set()
         while proxima:
+            if proxima in vistas or pagina > 200:
+                raise RuntimeError(f"paginação suspeita em {nome_base}: {proxima}")
+            vistas.add(proxima)
             bruto = self.baixar(proxima, f"{nome_base}-p{pagina}.json")
             payload = json.loads(bruto.decode("utf-8"))
-            itens.extend(payload.get("dados", []))
+            if "dados" not in payload:
+                raise RuntimeError(f"API sem campo 'dados' em {proxima}")
+            itens.extend(payload.get("dados") or [])
             proxima = next(
                 (l["href"] for l in payload.get("links", []) if l.get("rel") == "next"),
                 None,
@@ -232,15 +248,30 @@ def coletar_deputados(coletor: Coletor, legislatura: int) -> list[dict]:
     url = (f"{API}/deputados?idLegislatura={legislatura}&itens=100"
            f"&ordem=ASC&ordenarPor=nome")
     brutos = coletor.baixar_json_paginado(url, "deputados")
-    deputados = []
-    vistos = set()
+    # Em exercício de verdade: lista atual da API (sem idLegislatura),
+    # não a heurística "tem e-mail". Se vier fora do esperado, cai nela.
+    em_exercicio = set()
+    try:
+        atuais = coletor.baixar_json_paginado(
+            f"{API}/deputados?itens=100&ordem=ASC&ordenarPor=nome",
+            "deputados-em-exercicio")
+        ids_atuais = {campo(d, "id") for d in atuais}
+        if 500 <= len(ids_atuais) <= 530:
+            em_exercicio = ids_atuais
+        else:
+            print(f"  AVISO: lista de em exercício com {len(ids_atuais)} ids, "
+                  "fora do esperado; usando e-mail como aproximação")
+    except Exception as exc:
+        print(f"  AVISO: lista de em exercício falhou ({exc}); "
+              "usando e-mail como aproximação")
+    por_id = {}
     for d in brutos:
-        # A API pode repetir o mesmo deputado (ex.: titular e suplente em
-        # períodos distintos da legislatura). Um registro por id.
-        if campo(d, "id") in vistos:
+        # A API repete o mesmo deputado (titular/suplente em períodos
+        # distintos). Um registro por id, preferindo o que tem e-mail.
+        dep_id = campo(d, "id")
+        if dep_id in por_id and por_id[dep_id].get("email"):
             continue
-        vistos.add(campo(d, "id"))
-        deputados.append({
+        por_id[dep_id] = {
             "id": campo(d, "id"),
             "nome": campo(d, "nome"),
             "partido": campo(d, "siglaPartido"),
@@ -248,9 +279,11 @@ def coletar_deputados(coletor: Coletor, legislatura: int) -> list[dict]:
             "legislatura": campo(d, "idLegislatura", padrao=legislatura),
             "foto_oficial": campo(d, "urlFoto"),
             "email": campo(d, "email"),
-            "fonte_oficial": campo(d, "uri", padrao=url),
-        })
-    return deputados
+            "em_exercicio": (dep_id in em_exercicio) if em_exercicio
+                            else bool(campo(d, "email")),
+            "fonte_oficial": f"{SITE}/deputados/{dep_id}",
+        }
+    return list(por_id.values())
 
 
 def valor_gasto(item: dict) -> float:
@@ -268,34 +301,6 @@ def valor_gasto(item: dict) -> float:
     if documento is None:
         return abs(numero(campo(item, "valorLiquido")))
     return numero(documento) - numero(campo(item, "valorGlosa"))
-
-
-def coletar_ceap(coletor: Coletor, deputado_id, ano: int, legislatura: int) -> dict:
-    """Despesas da CEAP de um deputado num ano, agregadas por categoria/mês."""
-    # idLegislatura é obrigatório na prática: sem ele, a API responde
-    # 200 com dados vazio para todo deputado (falso-zero sistemático).
-    url = (f"{API}/deputados/{deputado_id}/despesas?idLegislatura={legislatura}"
-           f"&ano={ano}&itens=100&ordem=ASC&ordenarPor=mes")
-    itens = coletor.baixar_json_paginado(url, f"ceap/{deputado_id}-{ano}")
-    por_categoria: Counter = Counter()
-    por_mes: Counter = Counter()
-    total = 0.0
-    soma_liquido_api = 0.0
-    for item in itens:
-        valor = valor_gasto(item)
-        total += valor
-        soma_liquido_api += numero(campo(item, "valorLiquido"))
-        por_categoria[str(campo(item, "tipoDespesa", padrao="sem categoria"))] += valor
-        por_mes[str(campo(item, "mes", padrao="?"))] += valor
-    return {
-        "ano": ano,
-        "total": round(total, 2),
-        "soma_valor_liquido_api_diagnostico": round(soma_liquido_api, 2),
-        "documentos": len(itens),
-        "por_categoria": {k: round(v, 2) for k, v in por_categoria.most_common()},
-        "por_mes": {k: round(por_mes[k], 2) for k in sorted(por_mes)},
-        "fonte_oficial": url,
-    }
 
 
 def coletar_ceap_lote(coletor: Coletor, ano: int) -> dict:
@@ -361,26 +366,36 @@ def coletar_producao(coletor: Coletor, ano: int) -> dict:
 
     por_deputado: dict[str, dict] = defaultdict(lambda: {
         "merito_autoria": 0, "merito_coautoria": 0,
-        "merito_por_situacao": Counter(), "outras_por_tipo": Counter(),
+        "merito_por_situacao": Counter(),
+        "merito_por_situacao_autoria": Counter(),
+        "outras_por_tipo": Counter(),
     })
+    vistos = set()
     for a in ler_csv_oficial(bruto_aut):
         pid = str(campo(a, "idProposicao", "id_proposicao", padrao=""))
         dep = campo(a, "idDeputadoAutor", "id_deputado", "idAutor")
         prop = proposicoes.get(pid)
         if not dep or not prop:
             continue
-        registro = por_deputado[str(dep)]
         proponente = str(campo(a, "proponente", padrao="")).lower() in ("1", "true", "sim")
+        chave = (pid, str(dep), proponente)
+        if chave in vistos:  # linha repetida no arquivo oficial não infla
+            continue
+        vistos.add(chave)
+        registro = por_deputado[str(dep)]
         if prop["tipo"] in TIPOS_MERITO:
             registro["merito_autoria" if proponente else "merito_coautoria"] += 1
             if prop["situacao"]:
                 registro["merito_por_situacao"][str(prop["situacao"])] += 1
+                if proponente:
+                    registro["merito_por_situacao_autoria"][str(prop["situacao"])] += 1
         else:
             registro["outras_por_tipo"][prop["tipo"] or "?"] += 1
 
     return {
         dep: {**r,
               "merito_por_situacao": dict(r["merito_por_situacao"]),
+              "merito_por_situacao_autoria": dict(r["merito_por_situacao_autoria"]),
               "outras_por_tipo": dict(r["outras_por_tipo"])}
         for dep, r in por_deputado.items()
     }
@@ -471,9 +486,12 @@ def analisar_pagina_deputado(html: str) -> dict:
             "texto_oficial": (imovel_texto or "").strip() or None,
         },
         "auxilio_moradia": {
-            "recebe": bool(auxilio_valor) or bool(
-                auxilio_texto and "não recebe" not in auxilio_texto.lower()
-                and "nao recebe" not in auxilio_texto.lower()),
+            # estrito: "não informado"/"em análise" viram None, não True
+            "recebe": True if auxilio_valor else (
+                False if auxilio_texto and re.search(
+                    r"n[ãa]o recebe", auxilio_texto, re.I)
+                else True if auxilio_texto and re.search(
+                    r"\brecebe\b", auxilio_texto, re.I) else None),
             "valor_mensal": auxilio_valor,
             "texto_oficial": (auxilio_texto or "").strip() or None,
         },
@@ -555,22 +573,39 @@ def dados_site(deputados, metricas, fundo=None, fundo26=None):
         pag = m.get("pagina_oficial") or {}
         pres = pag.get("presenca_plenario") or {}
         com = pag.get("presenca_comissoes") or {}
-        prod, situacoes = {}, {}
+        prod, situacoes, outras = {}, {}, {}
         for ano, v in (m.get("producao_por_ano") or {}).items():
             if not v:
                 continue
             prod[ano] = [v.get("merito_autoria", 0), v.get("merito_coautoria", 0)]
             for sit, n in (v.get("merito_por_situacao") or {}).items():
                 situacoes[sit] = situacoes.get(sit, 0) + n
+            for tipo, n in (v.get("outras_por_tipo") or {}).items():
+                outras[tipo] = outras.get(tipo, 0) + n
+        aux = pag.get("auxilio_moradia") or {}
+        imovel = pag.get("imovel_funcional") or {}
+        # imóvel e auxílio são alternativas: com imóvel, auxílio fora do custo
+        aux_valor = None if imovel.get("faz_uso") else aux.get("valor_mensal")
+        verba_gab = pag.get("verba_gabinete") or {}
+        fundo_dep = (fundo or {}).get(str(dep["id"]), {})
+        fundo26_dep = (fundo26 or {}).get(str(dep["id"]), {})
         ceap2026 = next((c["total"] for c in m.get("ceap_por_ano", [])
                          if c.get("ano") == 2026), 0)
         saida.append({
             "id": dep["id"], "nome": dep["nome"], "partido": dep["partido"],
             "uf": dep["uf"], "foto": dep.get("foto_oficial"),
-            "em_exercicio": bool(dep.get("email")),
+            "em_exercicio": dep.get("em_exercicio", bool(dep.get("email"))),
             "fonte": dep.get("fonte_oficial"),
+            "fontes": {
+                "pagina": pag.get("fonte_oficial"),
+                "ceap": f"{SITE}/cotas/Ano-2026.csv.zip",
+                "producao": f"{ARQUIVOS}/proposicoes/csv/proposicoes-2026.csv",
+                "tse_2022": fundo_dep.get("fonte_oficial"),
+                "tse_2026": fundo26_dep.get("fonte_oficial"),
+            },
             "ceap_total": m.get("ceap_total_periodo"), "ceap_2026": ceap2026,
             "producao": prod, "situacoes": situacoes,
+            "outras_producao": outras or None,
             "presenca": [pres.get("presencas_dias"),
                          pres.get("faltas_justificadas_dias"),
                          pres.get("faltas_nao_justificadas_dias")],
@@ -578,14 +613,23 @@ def dados_site(deputados, metricas, fundo=None, fundo26=None):
                           com.get("faltas_justificadas_reunioes"),
                           com.get("faltas_nao_justificadas_reunioes")],
             "salario": pag.get("salario_mensal_bruto"),
-            "verba_gabinete": (pag.get("verba_gabinete") or {}).get("gasto_total_ano"),
+            "verba_gabinete": verba_gab.get("gasto_total_ano"),
+            "verba_gabinete_meses": len(verba_gab.get("gasto_mensal") or {}) or None,
             "imovel_funcional": pag.get("imovel_funcional"),
-            "auxilio_moradia": (pag.get("auxilio_moradia") or {}).get("recebe"),
+            "auxilio_moradia": aux.get("recebe"),
+            "auxilio_moradia_valor": aux_valor,
             "pagina_fonte": pag.get("fonte_oficial"),
-            "fundo_eleitoral": (fundo or {}).get(str(dep["id"]), {}).get("fundo_eleitoral"),
-            "total_campanha": (fundo or {}).get(str(dep["id"]), {}).get("total_campanha"),
-            "fundo_eleitoral_2026": (fundo26 or {}).get(str(dep["id"]), {}).get("fundo_eleitoral"),
-            "total_campanha_2026": (fundo26 or {}).get(str(dep["id"]), {}).get("total_campanha"),
+            # casado sem receita localizada não vira zero publicado
+            "fundo_eleitoral": None if fundo_dep.get("sem_receita_localizada")
+                               else fundo_dep.get("fundo_eleitoral"),
+            "fundo_partidario": fundo_dep.get("fundo_partidario"),
+            "total_campanha": None if fundo_dep.get("sem_receita_localizada")
+                              else fundo_dep.get("total_campanha"),
+            "fundo_eleitoral_2026": None if fundo26_dep.get("sem_receita_localizada")
+                                    else fundo26_dep.get("fundo_eleitoral"),
+            "fundo_partidario_2026": fundo26_dep.get("fundo_partidario"),
+            "total_campanha_2026": None if fundo26_dep.get("sem_receita_localizada")
+                                   else fundo26_dep.get("total_campanha"),
         })
     return saida
 
@@ -671,11 +715,13 @@ def main(argv=None) -> int:
             return 1
     gravar_atomico(saida / "deputados.json", deputados)
     if metricas:
+        em_exercicio = {str(d["id"]) for d in deputados if d.get("em_exercicio")}
         gravar_atomico(saida / "metricas.json", {
             "legislatura": args.legislatura,
             "anos": args.anos,
             "referencia_ceap": referencia(
-                [m["ceap_total_periodo"] for m in metricas.values()]),
+                [m["ceap_total_periodo"] for dep_id, m in metricas.items()
+                 if dep_id in em_exercicio]),
             "deputados": metricas,
         })
 

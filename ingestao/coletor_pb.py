@@ -181,8 +181,12 @@ def coletar_pb():
     cache_path = Path("/tmp/pb-cache.json")
     cache = json.loads(cache_path.read_text()) if cache_path.exists() \
         else {}
+    from datetime import date
+    hoje = date.today()
+    corte = hoje.year * 12 + hoje.month - 1
     pendentes = [t for t in tarefas
-                 if f"{t[0]}-{t[1]:02d}-{t[2]}" not in cache]
+                 if f"{t[0]}-{t[1]:02d}-{t[2]}" not in cache
+                 or t[0] * 12 + t[1] >= corte]  # mês recente nunca congela
     print(f"PB: {len(tarefas)} deputado-mês, {len(pendentes)} a baixar",
           file=sys.stderr)
     with ThreadPoolExecutor(max_workers=12) as ex:
@@ -210,7 +214,7 @@ def coletar_pb():
              for chave, anos in somas.items()}
     resultado = _montar(
         "PB", "Assembleia Legislativa da Paraíba",
-        "VIAP (verba indenizatória, reembolso)",
+        "VIAP reembolsada pela Casa (teto R$ 50 mil/mês + saldo)",
         "ALPB, Transparência > VIAP, planilhas de prestação de contas "
         "por deputado/mês (al.pb.leg.br)",
         somas, 36, 80,

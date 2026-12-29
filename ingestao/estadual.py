@@ -17,62 +17,13 @@ from concurrent.futures import ThreadPoolExecutor
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-UA = {"User-Agent": "MandatoMedido/1.0 (observabilidade publica)"}
-ANOS = [2023, 2024, 2025, 2026]
-
-def baixar(url, tentativas=4):
-    erro = None
-    for i in range(tentativas):
-        try:
-            req = urllib.request.Request(url, headers=UA)
-            with urllib.request.urlopen(req, timeout=60) as r:
-                return r.read()
-        except Exception as e:
-            erro = e; time.sleep(2 * (i + 1))
-    raise erro
-
-def _agora():
-    return datetime.now(timezone.utc).isoformat()
-
-def _gravar_atomico(caminho, dados, compacto=True):
-    """Escreve JSON via arquivo temporário + replace: timeout no meio da
-    escrita não deixa JSON truncado envenenando a próxima coleta."""
-    caminho = Path(caminho)
-    caminho.parent.mkdir(parents=True, exist_ok=True)
-    tmp = caminho.with_suffix(caminho.suffix + ".tmp")
-    texto = json.dumps(dados, ensure_ascii=False,
-                       separators=(",", ":") if compacto else None,
-                       indent=None if compacto else 2)
-    tmp.write_text(texto, encoding="utf-8")
-    os.replace(tmp, caminho)
-
-def _conferir_cobertura(uf, ok, total, limite=0.95):
-    """Falha de mês não pode virar subcontagem publicada como total."""
-    if total and ok / total < limite:
-        raise ValueError(
-            f"{uf}: cobertura {ok}/{total} ({ok/total:.0%}) abaixo de "
-            f"{limite:.0%} — coleta rejeitada, mantém o dado anterior")
-
-def _total_uf(entrada):
-    return sum(d.get("verba_total") or 0
-               for d in (entrada or {}).get("deputados") or [])
-
-def _trava_regressao(uf, novo, antigo, limite=0.90):
-    """Total novo muito menor que o anterior é sinal de fonte quebrada
-    ou soma parcial, não de economia: rejeita e mantém o anterior."""
-    total_novo, total_antigo = _total_uf(novo), _total_uf(antigo)
-    if total_antigo > 0 and total_novo < limite * total_antigo:
-        raise ValueError(
-            f"{uf}: total novo R$ {total_novo:,.0f} abaixo de {limite:.0%} "
-            f"do anterior R$ {total_antigo:,.0f} — coleta rejeitada")
-    return total_novo
-
-def _cobertura_anos(entrada):
-    cobertura = {}
-    for d in entrada.get("deputados") or []:
-        for ano in (d.get("verba_ano") or {}):
-            cobertura[ano] = cobertura.get(ano, 0) + 1
-    return dict(sorted(cobertura.items()))
+from comum import (ANOS, UA, UA_NAV, agora as _agora, baixar,
+                   cobertura_anos as _cobertura_anos,
+                   conferir_cobertura as _conferir_cobertura,
+                   duplicados_aproximados, fundir_deputados,
+                   gravar_atomico as _gravar_atomico, montar as _montar,
+                   slug as _slug, total_uf as _total_uf,
+                   trava_regressao as _trava_regressao, valor_br as _valor_br)
 
 # ---------------- MG ----------------
 def coletar_mg():
@@ -191,43 +142,14 @@ def coletar_sp():
         raise erro
     if sum(d["verba_total"] for d in deputados.values()) <= 0:
         raise ValueError("SP: despesas vieram zeradas")
+    for matricula, dep in deputados.items():
+        dep["fonte"] = f"https://www.al.sp.gov.br/deputado/?matricula={matricula}"
     return {"uf": "SP", "casa": "Assembleia Legislativa de São Paulo",
             "rotulo_verba": "Despesas de gabinete reembolsadas",
             "fonte": "Dados Abertos da Alesp (al.sp.gov.br)",
             "deputados": sorted(deputados.values(), key=lambda d: d["nome"])}
 
 # ---------------- SC / CE / DF (CSV oficial) ----------------
-def _valor_br(texto):
-    if not texto:
-        return 0.0
-    t = str(texto).strip().replace("R$", "").strip()
-    try:
-        return float(t.replace(".", "").replace(",", ".") if "," in t else t)
-    except ValueError:
-        return 0.0
-
-def _slug(nome):
-    s = unicodedata.normalize("NFKD", nome).encode("ascii", "ignore").decode()
-    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
-
-def _montar(uf, casa, rotulo, fonte, somas, minimo, maximo, link):
-    if not (minimo <= len(somas) <= maximo):
-        raise ValueError(f"{uf}: {len(somas)} deputados, fora do esperado")
-    deputados = []
-    for nome, anos in sorted(somas.items()):
-        total = round(sum(anos.values()), 2)
-        if total <= 0:
-            continue
-        deputados.append({"id": _slug(nome), "nome": nome, "partido": None,
-                          "verba_ano": {a: round(v, 2) for a, v in sorted(anos.items())},
-                          "verba_total": total, "fonte": link})
-    if len(deputados) < minimo:
-        raise ValueError(
-            f"{uf}: só {len(deputados)} deputados com verba positiva, "
-            f"abaixo do mínimo {minimo}")
-    return {"uf": uf, "casa": casa, "rotulo_verba": rotulo,
-            "fonte": fonte, "deputados": deputados}
-
 def _somar_csv(somas, texto, col_nome, col_valor, ano):
     linhas = texto.splitlines()
     inicio = next((i for i, l in enumerate(linhas)
@@ -247,28 +169,25 @@ def coletar_sc():
             f"https://transparencia.alesc.sc.gov.br/gabinetes-parlamentares/csv/{ano}"
         ).decode("utf-8-sig", "replace")
         _somar_csv(somas, texto, "Conta", "Valor", ano)
-    somas = {n: v for n, v in somas.items() if "Colegiado" not in n}
+    excluir = ("Colegiado", "Mesa Diretora", "Liderança", "Presidência",
+               "Corregedoria", "Ouvidoria")
+    somas = {n: v for n, v in somas.items()
+             if not any(t in n for t in excluir)}
     return _montar("SC", "Assembleia Legislativa de Santa Catarina",
-                   "Verba de gabinete (reembolsos)",
+                   "Despesas do gabinete (diárias, passagens, reembolsos e custeio)",
                    "Transparência da Alesc (transparencia.alesc.sc.gov.br)",
                    somas, 35, 90, "https://alesc.sc.gov.br/deputados/")
 
 def coletar_ce():
     # A Alece recusa o UA padrão daqui (403); com UA de navegador responde.
-    global UA
-    original = UA
-    UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
-    try:
-        somas = {}
-        for ano in ANOS:
-            for mes in range(1, 13):
-                texto = baixar(
-                    "https://transparencia.al.ce.gov.br/despesas/"
-                    f"verba-desempenho-parlamentar/csv?mes={mes}&ano={ano}"
-                ).decode("utf-8-sig", "replace")
-                _somar_csv(somas, texto, "DEPUTADO", "VALOR", ano)
-    finally:
-        UA = original
+    somas = {}
+    for ano in ANOS:
+        for mes in range(1, 13):
+            texto = baixar(
+                "https://transparencia.al.ce.gov.br/despesas/"
+                f"verba-desempenho-parlamentar/csv?mes={mes}&ano={ano}",
+                headers=UA_NAV).decode("utf-8-sig", "replace")
+            _somar_csv(somas, texto, "DEPUTADO", "VALOR", ano)
     return _montar("CE", "Assembleia Legislativa do Ceará",
                    "Verba de desempenho parlamentar",
                    "Transparência da Alece (transparencia.al.ce.gov.br)",
@@ -337,9 +256,27 @@ def coletar_df():
                    somas, 20, 35, "https://www.cl.df.gov.br/deputados")
 
 # ---------------- RJ (API Alerj) ----------------
+CATEGORIAS_RJ = {"sum_i", "sum_ii", "sum_iii", "sum_iv", "sum_v",
+                 "sum_vi_a", "sum_vi_b", "sum_vii", "sum_viii", "sum_ix",
+                 "sum_x", "sum_xi"}
+
+def _gasto_mes_rj(item):
+    """Gasto do mês = soma das categorias (incisos do Ato 641/2019).
+    sum_credit é saldo acumulado transportado e value é o depósito
+    mensal — nenhum dos dois é gasto (auditoria 29/12/2026). Campo
+    sum_* desconhecido rejeita: subcontagem silenciosa, não."""
+    desconhecidos = {k for k in item if k.startswith("sum_")} \
+        - CATEGORIAS_RJ - {"sum_credit"}
+    if desconhecidos:
+        raise ValueError(f"RJ: campos sum_* desconhecidos {sorted(desconhecidos)}")
+    gasto = sum(float(item.get(c) or 0) for c in CATEGORIAS_RJ)
+    credito = float(item.get("sum_credit") or 0)
+    if credito and gasto > credito + 0.01:
+        raise ValueError(f"RJ: gasto do mês {gasto:.2f} acima do crédito {credito:.2f}")
+    return gasto
+
 def coletar_rj():
-    # legislatures/2 é a legislatura atual no cadastro interno da Alerj;
-    # sum_credit é o total reembolsado no mês (value é o teto mensal).
+    # legislatures/2 é a legislatura atual no cadastro interno da Alerj.
     ativos, pagina = [], 1
     while True:
         d = json.loads(baixar(
@@ -360,7 +297,7 @@ def coletar_rj():
                 if int(item["year"]) in ANOS:
                     ano = str(item["year"])
                     verba_ano[ano] = round(verba_ano.get(ano, 0)
-                                           + float(item.get("sum_credit") or 0), 2)
+                                           + _gasto_mes_rj(item), 2)
             if pagina >= b["last_page"]:
                 break
             pagina += 1
@@ -389,7 +326,8 @@ def coletar_ba():
             raise ValueError(f"BA {ano}: cabeçalho não localizado")
         colunas = {v.strip().upper(): k for k, v in linhas[cab].items()}
         col_nome = next(k for v, k in colunas.items() if "DEPUTADO" in v)
-        col_valor = next(k for v, k in colunas.items() if "VALOR" in v)
+        col_valor = colunas.get("VALOR (R$)") or next(
+            k for v, k in colunas.items() if v.startswith("VALOR"))
         for linha in linhas[cab + 1:]:
             nome = (linha.get(col_nome) or "").strip()
             if nome:
@@ -411,10 +349,11 @@ def coletar_ro():
         raise ValueError(f"RO: {len(gabinetes)} gabinetes, fora do esperado")
     falhas = [0]
     def coletar_um(par):
-        gabinete, nome = par
-        verba_ano = {}
+        gabinete, nome_gabinete = par
+        # O cabeçalho do lote traz o titular daquele mês: agregar por ele,
+        # não pelo titular atual do gabinete (troca no meio do mandato).
+        por_nome = {}
         for ano in ANOS:
-            total_ano = 0.0
             for mes in range(1, 13):
                 try:
                     html = baixar(f"{base}?categoria=&ano={ano}&mes={mes}"
@@ -422,16 +361,23 @@ def coletar_ro():
                 except Exception:
                     falhas[0] += 1
                     continue  # mês sem lote responde 500 na ALERO
-                total_ano += sum(_valor_br(v) for v in
-                                 re.findall(r"Total pago: R\$ ([\d.,]+)", html))
-            if total_ano:
-                verba_ano[str(ano)] = round(total_ano, 2)
-        return {"id": gabinete, "nome": nome.strip().title(), "partido": None,
-                "verba_ano": verba_ano,
-                "verba_total": round(sum(verba_ano.values()), 2),
-                "fonte": base}
+                total = sum(_valor_br(v) for v in
+                            re.findall(r"Total pago: R\$ ([\d.,]+)", html))
+                if not total:
+                    continue
+                m = re.search(r"Deputad[oa]\s+([^<-]+?)\s*-\s*M[êe]s", html)
+                nome = (m.group(1).strip().title() if m
+                        else nome_gabinete.strip().title())
+                anos = por_nome.setdefault(nome, {})
+                anos[str(ano)] = round(anos.get(str(ano), 0) + total, 2)
+        return [{"id": f"{gabinete}-{_slug(nome)}", "nome": nome,
+                 "partido": None, "verba_ano": anos,
+                 "verba_total": round(sum(anos.values()), 2),
+                 "fonte": f"{base}?categoria=&gabinete={gabinete}"}
+                for nome, anos in por_nome.items()]
     with ThreadPoolExecutor(max_workers=24) as ex:
-        deputados = [d for d in ex.map(coletar_um, gabinetes) if d["verba_total"] > 0]
+        deputados = [d for lista in ex.map(coletar_um, gabinetes)
+                     for d in lista if d["verba_total"] > 0]
     _conferir_cobertura("RO", len(gabinetes) * 48 - falhas[0],
                         len(gabinetes) * 48, limite=0.50)
     if not deputados:
@@ -691,18 +637,8 @@ def _valor_ressarcido_to(pdf):
 
 
 
-UA_NAV = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
-
 def _get(url, headers=None, tentativas=3):
-    erro = None
-    for _ in range(tentativas):
-        try:
-            req = urllib.request.Request(url, headers={**UA_NAV, **(headers or {})})
-            with urllib.request.urlopen(req, timeout=60) as r:
-                return r.read()
-        except Exception as e:
-            erro = e
-    raise erro
+    return baixar(url, tentativas, headers={**UA_NAV, **(headers or {})})
 
 def coletar_to():
     base = "https://www.al.to.leg.br/transparencia"
@@ -736,22 +672,32 @@ def coletar_to():
 
     tarefas = [(n, ano, mes) for n in nomes for ano in ANOS for mes in range(1, 13)]
     somas, achados = {}, 0
+    # Cache só de mês fechado (com 1 mês de folga): mês corrente nunca
+    # congela parcial. No Actions o cache persiste via actions/cache.
+    from datetime import date
+    hoje = date.today()
+    corte = hoje.year * 12 + hoje.month - 1
+    fechado = lambda ano, mes: ano * 12 + mes < corte
     cache_p = Path("/tmp/to-cache.json")
     cache = json.loads(cache_p.read_text()) if cache_p.exists() else {}
-    pendentes = [t for t in tarefas if f"{t[0]}|{t[1]}|{t[2]}" not in cache]
+    pendentes = [t for t in tarefas
+                 if not (fechado(t[1], t[2]) and f"{t[0]}|{t[1]}|{t[2]}" in cache)]
+    valores = {}
     with ThreadPoolExecutor(max_workers=3) as ex:
         for (nome, ano, mes), (_, _, valor) in zip(pendentes, ex.map(um, pendentes)):
             if valor:
-                cache[f"{nome}|{ano}|{mes}"] = valor
-    cache_p.write_text(json.dumps(cache))
-    resultados = [(n, a, cache.get(f"{n}|{a}|{m}")) for n, a, m in tarefas]
-    if True:
-        for nome, ano, valor in resultados:
-            if valor:
-                achados += 1
-                somas.setdefault(nome, {})
-                somas[nome][str(ano)] = somas[nome].get(str(ano), 0) + valor
-    if achados < len(tarefas) * 0.75:
+                valores[(nome, ano, mes)] = valor
+                if fechado(ano, mes):
+                    cache[f"{nome}|{ano}|{mes}"] = valor
+    _gravar_atomico(cache_p, cache)
+    for nome, ano, mes in tarefas:
+        valor = valores.get((nome, ano, mes)) or (
+            cache.get(f"{nome}|{ano}|{mes}") if fechado(ano, mes) else None)
+        if valor:
+            achados += 1
+            somas.setdefault(nome, {})
+            somas[nome][str(ano)] = somas[nome].get(str(ano), 0) + valor
+    if achados < len(tarefas) * 0.90:
         raise ValueError(f"TO: só {achados}/{len(tarefas)} PDFs lidos")
     return _montar("TO", "Assembleia Legislativa do Tocantins",
                    "CODAP — cota de atividade parlamentar (ressarcido)",
@@ -796,13 +742,19 @@ def main(argv=None):
             if coletor is None:
                 raise ValueError(f"{uf}: coletor não importou (ver import acima)")
             novo = coletor()
+            novo["deputados"] = fundir_deputados(novo.get("deputados") or [])
+            if not novo["deputados"]:
+                raise ValueError(f"{uf}: nenhum deputado com verba positiva")
             total = _trava_regressao(uf, novo, atual.get(uf))
             novo["coletado_em"] = _agora()
             novo["cobertura_anos"] = _cobertura_anos(novo)
             atual[uf] = novo
             resumo["resultados"][uf] = {
                 "status": "ok", "coletado_em": novo["coletado_em"],
-                "deputados": len(novo["deputados"]), "total": round(total, 2)}
+                "deputados": len(novo["deputados"]), "total": round(total, 2),
+                "cobertura_anos": novo["cobertura_anos"],
+                "fonte": novo.get("fonte"),
+                "avisos": duplicados_aproximados(novo["deputados"])}
             print(f"{uf}: {len(novo['deputados'])} deputados OK")
         except Exception as e:
             falhas.append(uf)

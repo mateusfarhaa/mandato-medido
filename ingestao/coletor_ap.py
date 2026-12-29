@@ -22,6 +22,20 @@ _BLOQUEIO = re.compile(r"forbidden|access denied|acesso negado|cloudflare|"
                        r"bloquead[oa]", re.I)
 
 
+def _decodificar(bruto):
+    """Portal mistura utf-8 com latin-1: sem isso nasce 'SerrãO'."""
+    try:
+        texto = bruto.decode("utf-8")
+    except UnicodeDecodeError:
+        return bruto.decode("latin-1")
+    if "Ã" in texto:  # dupla codificação
+        try:
+            return texto.encode("latin-1").decode("utf-8")
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            return texto
+    return texto
+
+
 def _post(url, dados):
     erro = None
     for i in range(3):
@@ -30,7 +44,7 @@ def _post(url, dados):
                 url, data=urllib.parse.urlencode(dados).encode(),
                 headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(req, timeout=60) as r:
-                return r.read().decode("utf-8", "replace")
+                return _decodificar(r.read())
         except Exception as e:
             erro = e
             if i < 2:
@@ -157,7 +171,7 @@ def _rodar(uf, jobs, chave, um):
 def _gabinetes(ano, mes):
     html = _post(BASE + "gabinete_ceap_json.php",
                  {"ano_verbaB": str(ano), "mes_verbaB": f"{mes:02d}"})
-    return [(i, re.sub(r"\s*-\s*[A-Z]+$", "", n).title())
+    return [(i, re.sub(r"\s*-\s*[A-ZÀ-Ú]+$", "", n).title())
             for i, n in re.findall(r'value="(\d+)"[^>]*>([^<]+)', html)]
 
 
