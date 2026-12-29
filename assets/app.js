@@ -497,19 +497,30 @@ async function telaEstado(uf){
 
 
 function graficoLinha(series){
-  // series: [{rotulo, cor, valores:{ano:valor}}]
   const anos=[...new Set(series.flatMap(s=>Object.keys(s.valores)))].sort();
-  const W=680,H=260,P=52;
-  const max=Math.max(...series.flatMap(s=>Object.values(s.valores)),1)*1.15;
-  const x=i=>P+i*(W-2*P)/Math.max(1,anos.length-1);
-  const y=v=>H-40-(v/max)*(H-90);
+  const W=700,H=300,P=86,PR=24,PT=18,PB=42;
+  const valores=series.flatMap(s=>Object.values(s.valores));
+  const bruto=Math.max(...valores,1);
+  const passo0=bruto/4, mag=Math.pow(10,Math.floor(Math.log10(passo0)));
+  const passo=[1,2,2.5,5,10].map(m=>m*mag).find(p=>p>=passo0)||10*mag;
+  const max=Math.ceil(bruto/passo)*passo;
+  const ticks=[]; for(let v=0;v<=max+1;v+=passo) ticks.push(v);
+  const x=i=>P+i*(W-P-PR)/Math.max(1,anos.length-1);
+  const y=v=>H-PB-(v/max)*(H-PT-PB);
+  const rotulo=v=>v>=1e6?`R$ ${(v/1e6).toFixed(v%1e6?1:0).replace(".",",")} mi`
+    :v>=1e3?`R$ ${Math.round(v/1e3)} mil`:`R$ ${Math.round(v)}`;
   return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" role="img">
+    ${ticks.map(v=>`
+      <line x1="${P}" x2="${W-PR}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(148,163,184,.18)"/>
+      <text x="${P-10}" y="${y(v)+5}" text-anchor="end" fill="#8fa3bf" font-size="13">${rotulo(v)}</text>`).join("")}
+    <line x1="${P}" x2="${P}" y1="${PT}" y2="${H-PB}" stroke="rgba(148,163,184,.45)"/>
+    <line x1="${P}" x2="${W-PR}" y1="${H-PB}" y2="${H-PB}" stroke="rgba(148,163,184,.45)"/>
     ${series.map(s=>`<polyline points="${anos.map((a,i)=>s.valores[a]!=null?`${x(i)},${y(s.valores[a])}`:"").filter(Boolean).join(" ")}"
       fill="none" stroke="${s.cor}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`).join("")}
     ${series.map(s=>anos.map((a,i)=>s.valores[a]==null?"":`
       <circle cx="${x(i)}" cy="${y(s.valores[a])}" r="4.5" fill="#0b1220" stroke="${s.cor}" stroke-width="3">
       <title>${s.rotulo} ${a}: ${fmtR$(s.valores[a])}</title></circle>`).join("")).join("")}
-    ${anos.map((a,i)=>`<text x="${x(i)}" y="${H-12}" text-anchor="middle" fill="#8fa3bf" font-size="14">${a}</text>`).join("")}
+    ${anos.map((a,i)=>`<text x="${x(i)}" y="${H-14}" text-anchor="middle" fill="#8fa3bf" font-size="14">${a}</text>`).join("")}
   </svg>
   <p class="nota" style="display:flex;gap:18px;flex-wrap:wrap">${series.map(s=>
     `<span><span style="display:inline-block;width:22px;height:3px;background:${s.cor};vertical-align:middle;margin-right:6px"></span>${esc(s.rotulo)}</span>`).join("")}</p>`;
