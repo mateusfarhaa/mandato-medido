@@ -58,7 +58,9 @@ jobs:
         timeout-minutes: 150
         working-directory: ingestao
         continue-on-error: true
-        run: python3 estadual.py --estados MG SP SC CE DF RJ BA RO MS PR PE SE GO RN TO RR ES PA PI AM PB AL
+        run: |
+          rm -f dados/coleta-estadual.json
+          python3 estadual.py --estados MG SP SC CE DF RJ BA RO MS PR PE SE GO RN TO RR ES PA PI AM PB AL
       - name: Guardar snapshot bruto como artefato (auditoria)
         if: always()
         uses: actions/upload-artifact@v4
@@ -72,10 +74,10 @@ jobs:
           git config user.name "mandato-medido-bot"
           git config user.email "bot@mandato-medido.local"
           if [ "${{ steps.camara.outcome }}" = "success" ] || [ "${{ steps.camara2.outcome }}" = "success" ]; then
-            git add ingestao/dados/deputados.json ingestao/dados/metricas.json ingestao/dados/coleta.json ingestao/dados/site.json ingestao/dados/estadual.json
+            git add ingestao/dados/deputados.json ingestao/dados/metricas.json ingestao/dados/coleta.json ingestao/dados/site.json ingestao/dados/estadual.json ingestao/dados/coleta-estadual.json
           else
             echo "Câmara falhou: commitando só o estadual, sem dado federal parcial."
-            git add ingestao/dados/estadual.json
+            git add ingestao/dados/estadual.json ingestao/dados/coleta-estadual.json
           fi
           if git diff --cached --quiet; then
             echo "Sem mudanças nos dados."
@@ -84,3 +86,32 @@ jobs:
             git pull --rebase origin main
             git push
           fi
+
+      # Publicou o que deu; se algo falhou, o run fica VERMELHO pra avisar
+      # (antes ficava verde mesmo com falha total e ninguém percebia).
+      - name: Avisar se algo falhou (run vermelho)
+        if: always()
+        env:
+          CAMARA: ${{ steps.camara.outcome }}
+          CAMARA2: ${{ steps.camara2.outcome }}
+        run: |
+          python3 - <<'PYEOF'
+          import json, os, pathlib, sys
+          problemas = []
+          if os.environ.get("CAMARA") != "success" and os.environ.get("CAMARA2") != "success":
+              problemas.append("coleta federal (Câmara) falhou nas duas tentativas")
+          resumo = pathlib.Path("ingestao/dados/coleta-estadual.json")
+          if not resumo.exists():
+              problemas.append("coleta estadual não gerou resumo (morreu antes?)")
+          else:
+              dados = json.loads(resumo.read_text(encoding="utf-8"))
+              for uf, r in sorted((dados.get("resultados") or {}).items()):
+                  if r.get("status") != "ok":
+                      problemas.append(f"{uf}: {r.get('status')} — {r.get('erro', 'sem detalhe')}")
+          if problemas:
+              print("FALHAS NA COLETA (dado anterior mantido onde falhou):")
+              for problema in problemas:
+                  print(" -", problema)
+              sys.exit(1)
+          print("Coleta completa sem falhas.")
+          PYEOF
