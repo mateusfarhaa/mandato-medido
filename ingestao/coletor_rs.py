@@ -122,6 +122,7 @@ def _rodar(uf, jobs, chave, um):
     print(f"{uf}: {len(jobs)} jobs ({do_cache} do cache, "
           f"{len(pendentes)} na rede; falha se erros > {limite})", flush=True)
     inicio, feitos, erros = time.monotonic(), do_cache, 0
+    amostra_erros = []
     ex = ThreadPoolExecutor(max_workers=8)
     try:
         futuros = {ex.submit(um, job): job for job in pendentes}
@@ -135,6 +136,8 @@ def _rodar(uf, jobs, chave, um):
             feitos += 1
             if erro:
                 erros += 1
+                if len(amostra_erros) < 5:
+                    amostra_erros.append(f"{job}: {erro}")
             else:
                 if (job[0], job[1]) <= corte:
                     cache[chave(job)] = [nome, valor]
@@ -152,6 +155,8 @@ def _rodar(uf, jobs, chave, um):
     finally:
         ex.shutdown(wait=False, cancel_futures=True)
         _cache_salvar(cache)
+    for a in amostra_erros:
+        print(f"{uf} erro amostra: {a}", flush=True)
     print(f"{uf}: {com_valor}/{len(jobs)} paginas com valor "
           f"({do_cache} do cache, {erros} erros, "
           f"{time.monotonic() - inicio:.0f}s)", flush=True)
