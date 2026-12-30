@@ -1,1 +1,255 @@
-{"gerado_em":null,"nota":"Resumo da última coleta estadual (ok/mantido/falhou por UF), gravado por estadual.py a cada UF. Ainda sem coleta com resumo.","resultados":{}}
+{
+  "gerado_em": "2026-12-30T11:46:36.094705+00:00",
+  "resultados": {
+    "MG": {
+      "status": "mantido",
+      "erro": "URLError: <urlopen error timed out>",
+      "coletado_em_anterior": null
+    },
+    "SP": {
+      "status": "ok",
+      "coletado_em": "2026-12-30T09:49:40.378302+00:00",
+      "deputados": 94,
+      "total": 126536445.07,
+      "cobertura_anos": {
+        "2023": 90,
+        "2024": 89,
+        "2025": 92,
+        "2026": 94
+      },
+      "fonte": "Dados Abertos da Alesp (al.sp.gov.br)",
+      "avisos": []
+    },
+    "SC": {
+      "status": "ok",
+      "coletado_em": "2026-12-30T09:49:49.204437+00:00",
+      "deputados": 77,
+      "total": 69427698.82,
+      "cobertura_anos": {
+        "2023": 61,
+        "2024": 50,
+        "2025": 46,
+        "2026": 43
+      },
+      "fonte": "Transparência da Alesc (transparencia.alesc.sc.gov.br)",
+      "avisos": []
+    },
+    "CE": {
+      "status": "ok",
+      "coletado_em": "2026-12-30T09:51:00.552144+00:00",
+      "deputados": 77,
+      "total": 23322453.25,
+      "cobertura_anos": {
+        "2023": 52,
+        "2024": 54,
+        "2025": 59,
+        "2026": 52
+      },
+      "fonte": "Transparência da Alece (transparencia.al.ce.gov.br)",
+      "avisos": []
+    },
+    "DF": {
+      "status": "ok",
+      "coletado_em": "2026-12-30T09:51:13.057884+00:00",
+      "deputados": 20,
+      "total": 5100212.97,
+      "cobertura_anos": {
+        "2023": 19,
+        "2024": 4,
+        "2025": 11,
+        "2026": 10
+      },
+      "fonte": "Dados Abertos da CLDF (dados.cl.df.gov.br)",
+      "avisos": []
+    },
+    "RJ": {
+      "status": "mantido",
+      "erro": "ValueError: RJ: campos sum_* desconhecidos ['sum_credit_formatted', 'sum_debit', 'sum_debit_formatted']",
+      "coletado_em_anterior": null
+    },
+    "BA": {
+      "status": "ok",
+      "coletado_em": "2026-12-30T10:00:27.670340+00:00",
+      "deputados": 92,
+      "total": 133063174.02,
+      "cobertura_anos": {
+        "2023": 85,
+        "2024": 66,
+        "2025": 63,
+        "2026": 68
+      },
+      "fonte": "Transparência da Alba (al.ba.gov.br)",
+      "avisos": [
+        "possível duplicado: 'Rogério Andrade' x 'Rogério Andrade Filho'"
+      ]
+    },
+    "RO": {
+      "status": "ok",
+      "coletado_em": "2026-12-30T10:02:22.536146+00:00",
+      "deputados": 25,
+      "total": 100941087.62,
+      "cobertura_anos": {
+        "2023": 23,
+        "2024": 24,
+        "2025": 24,
+        "2026": 25
+      },
+      "fonte": "Transparência da ALERO (transparencia.al.ro.leg.br)",
+      "avisos": []
+    },
+    "MS": {
+      "status": "ok",
+      "coletado_em": "2026-12-30T10:02:32.975459+00:00",
+      "deputados": 33,
+      "total": 59074638.76,
+      "cobertura_anos": {
+        "2023": 32,
+        "2024": 26,
+        "2025": 24,
+        "2026": 25
+      },
+      "fonte": "Transparência da ALEMS (transparencia2.al.ms.gov.br)",
+      "avisos": [
+        "possível duplicado: 'Dione Hashioka' x 'Hashioka'"
+      ]
+    },
+    "PR": {
+      "status": "mantido",
+      "erro": "ValueError: PR lista de meses: cobertura 41/48 (85%) abaixo de 95% — coleta rejeitada, mantém o dado anterior",
+      "coletado_em_anterior": null
+    },
+    "PE": {
+      "status": "mantido",
+      "erro": "URLError: <urlopen error timed out>",
+      "coletado_em_anterior": null
+    },
+    "SE": {
+      "status": "ok",
+      "coletado_em": "2026-12-30T10:10:53.912106+00:00",
+      "deputados": 28,
+      "total": 39692266.76,
+      "cobertura_anos": {
+        "2023": 25,
+        "2024": 26,
+        "2025": 25,
+        "2026": 24
+      },
+      "fonte": "Transparência da Alese (al.se.leg.br)",
+      "avisos": []
+    },
+    "GO": {
+      "status": "mantido",
+      "erro": "ValueError: GO: cobertura 0/48 (0%) abaixo de 95% — coleta rejeitada, mantém o dado anterior",
+      "coletado_em_anterior": null
+    },
+    "RN": {
+      "status": "ok",
+      "coletado_em": "2026-12-30T11:01:19.058501+00:00",
+      "deputados": 33,
+      "total": 39562783.66,
+      "cobertura_anos": {
+        "2023": 32,
+        "2024": 26,
+        "2025": 24,
+        "2026": 24
+      },
+      "fonte": "Transparência da ALRN (transparencia.al.rn.leg.br)",
+      "avisos": []
+    },
+    "TO": {
+      "status": "mantido",
+      "erro": "ValueError: TO: só 969/1152 PDFs lidos",
+      "coletado_em_anterior": null
+    },
+    "RR": {
+      "status": "ok",
+      "coletado_em": "2026-12-30T11:34:57.666515+00:00",
+      "deputados": 25,
+      "total": 57172839.25,
+      "cobertura_anos": {
+        "2023": 24,
+        "2024": 24,
+        "2025": 24,
+        "2026": 25
+      },
+      "fonte": "Transparência da ALE-RR (transparencia.al.rr.leg.br)",
+      "avisos": []
+    },
+    "ES": {
+      "status": "ok",
+      "coletado_em": "2026-12-30T11:35:32.264089+00:00",
+      "deputados": 30,
+      "total": 5772646.57,
+      "cobertura_anos": {
+        "2024": 16,
+        "2025": 30,
+        "2026": 30
+      },
+      "fonte": "Dados Abertos do Espírito Santo, execução orçamentária SIGEFES (dados.es.gov.br)",
+      "avisos": []
+    },
+    "PA": {
+      "status": "ok",
+      "coletado_em": "2026-12-30T11:35:33.402875+00:00",
+      "deputados": 43,
+      "total": 78185437.92,
+      "cobertura_anos": {
+        "2023": 43,
+        "2024": 42,
+        "2025": 40,
+        "2026": 41
+      },
+      "fonte": "Transparência da Alepa (alepa.pa.gov.br) — dashboard de liquidações (NL) por deputado",
+      "avisos": []
+    },
+    "PI": {
+      "status": "ok",
+      "coletado_em": "2026-12-30T11:37:16.292189+00:00",
+      "deputados": 47,
+      "total": 52451717.37,
+      "cobertura_anos": {
+        "2023": 45,
+        "2024": 39,
+        "2025": 39,
+        "2026": 39
+      },
+      "fonte": "Transparência da ALEPI (transparencia.al.pi.leg.br, grid_transp_publico_gecop)",
+      "avisos": []
+    },
+    "AM": {
+      "status": "ok",
+      "coletado_em": "2026-12-30T11:39:24.065243+00:00",
+      "deputados": 35,
+      "total": 73934037.77,
+      "cobertura_anos": {
+        "2023": 33,
+        "2024": 24,
+        "2025": 25,
+        "2026": 26
+      },
+      "fonte": "Portal da Transparência Fiscal da SEFAZ-AM, execução orçamentária AFI (sistemas.sefaz.am.gov.br)",
+      "avisos": []
+    },
+    "PB": {
+      "status": "ok",
+      "coletado_em": "2026-12-30T11:46:09.866958+00:00",
+      "deputados": 68,
+      "total": 56712089.45,
+      "cobertura_anos": {
+        "2023": 35,
+        "2024": 34,
+        "2025": 42,
+        "2026": 43
+      },
+      "fonte": "ALPB, Transparência > VIAP, planilhas de prestação de contas por deputado/mês (al.pb.leg.br)",
+      "avisos": [
+        "possível duplicado: 'Eduardo Carneiro' x 'Eduardo Carneiro de Brito'"
+      ]
+    },
+    "AL": {
+      "status": "mantido",
+      "erro": "ValueError: AL alt: https://www.al.al.leg.br/transparencia/orcamento-e-financas/empenhos-e-pagamentos/2024/maio sem link de CSV",
+      "coletado_em_anterior": null
+    }
+  }
+}
