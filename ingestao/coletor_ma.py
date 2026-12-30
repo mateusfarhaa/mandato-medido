@@ -109,7 +109,9 @@ def _rodar(uf, jobs, chave, um):
                 com_valor += 1
                 somas.setdefault(nome, {})
                 somas[nome][str(job[0])] = somas[nome].get(str(job[0]), 0) + valor
-    limite = max(20, math.ceil(0.05 * len(pendentes)))
+    # limite sobre o total de jobs, nao sobre os pendentes: com cache
+    # cheio o resto encolhe e a trava falha por 1 pagina (RS 30/12/2026)
+    limite = max(20, math.ceil(0.05 * len(jobs)))
     print(f"{uf}: {len(jobs)} jobs ({do_cache} do cache, "
           f"{len(pendentes)} na rede; falha se erros > {limite})", flush=True)
     inicio, feitos, erros = time.monotonic(), do_cache, 0
