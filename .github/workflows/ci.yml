@@ -21,4 +21,5 @@ jobs:
       - name: Lint (ruff, só erros reais)
         run: |
           pip install --quiet ruff
-          ruff check --select E9,F63,F7,F82 ingestao
+          # arquivo/ e codigo morto guardado pra referencia, fora do lint
+          ruff check --select E9,F63,F7,F82 ingestao --exclude ingestao/arquivo
