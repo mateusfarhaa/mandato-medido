@@ -706,6 +706,9 @@ def coletar_to():
                    "https://www.al.to.leg.br/transparencia/verbaIndenizatoria")
 
 # Import um a um: faltar um coletor não pode derrubar os outros.
+# Nomes declarados antes: o ruff não enxerga o globals() abaixo (F821).
+coletar_rr = coletar_es = coletar_al_alt = coletar_pa = coletar_pi = None
+coletar_am = coletar_pb = coletar_ap = coletar_ma = coletar_rs = None
 for _mod, _nome in [("coletor_rr", "coletar_rr"), ("coletor_es", "coletar_es"),
                     ("coletor_al_alt", "coletar_al_alt"), ("coletor_pa", "coletar_pa"),
                     ("coletor_pi", "coletar_pi"), ("coletor_am", "coletar_am"),
