@@ -32,10 +32,10 @@ def baixar(url, tentativas=4, headers=None, timeout=60):
             erro = e
             if e.code < 500:
                 raise
-            time.sleep(2 * (i + 1))
         except Exception as e:  # rede, timeout, reset
             erro = e
-            time.sleep(2 * (i + 1))
+        if i < tentativas - 1:
+            time.sleep(min(30, 2 ** (i + 1)))  # 2,4,8... janela ruim passa
     raise erro
 
 

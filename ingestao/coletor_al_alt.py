@@ -184,10 +184,13 @@ def _linhas_viap(job):
     """Linhas VIAP de um mês: (ano, favorecido, cpf, deputado anotado, pago)."""
     ano, url_mes = job
     html = baixar(url_mes).decode("utf-8", "replace")
-    m = re.search(r'href="([^"]*@@download/file/[^"]*\.csv)"', html, re.I)
-    if not m:
-        raise ValueError(f"AL alt: {url_mes} sem link de CSV")
-    bruto = baixar(urllib.parse.quote(m.group(1), safe=":/?&=%"))
+    m = re.search(r'''href=["']([^"']*@@download/file/[^"']*\.csv)["']''',
+                  html, re.I)
+    # Plone as vezes serve a pagina sem o link (30/12/2026, maio/2024 no
+    # runner; a pagina real tinha o CSV). /download do objeto serve o
+    # mesmo arquivo; cabecalho abaixo valida que veio CSV de verdade.
+    url_csv = m.group(1) if m else url_mes.rstrip("/") + "/download"
+    bruto = baixar(urllib.parse.quote(url_csv, safe=":/?&=%"))
     texto = bruto.decode("utf-8-sig", "replace")
     if texto.count("�") > 20:  # planilha antiga em latin-1
         texto = bruto.decode("latin-1")

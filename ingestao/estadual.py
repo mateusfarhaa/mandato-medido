@@ -39,20 +39,29 @@ def coletar_mg():
             f"{base}/prestacao_contas/verbas_indenizatorias/deputados/{d['id']}/datas?formato=json"))
         meses = sorted({x["dataReferencia"][:7] for x in datas.get("listaFechamentoVerba", [])
                         if int(x["dataReferencia"][:4]) in ANOS})
+        falhas = 0
         for ym in meses:
             ano, mes = ym.split("-")
-            itens = json.loads(baixar(
-                f"{base}/prestacao_contas/verbas_indenizatorias/deputados/{d['id']}/{ano}/{int(mes)}?formato=json"))
+            try:
+                itens = json.loads(baixar(
+                    f"{base}/prestacao_contas/verbas_indenizatorias/deputados/{d['id']}/{ano}/{int(mes)}?formato=json"))
+            except Exception:
+                falhas += 1  # mes faltante declarado, nao UF perdida
+                continue
             total = sum(float(i.get("valor") or 0) for i in itens.get("list", []))
             verba_ano[ano] = round(verba_ano.get(ano, 0) + total, 2)
+        dep_falhas = (falhas, len(meses))
         dep = {"id": d["id"], "nome": d["nome"], "partido": d.get("partido"),
                "verba_ano": verba_ano,
                "verba_total": round(sum(verba_ano.values()), 2),
                "fonte": f"https://www.almg.gov.br/deputados/{d['id']}"}
         print(f"MG {d['nome']}: R$ {dep['verba_total']:,.2f}", flush=True)
-        return dep
+        return dep, dep_falhas
     with ThreadPoolExecutor(max_workers=8) as ex:
-        deputados = list(ex.map(coletar_um, lista))
+        pares = list(ex.map(coletar_um, lista))
+    deputados = [p[0] for p in pares]
+    _conferir_cobertura("MG", sum(t - f for _, (f, t) in pares),
+                        sum(t for _, (_, t) in pares))
     return {"uf": "MG", "casa": "Assembleia Legislativa de Minas Gerais",
             "rotulo_verba": "Verba indenizatória (reembolsos)",
             "fonte": "API de Dados Abertos da ALMG (dadosabertos.almg.gov.br)",
@@ -223,39 +232,6 @@ def _linhas_xlsx(dados):
         linhas.append(celulas)
     return linhas
 
-def coletar_df():
-    # CKAN da CLDF: CSV na maioria dos anos, XLSX em 2025.
-    pacote = json.loads(baixar(
-        "https://dados.cl.df.gov.br/api/3/action/package_show?id=verbas-indenizatorias"))
-    recursos = {}
-    for r in pacote["result"]["resources"]:
-        nome = (r.get("name") or "") + (r.get("url") or "")
-        for ano in ANOS:
-            if str(ano) in nome and r["url"].lower().endswith((".csv", ".xlsx")):
-                recursos.setdefault(ano, r["url"])
-    somas = {}
-    for ano, url in sorted(recursos.items()):
-        if url.lower().endswith(".csv"):
-            texto = baixar(url).decode("utf-8-sig", "replace")
-            _somar_csv(somas, texto, "NOME_PARLAMENTAR", "VALOR_DESPESA", ano)
-        else:
-            linhas = _linhas_xlsx(baixar(url))
-            cab = {v.strip().upper(): k for k, v in linhas[0].items()}
-            col_nome = cab.get("NOME_PARLAMENTAR") or cab.get("NOME DO(A) DEPUTADO(A)", "A")
-            col_valor = cab.get("VALOR_DESPESA") or cab.get("VALOR", "H")
-            for linha in linhas[1:]:
-                nome = (linha.get(col_nome) or "").strip()
-                if nome:
-                    somas.setdefault(nome, {})
-                    somas[nome][str(ano)] = somas[nome].get(str(ano), 0) + \
-                        _valor_br(linha.get(col_valor))
-    somas = {re.sub(r"^Deputad[oa]\s+", "", n): v for n, v in somas.items()}
-    return _montar("DF", "Câmara Legislativa do Distrito Federal",
-                   "Verba indenizatória (reembolsos)",
-                   "Dados Abertos da CLDF (dados.cl.df.gov.br)",
-                   somas, 20, 35, "https://www.cl.df.gov.br/deputados")
-
-# ---------------- RJ (API Alerj) ----------------
 CATEGORIAS_RJ = {"sum_i", "sum_ii", "sum_iii", "sum_iv", "sum_v",
                  "sum_vi_a", "sum_vi_b", "sum_vii", "sum_viii", "sum_ix",
                  "sum_x", "sum_xi"}
@@ -265,12 +241,19 @@ def _gasto_mes_rj(item):
     sum_credit é saldo acumulado transportado e value é o depósito
     mensal — nenhum dos dois é gasto (auditoria 29/12/2026). Campo
     sum_* desconhecido rejeita: subcontagem silenciosa, não."""
-    desconhecidos = {k for k in item if k.startswith("sum_")} \
-        - CATEGORIAS_RJ - {"sum_credit"}
+    # sum_debit e o espelho contabil do credito (== -sum_credit em
+    # 88/88 meses amostrados em 30/12/2026), nao o gasto; *_formatted
+    # e so formatacao. Se o espelho quebrar, a semantica mudou: rejeita.
+    desconhecidos = {k for k in item if k.startswith("sum_")
+                     and not k.endswith("_formatted")} \
+        - CATEGORIAS_RJ - {"sum_credit", "sum_debit"}
     if desconhecidos:
         raise ValueError(f"RJ: campos sum_* desconhecidos {sorted(desconhecidos)}")
     gasto = sum(float(item.get(c) or 0) for c in CATEGORIAS_RJ)
     credito = float(item.get("sum_credit") or 0)
+    if item.get("sum_debit") is not None and \
+            abs(float(item["sum_debit"]) + credito) > 0.01:
+        raise ValueError("RJ: sum_debit deixou de ser -sum_credit")
     if credito and gasto > credito + 0.01:
         raise ValueError(f"RJ: gasto do mês {gasto:.2f} acima do crédito {credito:.2f}")
     return gasto
@@ -403,19 +386,29 @@ def coletar_ms():
 
 def coletar_pr():
     base = "http://webservices.assembleia.pr.leg.br/api/public/ressarcimento"
-    nomes, falhas_lista = {}, 0
+    nomes, falhas_lista = {}, []
+    def lista_mes(ano, mes):
+        d = json.loads(baixar(f"{base}/ressarcimentos/{mes}/{ano}", 4, timeout=30))
+        for x in d.get("despesas") or []:
+            par = x.get("parlamentar") or {}
+            if par.get("codigo"):
+                nomes[par["codigo"]] = (par.get("nomePolitico") or par["nome"]).title()
     for ano in ANOS:
         for mes in range(1, 13):
             try:
-                d = json.loads(baixar(f"{base}/ressarcimentos/{mes}/{ano}", 2))
-            except Exception:
-                falhas_lista += 1
-                continue
-            for x in d.get("despesas") or []:
-                par = x.get("parlamentar") or {}
-                if par.get("codigo"):
-                    nomes[par["codigo"]] = (par.get("nomePolitico") or par["nome"]).title()
-    _conferir_cobertura("PR lista de meses", 48 - falhas_lista, 48)
+                lista_mes(ano, mes)
+            except Exception as e:
+                falhas_lista.append((ano, mes, type(e).__name__))
+    if falhas_lista:  # segunda passada sequencial: janela ruim do portal
+        print(f"PR lista: {len(falhas_lista)} meses falharam {falhas_lista[:3]}, repetindo", flush=True)
+        restantes = []
+        for ano, mes, _ in falhas_lista:
+            try:
+                lista_mes(ano, mes)
+            except Exception as e:
+                restantes.append((ano, mes, type(e).__name__))
+        falhas_lista = restantes
+    _conferir_cobertura("PR lista de meses", 48 - len(falhas_lista), 48)
     def um(par):
         codigo, nome = par; anos, falhas = {}, 0
         for ano in ANOS:
@@ -450,7 +443,7 @@ def coletar_pr():
 
 def coletar_pe():
     base = "https://www.alepe.pe.gov.br/servicos/transparencia"
-    deps = json.loads(baixar(f"{base}/dep/deputados.php?leg=-16"))
+    deps = json.loads(baixar(f"{base}/dep/deputados.php?leg=-16", 6, timeout=30))
     def um(dep):
         anos, falhas = {}, 0
         for ano in ANOS:
@@ -458,7 +451,7 @@ def coletar_pe():
             for mes in range(1, 13):
                 try:
                     d = json.loads(baixar(
-                        f"{base}/adm/verbaindenizatoria.php?dep={dep['id']}&ano={ano}&mes={mes}", 1))
+                        f"{base}/adm/verbaindenizatoria.php?dep={dep['id']}&ano={ano}&mes={mes}", 2))
                 except Exception:
                     falhas += 1
                     continue
@@ -519,22 +512,32 @@ def coletar_se():
 
 
 def coletar_go():
-    somas, falhas = {}, 0
+    somas, falhas = {}, []
+    def mes_go(ano, mes):
+        d = json.loads(baixar(
+            "https://transparencia.al.go.leg.br/api/transparencia/"
+            f"verbas_indenizatorias.json?ano={ano}&mes={mes}&todos=true", 4, timeout=30))
+        for x in d:
+            nome = (x.get("deputado") or {}).get("nome")
+            if not nome: continue
+            somas.setdefault(nome, {})
+            somas[nome][str(ano)] = somas[nome].get(str(ano), 0) + float(x.get("valor_indenizado") or 0)
     for ano in ANOS:
         for mes in range(1, 13):
             try:
-                d = json.loads(baixar(
-                    "https://transparencia.al.go.leg.br/api/transparencia/"
-                    f"verbas_indenizatorias.json?ano={ano}&mes={mes}&todos=true", 2))
-            except Exception:
-                falhas += 1
-                continue
-            for x in d:
-                nome = (x.get("deputado") or {}).get("nome")
-                if not nome: continue
-                somas.setdefault(nome, {})
-                somas[nome][str(ano)] = somas[nome].get(str(ano), 0) + float(x.get("valor_indenizado") or 0)
-    _conferir_cobertura("GO", 48 - falhas, 48)
+                mes_go(ano, mes)
+            except Exception as e:
+                falhas.append((ano, mes, type(e).__name__))
+    if falhas:  # segunda passada: 30/12/2026 os 48 falharam do runner
+        print(f"GO: {len(falhas)} meses falharam {falhas[:3]}, repetindo", flush=True)
+        restantes = []
+        for ano, mes, _ in falhas:
+            try:
+                mes_go(ano, mes)
+            except Exception as e:
+                restantes.append((ano, mes, type(e).__name__))
+        falhas = restantes
+    _conferir_cobertura("GO", 48 - len(falhas), 48)
     return _montar("GO", "Assembleia Legislativa de Goiás",
                    "Verba indenizatória (reembolsos)",
                    "Transparência da Alego (transparencia.al.go.leg.br)",
@@ -618,6 +621,17 @@ def _texto_pdf(dados):
             # duas fontes, dois CMaps: fica a decodificação com menos '?'
             textos = ["".join(m.get(c, "?") for c in codigos) for m in cmaps] or [""]
             linhas.append(min(textos, key=lambda x: x.count("?")))
+    # formato novo (nov/2026+): texto literal (...) Tj em cp1252
+    for t in streams:
+        if b" Tj" not in t:
+            continue
+        for bruto in re.findall(rb"\((?:\\.|[^\\()])*\)\s*Tj", t):
+            txt = bruto[1:bruto.rfind(b")")]
+            txt = re.sub(rb"\\([0-7]{1,3})",
+                         lambda m: bytes([int(m.group(1), 8)]), txt)
+            txt = txt.replace(b"\\(", b"(").replace(b"\\)", b")") \
+                     .replace(b"\\\\", b"\\")
+            linhas.append(txt.decode("cp1252", "replace"))
     return "\n".join(linhas)
 
 
@@ -661,13 +675,15 @@ def coletar_to():
                 resp = r.read().decode("utf-8", "replace")
             m = re.search(r"baixar\?arquivo=([^\"']+)", resp)
             if not m:
-                return nome, ano, None
+                # suplente sem mandato no mes: legitimo, fora do denominador
+                return nome, ano, "sem_registro"
             pdf = _get(f"{base}/baixar?arquivo={m.group(1)}")
-            return nome, ano, _valor_ressarcido_to(pdf)
+            valor = _valor_ressarcido_to(pdf)
+            return nome, ano, valor if valor else "falha"
         except Exception:
             if tentativa == 0:
                 return um(par, 1)
-            return nome, ano, None
+            return nome, ano, "falha"
     # segunda passada sequencial no que falhou (servidor limita paralelismo)
 
     tarefas = [(n, ano, mes) for n in nomes for ano in ANOS for mes in range(1, 13)]
@@ -682,23 +698,34 @@ def coletar_to():
     cache = json.loads(cache_p.read_text()) if cache_p.exists() else {}
     pendentes = [t for t in tarefas
                  if not (fechado(t[1], t[2]) and f"{t[0]}|{t[1]}|{t[2]}" in cache)]
-    valores = {}
+    valores, sem_registro, falhas = {}, 0, 0
     with ThreadPoolExecutor(max_workers=3) as ex:
         for (nome, ano, mes), (_, _, valor) in zip(pendentes, ex.map(um, pendentes)):
-            if valor:
+            if isinstance(valor, (int, float)) and valor:
                 valores[(nome, ano, mes)] = valor
                 if fechado(ano, mes):
                     cache[f"{nome}|{ano}|{mes}"] = valor
+            elif valor == "sem_registro":
+                sem_registro += 1
+                if fechado(ano, mes):
+                    cache[f"{nome}|{ano}|{mes}"] = "sem_registro"
+            else:
+                falhas += 1
     _gravar_atomico(cache_p, cache)
     for nome, ano, mes in tarefas:
         valor = valores.get((nome, ano, mes)) or (
             cache.get(f"{nome}|{ano}|{mes}") if fechado(ano, mes) else None)
-        if valor:
+        if isinstance(valor, (int, float)) and valor:
             achados += 1
             somas.setdefault(nome, {})
             somas[nome][str(ano)] = somas[nome].get(str(ano), 0) + valor
-    if achados < len(tarefas) * 0.90:
-        raise ValueError(f"TO: só {achados}/{len(tarefas)} PDFs lidos")
+        elif valor == "sem_registro" and (nome, ano, mes) not in valores:
+            pass  # ja contado ou vindo do cache
+    # denominador honesto: so quem deveria ter PDF; teto de sem_registro
+    # impede pagina de erro 200 virar "sem registro" em massa
+    if sem_registro > len(tarefas) * 0.40:
+        raise ValueError(f"TO: {sem_registro} sem registro, suspeito")
+    _conferir_cobertura("TO PDFs", achados, achados + falhas)
     return _montar("TO", "Assembleia Legislativa do Tocantins",
                    "CODAP — cota de atividade parlamentar (ressarcido)",
                    "Transparência da Aleto (al.to.leg.br)",
@@ -709,12 +736,14 @@ def coletar_to():
 # Nomes declarados antes: o ruff não enxerga o globals() abaixo (F821).
 coletar_rr = coletar_es = coletar_al_alt = coletar_pa = coletar_pi = None
 coletar_am = coletar_pb = coletar_ap = coletar_ma = coletar_rs = None
+coletar_df = None
 for _mod, _nome in [("coletor_rr", "coletar_rr"), ("coletor_es", "coletar_es"),
                     ("coletor_al_alt", "coletar_al_alt"), ("coletor_pa", "coletar_pa"),
                     ("coletor_pi", "coletar_pi"), ("coletor_am", "coletar_am"),
                     ("coletor_pb", "coletar_pb"),
                     ("coletor_ap", "coletar_ap"),
-                    ("coletor_ma", "coletar_ma"), ("coletor_rs", "coletar_rs")]:
+                    ("coletor_ma", "coletar_ma"), ("coletor_rs", "coletar_rs"),
+                    ("coletor_df", "coletar_df")]:
     try:
         globals()[_nome] = getattr(__import__(_mod), _nome)
     except Exception:
