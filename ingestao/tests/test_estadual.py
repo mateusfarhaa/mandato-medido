@@ -113,3 +113,22 @@ class TestRJ(unittest.TestCase):
     def test_gasto_acima_do_credito_rejeita(self):
         with self.assertRaises(ValueError):
             estadual._gasto_mes_rj({"sum_credit": 100, "sum_i": 200})
+
+
+class TestRJDebit(unittest.TestCase):
+    def test_sum_debit_espelho_ignorado(self):
+        item = {"sum_credit": 35249.51, "sum_debit": -35249.51,
+                "sum_credit_formatted": "R$ 35.249,51",
+                "sum_debit_formatted": "R$ -35.249,51", "sum_i": 100.0}
+        self.assertAlmostEqual(estadual._gasto_mes_rj(item), 100.0)
+
+    def test_espelho_quebrado_rejeita(self):
+        with self.assertRaises(ValueError):
+            estadual._gasto_mes_rj({"sum_credit": 100, "sum_debit": -50,
+                                    "sum_i": 10})
+
+
+class TestTOFormatoNovo(unittest.TestCase):
+    def test_pdf_literal_tj(self):
+        pdf = b"stream\n(Valor ressarcido 56.901,22) Tj\nendstream"
+        self.assertAlmostEqual(estadual._valor_ressarcido_to(pdf), 56901.22)
