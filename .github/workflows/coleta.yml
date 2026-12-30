@@ -59,6 +59,7 @@ jobs:
           path: |
             /tmp/to-cache.json
             /tmp/pb-cache.json
+            /tmp/df-cache.json
           key: coleta-cache-${{ github.run_id }}
           restore-keys: coleta-cache-
       - name: Coletar deputados estaduais (21 estados, fontes oficiais)
