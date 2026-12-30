@@ -461,12 +461,11 @@ const ESTADOS_SEM_DADO={
   MT:"paga a verba em lote, sem separar por deputado",
 };
 // Auditoria de 29/12/2026: estes números estão errados ou congelados.
-// RJ/DF/RS têm o valor escondido até corrigir; RN mostra com aviso.
+// RJ/DF/RS têm o valor escondido até corrigir e validar. RN validou em 30/12/2026.
 const ESTADOS_EM_REVISAO={
   RJ:"a gente somou o campo errado da fonte oficial e o total saiu inflado",
-  DF:"a mesma pessoa aparece partida em mais de um registro",
+  DF:"a fonte oficial em arquivo aberto está incompleta (faltam distritais)",
   RS:"25 deputados aparecem duplicados na lista",
-  RN:"a coleta deste estado travou e o número pode estar velho",
 };
 const REVISAO_GRAVE=new Set(["RJ","DF","RS"]);
 const ESTADOS_MANUAIS=new Set(["AP","MA","RS"]); // portal bloqueia coleta automática
@@ -725,8 +724,8 @@ function telaMetodologia(){
     no meio aparecem com o período que têm, avisado no perfil. O Espírito
     Santo só tem série oficial de agosto de 2024 em diante.</p>
     <p><strong>Estados em revisão:</strong> numa auditoria em 29/12/2026 a gente
-    achou erro no número do RJ, do DF e do RS e coleta travada no RN. Os três
-    primeiros ficam com o valor escondido até corrigir; o RN mostra com aviso.
+    achou erro no número do RJ, do DF e do RS. Os três ficam com o valor
+    escondido até corrigir e validar a coleta nova.
     AC e MT não publicam a verba por deputado, então ficam sem número.</p>
     <p>Os dados federais e de 21 estados são recolhidos todo dia, direto da
     fonte. AP, MA e RS são coletados à mão, porque o portal bloqueia a coleta
