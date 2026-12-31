@@ -219,9 +219,20 @@ def total_uf(entrada):
                for d in (entrada or {}).get("deputados") or [])
 
 
+# Baseline trocada por correção de régua (não é queda de gasto):
+# RJ 31/12/2026 — anterior somava sum_credit (saldo acumulado),
+# novo soma as categorias do Ato 641/2019. Remover após a primeira
+# coleta aceita; a trava volta a valer contra a baseline nova.
+REBASELINE = {"RJ"}
+
+
 def trava_regressao(uf, novo, antigo, limite=0.90):
     """Total novo muito menor que o anterior é fonte quebrada/soma parcial."""
     total_novo, total_antigo = total_uf(novo), total_uf(antigo)
+    if uf in REBASELINE:
+        print(f"{uf}: rebaseline aceita R$ {total_novo:,.0f} "
+              f"(anterior R$ {total_antigo:,.0f} era régua errada)")
+        return total_novo
     if total_antigo > 0 and total_novo < limite * total_antigo:
         raise ValueError(
             f"{uf}: total novo R$ {total_novo:,.0f} abaixo de {limite:.0%} "
