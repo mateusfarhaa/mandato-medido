@@ -967,6 +967,32 @@ const cartaoPolitico=(titulo,p)=>!p?`<div class="secao"><div class="secao-cab"><
   do arquivo). A gente não inventa nome.</p></div></div></div>`
   :`<div class="secao"><div class="secao-cab"><div><h2>${titulo}: ${esc(p.nome_urna)} (${esc(p.partido)})</h2>
   <p>${esc(p.nome)}</p></div></div>${detalhePolitico(p)}</div>`;
+
+const GASTO_CIDADE={"3550308":"sp","2304400":"fortaleza","3509502":"campinas"};
+async function secaoGastoVereador(cod){
+  const slug=GASTO_CIDADE[cod]; if(!slug) return "";
+  let d; try{ d=await (await fetch(`ingestao/dados/municipal_gasto_${slug}.json`)).json(); }
+  catch(e){ return ""; }
+  const ano="2025";
+  const valor=v=> slug==="sp"?v.verba_ano?.[ano]
+    : slug==="fortaleza"?v.sdp_anos?.[ano]?.total
+    : v.folha_gabinete?.[ano]?.total;
+  const lista=d.vereadores.map(v=>[v,valor(v)]).filter(([,x])=>x!=null)
+    .sort((a,b)=>b[1]-a[1]);
+  const max=lista[0]?.[1]||1;
+  const rotulo=slug==="campinas"?"Folha do gabinete em 2025":"Verba usada em 2025";
+  return `<div class="secao"><div class="secao-cab"><div><h2>Quanto cada vereador gastou</h2>
+    <p>${esc(d.metrica||d.desenho||"")} Fonte: ${esc(d.fonte||"câmara municipal")}.
+    Atualizado em ${dataBR(d.coletado_em)}.</p></div></div>
+    <table class="tab"><thead><tr><th class="pos">#</th><th>Vereador</th>
+    <th class="dir">${rotulo}</th></tr></thead><tbody>
+    ${lista.map(([v,x],i)=>`<tr class="linha-dep"><td class="pos">${i+1}º</td>
+      <td class="quem" style="display:table-cell">${esc(v.nome_api||v.nome)}
+      <span class="mini-barra" aria-hidden="true"><i style="width:${Math.max(2,x/max*100)}%"></i></span></td>
+      <td class="dir"><b>${fmtR$(x)}</b></td></tr>`).join("")}
+    </tbody></table></div>`;
+}
+
 async function telaCidade(uf,cod){
   evento("municipal-cidade");
   if(!MUNICIPAL_UF[uf])
@@ -994,6 +1020,7 @@ async function telaCidade(uf,cod){
         <td class="dir"><b>${fmtR$(a.camara)}</b></td>
         <td class="dir">${fmtR$(a.camara/m.populacao)}</td></tr>`).join("")}</tbody></table>`
       :`<div class="vazio"><p>Sem prestação entregue ao Tesouro.</p></div>`}</div>
+    ${await secaoGastoVereador(cod)}
     <div class="secao"><div class="secao-cab"><div><h2>Vereadores eleitos em 2024</h2>
     <p>Fundo eleitoral e bens declarados vêm do TSE. Salário e verba por vereador
     ainda não têm fonte nacional.</p></div></div>
