@@ -221,7 +221,7 @@ def _erro_parse(pagina):
     if len(texto.strip()) < 20 or _BLOQUEIO.search(texto[:2000]):
         return "parse: pagina vazia ou bloqueio"
     if not re.search(r"Despesas do M[êe]s", pagina or "", re.I) and not \
-            re.search(r"nenhum|sem despesas|sem registros|n[aã]o h[aá]",
+            re.search(r"nenhum|sem despesas|sem registros|n[aã]o h[aá]|n[aã]o foram encontradas ocorr",
                       texto, re.I):
         return "parse: sem secao Despesas do Mes"
     return None
