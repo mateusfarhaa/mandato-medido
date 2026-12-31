@@ -3196,8 +3196,8 @@
     "uf": "MA",
     "legislatura": 57,
     "foto_oficial": "https://www.camara.leg.br/internet/deputado/bandep/178884.jpg",
-    "email": "dep.hildorocha@camara.leg.br",
-    "em_exercicio": true,
+    "email": null,
+    "em_exercicio": false,
     "fonte_oficial": "https://www.camara.leg.br/deputados/178884"
   },
   {
@@ -6287,8 +6287,8 @@
     "uf": "MA",
     "legislatura": 57,
     "foto_oficial": "https://www.camara.leg.br/internet/deputado/bandep/73806.jpg",
-    "email": null,
-    "em_exercicio": false,
+    "email": "dep.roseanasarney@camara.leg.br",
+    "em_exercicio": true,
     "fonte_oficial": "https://www.camara.leg.br/deputados/73806"
   },
   {
