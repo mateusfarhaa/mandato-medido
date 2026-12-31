@@ -968,7 +968,7 @@ const cartaoPolitico=(titulo,p)=>!p?`<div class="secao"><div class="secao-cab"><
   :`<div class="secao"><div class="secao-cab"><div><h2>${titulo}: ${esc(p.nome_urna)} (${esc(p.partido)})</h2>
   <p>${esc(p.nome)}</p></div></div>${detalhePolitico(p)}</div>`;
 
-const GASTO_CIDADE={"3550308":"sp","2304400":"fortaleza","3509502":"campinas"};
+const GASTO_CIDADE={"3550308":"sp","2304400":"fortaleza","3509502":"campinas","2927408":"salvador","4106902":"curitiba","3106200":"bh"};
 async function secaoGastoVereador(cod){
   const slug=GASTO_CIDADE[cod]; if(!slug) return "";
   let d; try{ d=await (await fetch(`ingestao/dados/municipal_gasto_${slug}.json`)).json(); }
@@ -976,13 +976,16 @@ async function secaoGastoVereador(cod){
   const ano="2025";
   const valor=v=> slug==="sp"?v.verba_ano?.[ano]
     : slug==="fortaleza"?v.sdp_anos?.[ano]?.total
+    : slug==="salvador"?((v.verba_ano?.[ano]||0)+(v.folha_gabinete_ano?.[ano]||0)||null)
+    : slug==="curitiba"?(((v.subsidio?.[ano]?.total_bruto||0)+(v.folha_gabinete?.[ano]?.total_bruto||0))||null)
+    : slug==="bh"?v.custeio_publicado?.[ano]?.total_publicado
     : v.folha_gabinete?.[ano]?.total;
   const lista=d.vereadores.map(v=>[v,valor(v)]).filter(([,x])=>x!=null)
     .sort((a,b)=>b[1]-a[1]);
   const max=lista[0]?.[1]||1;
-  const rotulo=slug==="campinas"?"Folha do gabinete em 2025":"Verba usada em 2025";
+  const rotulo=slug==="campinas"?"Folha do gabinete em 2025":slug==="salvador"?"Verba + folha do gabinete em 2025":slug==="curitiba"?"Salário + folha do gabinete em 2025":slug==="bh"?"Custeio publicado em 2025":"Verba usada em 2025";
   return `<div class="secao"><div class="secao-cab"><div><h2>Quanto cada vereador gastou</h2>
-    <p>${esc(d.metrica||d.desenho||"")} Fonte: ${esc(d.fonte||"câmara municipal")}.
+    <p>${esc(d.metrica||d.desenho||"")} ${esc(d.limite||d.limite_ausencia||"")} Fonte: ${esc(d.fonte||"câmara municipal")}.
     Atualizado em ${dataBR(d.coletado_em)}.</p></div></div>
     <table class="tab"><thead><tr><th class="pos">#</th><th>Vereador</th>
     <th class="dir">${rotulo}</th></tr></thead><tbody>
