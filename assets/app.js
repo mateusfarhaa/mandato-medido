@@ -701,53 +701,62 @@ const AVISO_MUNICIPAL=`<p class="sub">Quem é prefeito e vereador vem da eleiç�
   habitante e por vereador só pra comparar cidades — <b>não é o gasto de cada
   vereador</b>. Salário e verba por pessoa não têm fonte nacional: entram depois,
   estado a estado e cidade a cidade.</p>`;
+const linhaCidade=m=>`<a class="linha-ranking" href="#/municipal/${m.uf}/${m.cod_ibge}">
+  <span class="nome"><b>${esc(m.nome)}/${m.uf}</b>
+  <span class="nota">· ${fmtN(m.populacao)} hab. · prefeito ${esc(m.prefeito?.nome_urna||"não localizado")}</span></span>
+  <span><b>${m.custo_por_habitante!=null?fmtR$(m.custo_por_habitante)+"/hab.":"sem custo"}</b>
+  <span class="nota">${m.custo_por_vereador!=null?"· "+fmtR$(m.custo_por_vereador)+"/vereador":""}</span></span></a>`;
 async function telaMunicipal(){
   evento("municipal");
   const dados=await carregarMunicipal();
   const muns=dados.municipios;
+  const comCusto=muns.filter(m=>m.custo_por_habitante!=null&&m.ano_recente===2025);
+  const tipicoHab=mediana(comCusto.map(m=>m.custo_por_habitante));
+  const ordenado=[...comCusto].sort((a,b)=>b.custo_por_habitante-a.custo_por_habitante);
   app.innerHTML=`${seletorEsfera("municipal")}
     <h1>Prefeitos e vereadores, cidade a cidade</h1>
     ${AVISO_MUNICIPAL}
+    <div class="kpis">
+      <div class="kpi"><div class="rotulo">Câmara típica custa</div>
+        <div class="valor">${fmtR$(tipicoHab)}</div>
+        <div class="detalhe">por habitante em 2025. Metade das cidades custa menos que isso, metade custa mais.</div></div>
+      <div class="kpi"><div class="rotulo">Cidades medidas</div>
+        <div class="valor">${fmtN(muns.length)}</div>
+        <div class="detalhe">${fmtN(comCusto.length)} com custo da câmara de 2025 publicado no SICONFI.</div></div>
+      <div class="kpi"><div class="rotulo">Vereadores eleitos</div>
+        <div class="valor">${fmtN(muns.reduce((a,m)=>a+m.n_vereadores,0))}</div>
+        <div class="detalhe">na eleição de 2024, segundo o TSE.</div></div>
+    </div>
     <div class="busca"><input id="busca-cidade" type="search"
-      placeholder="Buscar cidade ou prefeito…"></div>
+      placeholder="Buscar cidade ou prefeito…" aria-label="Buscar cidade"></div>
     <div id="resultado-cidades"></div>
-    <h2 style="margin-top:32px">Câmara mais cara e mais barata por habitante (2025)</h2>
-    <div id="ranking-municipal"></div>`;
-  const comCusto=muns.filter(m=>m.custo_por_habitante!=null&&m.ano_recente===2025);
-  const ordenado=[...comCusto].sort((a,b)=>b.custo_por_habitante-a.custo_por_habitante);
-  const linha=(m,i)=>`<a class="linha-ranking" href="#/municipal/${m.uf}/${m.cod_ibge}">
-    <span><b>${esc(m.nome)}/${m.uf}</b> <span class="nota">${fmtN(m.populacao)} hab.</span></span>
-    <span style="margin-left:auto"><b>${fmtR$(m.custo_por_habitante)}</b>/hab.
-    <span class="nota">· ${fmtR$(m.custo_por_vereador)}/vereador</span></span></a>`;
-  document.getElementById("ranking-municipal").innerHTML=
-    `<p class="nota">Cidade pequena tem custo fixo de câmara dividido por pouca gente:
-    o topo é quase sempre cidadezinha. Por isso o ranking mostra os dois lados.</p>`+
-    ordenado.slice(0,10).map(linha).join("")+
-    `<p class="nota" style="margin:14px 0 6px">As mais baratas:</p>`+
-    ordenado.slice(-10).reverse().map(linha).join("");
+    <h2 style="margin-top:36px">Câmara mais cara por habitante (2025)</h2>
+    <p class="sub">Cidade pequena tem custo fixo de câmara dividido por pouca gente:
+    o topo é quase sempre cidadezinha. Por isso mostramos os dois lados.</p>
+    ${ordenado.slice(0,10).map(linhaCidade).join("")}
+    <h2 style="margin-top:28px">Câmara mais barata por habitante (2025)</h2>
+    ${ordenado.slice(-10).reverse().map(linhaCidade).join("")}`;
   const desenhar=()=>{
     const q=normalizar(document.getElementById("busca-cidade").value.trim());
     const alvo=document.getElementById("resultado-cidades");
-    if(q.length<2){ alvo.innerHTML=`<p class="nota">${fmtN(muns.length)} municípios.
-      Digite o nome da cidade ou do prefeito.</p>`; return; }
+    if(q.length<2){ alvo.innerHTML=""; return; }
     const achados=muns.filter(m=>normalizar(m.nome).includes(q)
       ||normalizar(m.prefeito?.nome_urna||"").includes(q)).slice(0,30);
-    alvo.innerHTML=achados.length?achados.map(m=>linha(m)).join("")
+    alvo.innerHTML=achados.length?achados.map(linhaCidade).join("")
       :`<p class="nota">Nenhuma cidade encontrada.</p>`;
   };
   document.getElementById("busca-cidade").addEventListener("input",()=>{evento("busca-municipal");desenhar();});
-  desenhar();
 }
-const cartaoPolitico=(titulo,p)=>!p?`<div class="cartao"><h3>${titulo}</h3>
-  <p class="nota">Sem eleito registrado no arquivo do TSE (cassação ou recontagem
-  pendente na geração do arquivo). A gente não inventa nome.</p></div>`
-  :`<div class="cartao"><h3>${titulo}: ${esc(p.nome_urna)} <span class="nota">(${esc(p.partido)})</span></h3>
-  <p class="nota">${esc(p.nome)}</p>
+const detalhePolitico=p=>`
   <p>Fundo eleitoral 2024: <b>${p.sem_receita_localizada?"sem receita localizada":fmtR$(p.fundo_eleitoral_2024)}</b>
   ${p.total_campanha_2024!=null?`<span class="nota">· campanha total ${fmtR$(p.total_campanha_2024)}</span>`:""}</p>
   <p>Bens declarados na eleição: <b>${p.sem_bens?"nenhum bem declarado":fmtR$(p.bens_total)}</b></p>
-  ${p.bens_itens?.length?`<p class="nota">${p.bens_itens.map(b=>`${esc(b.tipo)}: ${fmtR$(b.valor)}`).join(" · ")}</p>`:""}
-  </div>`;
+  ${p.bens_itens?.length?`<p class="nota">${p.bens_itens.map(b=>`${esc(b.tipo)}: ${fmtR$(b.valor)}`).join(" · ")}</p>`:""}`;
+const cartaoPolitico=(titulo,p)=>!p?`<div class="cartao"><h2>${titulo}</h2>
+  <p class="nota">Sem eleito registrado no arquivo do TSE (cassação ou recontagem
+  pendente na geração do arquivo). A gente não inventa nome.</p></div>`
+  :`<div class="cartao"><h2>${titulo}: ${esc(p.nome_urna)} <span class="nota">(${esc(p.partido)})</span></h2>
+  <p class="nota">${esc(p.nome)}</p>${detalhePolitico(p)}</div>`;
 async function telaCidade(uf,cod){
   evento("municipal-cidade");
   if(!MUNICIPAL_UF[uf])
@@ -755,24 +764,39 @@ async function telaCidade(uf,cod){
   const m=MUNICIPAL_UF[uf].municipios.find(x=>x.cod_ibge===cod);
   if(!m){ app.innerHTML=`${seletorEsfera("municipal")}<p>Cidade não encontrada.</p>`; return; }
   const anos=Object.entries(m.siconfi_anos||{}).sort();
+  const recente=anos.length?anos[anos.length-1]:null;
   app.innerHTML=`${seletorEsfera("municipal")}
     <p><a href="#/municipal">← Prefeitos e vereadores</a></p>
     <h1>${esc(m.nome)}/${m.uf}</h1>
     <p class="sub">${fmtN(m.populacao)} habitantes · ${m.vereadores.length} vereadores eleitos em 2024</p>
-    ${AVISO_MUNICIPAL}
+    <div class="kpis">
+      <div class="kpi"><div class="rotulo">Câmara em ${recente?recente[0]:"—"}</div>
+        <div class="valor">${recente?fmtR$(recente[1].camara):"não entregue"}</div>
+        <div class="detalhe">custo da câmara inteira no ano, despesas pagas (SICONFI).</div></div>
+      <div class="kpi"><div class="rotulo">Por habitante</div>
+        <div class="valor">${recente?fmtR$(recente[1].camara/m.populacao):"—"}</div>
+        <div class="detalhe">média pra comparar cidades, não é o gasto de cada vereador.</div></div>
+      <div class="kpi"><div class="rotulo">Por vereador (média)</div>
+        <div class="valor">${recente&&m.vereadores.length?fmtR$(recente[1].camara/m.vereadores.length):"—"}</div>
+        <div class="detalhe">câmara inteira dividida pelo número de vereadores eleitos.</div></div>
+    </div>
     ${cartaoPolitico("Prefeito",m.prefeito)}
     ${cartaoPolitico("Vice",m.vice)}
-    <div class="cartao"><h3>Custo da câmara (ano inteiro)</h3>
+    <div class="cartao"><h2>Custo da câmara ano a ano</h2>
     ${anos.length?anos.map(([ano,a])=>`<p>${ano}: <b>${fmtR$(a.camara)}</b>
-      <span class="nota">· ${fmtR$(a.camara/m.populacao)} por habitante
-      ${m.vereadores.length?`· ${fmtR$(a.camara/m.vereadores.length)} por vereador (média)`:""}</span></p>`).join("")
+      <span class="nota">· ${fmtR$(a.camara/m.populacao)} por habitante</span></p>`).join("")
       :`<p class="nota">A cidade não entregou a prestação ao Tesouro (SICONFI) — sem número, sem chute.</p>`}
-    <p class="nota">Fonte: SICONFI/Tesouro Nacional, despesas pagas da função Legislativa
-    ${["SP","RJ"].includes(m.uf)&&m.nome===({"SP":"São Paulo","RJ":"Rio de Janeiro"})[m.uf]
-      ?"(sem o tribunal de contas do município)":""}.</p></div>
-    <h2 style="margin-top:32px">Vereadores eleitos em 2024</h2>
-    ${m.vereadores.length?m.vereadores.map(v=>cartaoPolitico("Vereador",v)).join("")
-      :`<p class="nota">Sem vereadores eleitos registrados no arquivo do TSE.</p>`}`;
+    <p class="nota">Fonte: SICONFI/Tesouro Nacional, despesas pagas da função Legislativa.</p></div>
+    <h2 style="margin-top:36px">Vereadores eleitos em 2024</h2>
+    <p class="sub">Fundo eleitoral e bens declarados vêm do TSE. Clique não abre perfil:
+    salário e verba por vereador ainda não têm fonte nacional.</p>
+    ${m.vereadores.length?`<div class="grade">${m.vereadores.map(v=>`
+      <div class="estado-card"><h3>${esc(v.nome_urna)}</h3>
+      <p class="nota">${esc(v.partido)} · ${esc(v.nome)}</p>
+      <p>Fundo 2024: <b>${v.sem_receita_localizada?"sem receita localizada":fmtR$(v.fundo_eleitoral_2024)}</b></p>
+      <p>Bens declarados: <b>${v.sem_bens?"nenhum":fmtR$(v.bens_total)}</b></p></div>`).join("")}</div>`
+      :`<p class="nota">Sem vereadores eleitos registrados no arquivo do TSE.</p>`}
+    ${AVISO_MUNICIPAL}`;
 }
 
 function telaMetodologia(){
