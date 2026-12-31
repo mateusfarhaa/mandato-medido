@@ -454,6 +454,7 @@ async function carregarEstadual(){
 const seletorEsfera=ativa=>`<div class="esferas">
   <a href="#/" class="${ativa==="federal"?"ativa":""}">Deputados federais</a>
   <a href="#/estadual" class="${ativa==="estadual"?"ativa":""}">Deputados estaduais</a>
+  <a href="#/municipal" class="${ativa==="municipal"?"ativa":""}">Prefeitos e vereadores</a>
 </div>`;
 
 const ESTADOS_SEM_DADO={
@@ -687,6 +688,93 @@ async function telaDeputadoEstadual(uf,id){
     </div>`}`;
 }
 
+
+let MUNICIPAL=null; const MUNICIPAL_UF={};
+async function carregarMunicipal(){
+  if(MUNICIPAL) return MUNICIPAL;
+  MUNICIPAL=await (await fetch("ingestao/dados/municipal/indice.json")).json();
+  return MUNICIPAL;
+}
+const AVISO_MUNICIPAL=`<p class="sub">Quem é prefeito e vereador vem da eleição de 2024
+  (TSE): se um suplente assumiu depois, aqui ainda aparece o eleito.
+  O custo é o da <b>câmara inteira</b> no ano (SICONFI/Tesouro), dividido por
+  habitante e por vereador só pra comparar cidades — <b>não é o gasto de cada
+  vereador</b>. Salário e verba por pessoa não têm fonte nacional: entram depois,
+  estado a estado e cidade a cidade.</p>`;
+async function telaMunicipal(){
+  evento("municipal");
+  const dados=await carregarMunicipal();
+  const muns=dados.municipios;
+  app.innerHTML=`${seletorEsfera("municipal")}
+    <h1>Prefeitos e vereadores, cidade a cidade</h1>
+    ${AVISO_MUNICIPAL}
+    <div class="busca"><input id="busca-cidade" type="search"
+      placeholder="Buscar cidade ou prefeito…"></div>
+    <div id="resultado-cidades"></div>
+    <h2 style="margin-top:32px">Câmara mais cara e mais barata por habitante (2025)</h2>
+    <div id="ranking-municipal"></div>`;
+  const comCusto=muns.filter(m=>m.custo_por_habitante!=null&&m.ano_recente===2025);
+  const ordenado=[...comCusto].sort((a,b)=>b.custo_por_habitante-a.custo_por_habitante);
+  const linha=(m,i)=>`<a class="linha-ranking" href="#/municipal/${m.uf}/${m.cod_ibge}">
+    <span><b>${esc(m.nome)}/${m.uf}</b> <span class="nota">${fmtN(m.populacao)} hab.</span></span>
+    <span style="margin-left:auto"><b>${fmtR$(m.custo_por_habitante)}</b>/hab.
+    <span class="nota">· ${fmtR$(m.custo_por_vereador)}/vereador</span></span></a>`;
+  document.getElementById("ranking-municipal").innerHTML=
+    `<p class="nota">Cidade pequena tem custo fixo de câmara dividido por pouca gente:
+    o topo é quase sempre cidadezinha. Por isso o ranking mostra os dois lados.</p>`+
+    ordenado.slice(0,10).map(linha).join("")+
+    `<p class="nota" style="margin:14px 0 6px">As mais baratas:</p>`+
+    ordenado.slice(-10).reverse().map(linha).join("");
+  const desenhar=()=>{
+    const q=normalizar(document.getElementById("busca-cidade").value.trim());
+    const alvo=document.getElementById("resultado-cidades");
+    if(q.length<2){ alvo.innerHTML=`<p class="nota">${fmtN(muns.length)} municípios.
+      Digite o nome da cidade ou do prefeito.</p>`; return; }
+    const achados=muns.filter(m=>normalizar(m.nome).includes(q)
+      ||normalizar(m.prefeito?.nome_urna||"").includes(q)).slice(0,30);
+    alvo.innerHTML=achados.length?achados.map(m=>linha(m)).join("")
+      :`<p class="nota">Nenhuma cidade encontrada.</p>`;
+  };
+  document.getElementById("busca-cidade").addEventListener("input",()=>{evento("busca-municipal");desenhar();});
+  desenhar();
+}
+const cartaoPolitico=(titulo,p)=>!p?`<div class="cartao"><h3>${titulo}</h3>
+  <p class="nota">Sem eleito registrado no arquivo do TSE (cassação ou recontagem
+  pendente na geração do arquivo). A gente não inventa nome.</p></div>`
+  :`<div class="cartao"><h3>${titulo}: ${esc(p.nome_urna)} <span class="nota">(${esc(p.partido)})</span></h3>
+  <p class="nota">${esc(p.nome)}</p>
+  <p>Fundo eleitoral 2024: <b>${p.sem_receita_localizada?"sem receita localizada":fmtR$(p.fundo_eleitoral_2024)}</b>
+  ${p.total_campanha_2024!=null?`<span class="nota">· campanha total ${fmtR$(p.total_campanha_2024)}</span>`:""}</p>
+  <p>Bens declarados na eleição: <b>${p.sem_bens?"nenhum bem declarado":fmtR$(p.bens_total)}</b></p>
+  ${p.bens_itens?.length?`<p class="nota">${p.bens_itens.map(b=>`${esc(b.tipo)}: ${fmtR$(b.valor)}`).join(" · ")}</p>`:""}
+  </div>`;
+async function telaCidade(uf,cod){
+  evento("municipal-cidade");
+  if(!MUNICIPAL_UF[uf])
+    MUNICIPAL_UF[uf]=await (await fetch(`ingestao/dados/municipal/${uf.toLowerCase()}.json`)).json();
+  const m=MUNICIPAL_UF[uf].municipios.find(x=>x.cod_ibge===cod);
+  if(!m){ app.innerHTML=`${seletorEsfera("municipal")}<p>Cidade não encontrada.</p>`; return; }
+  const anos=Object.entries(m.siconfi_anos||{}).sort();
+  app.innerHTML=`${seletorEsfera("municipal")}
+    <p><a href="#/municipal">← Prefeitos e vereadores</a></p>
+    <h1>${esc(m.nome)}/${m.uf}</h1>
+    <p class="sub">${fmtN(m.populacao)} habitantes · ${m.vereadores.length} vereadores eleitos em 2024</p>
+    ${AVISO_MUNICIPAL}
+    ${cartaoPolitico("Prefeito",m.prefeito)}
+    ${cartaoPolitico("Vice",m.vice)}
+    <div class="cartao"><h3>Custo da câmara (ano inteiro)</h3>
+    ${anos.length?anos.map(([ano,a])=>`<p>${ano}: <b>${fmtR$(a.camara)}</b>
+      <span class="nota">· ${fmtR$(a.camara/m.populacao)} por habitante
+      ${m.vereadores.length?`· ${fmtR$(a.camara/m.vereadores.length)} por vereador (média)`:""}</span></p>`).join("")
+      :`<p class="nota">A cidade não entregou a prestação ao Tesouro (SICONFI) — sem número, sem chute.</p>`}
+    <p class="nota">Fonte: SICONFI/Tesouro Nacional, despesas pagas da função Legislativa
+    ${["SP","RJ"].includes(m.uf)&&m.nome===({"SP":"São Paulo","RJ":"Rio de Janeiro"})[m.uf]
+      ?"(sem o tribunal de contas do município)":""}.</p></div>
+    <h2 style="margin-top:32px">Vereadores eleitos em 2024</h2>
+    ${m.vereadores.length?m.vereadores.map(v=>cartaoPolitico("Vereador",v)).join("")
+      :`<p class="nota">Sem vereadores eleitos registrados no arquivo do TSE.</p>`}`;
+}
+
 function telaMetodologia(){
   evento("metodologia");
   app.innerHTML=`<h1>Como a gente mede</h1>
@@ -726,6 +814,16 @@ function telaMetodologia(){
     achou erro no número do RJ e do DF. Os dois ficam com o valor
     escondido até corrigir e validar a coleta nova.
     AC e MT não publicam a verba por deputado, então ficam sem número.</p>
+    <p><strong>Municipal é foto da eleição + custo da câmara.</strong> Prefeito,
+    vice e vereadores são os eleitos em 2024 no arquivo oficial do TSE (com
+    eleições suplementares até a geração do arquivo); suplente que assumiu
+    depois não aparece. Fundo eleitoral e bens declarados vêm do mesmo TSE.
+    O custo da câmara é a despesa paga da função Legislativa no SICONFI
+    (Tesouro), ano a ano — em São Paulo e Rio de Janeiro sem o tribunal de
+    contas do município. Dividido por habitante e por vereador é só média
+    pra comparar cidades, não o gasto de cada vereador. Cidade que não
+    entregou a prestação ao Tesouro fica sem número. Salário e verba por
+    pessoa não têm fonte nacional e entram depois.</p>
     <p>Os dados federais e de 21 estados são recolhidos todo dia, direto da
     fonte. AP, MA e RS são coletados à mão, porque o portal bloqueia a coleta
     automática — a data da última coleta aparece em cada estado. Se uma coleta
@@ -746,6 +844,11 @@ function rotear(){
   else if (rota.startsWith("/estadual/")){
     const [, , uf, id]=rota.split("/");
     if(id) telaDeputadoEstadual(uf,id); else telaEstado(uf);
+  }
+  else if (rota==="/municipal") telaMunicipal();
+  else if (rota.startsWith("/municipal/")){
+    const [, , uf, cod]=rota.split("/");
+    telaCidade(uf,cod);
   }
   else if (rota==="/metodologia") telaMetodologia();
   else telaLista();
