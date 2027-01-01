@@ -686,12 +686,11 @@ const ESTADOS_SEM_DADO={
   AC:"a verba fica dentro da folha agregada, sem separar por deputado",
   MT:"paga a verba em lote, sem separar por deputado",
 };
-// Auditoria de 29/12/2026: estes números estão errados ou congelados.
-// RJ tem o valor escondido até corrigir e validar. RN validou em 30/12, RS e DF em 31/12/2026.
-const ESTADOS_EM_REVISAO={
-  RJ:"a gente somou o campo errado da fonte oficial e o total saiu inflado",
-};
-const REVISAO_GRAVE=new Set(["RJ"]);
+// Auditoria de 29/12/2026: números errados ou congelados ficaram escondidos
+// até validar. RN validou em 30/12, RS e DF em 31/12/2026 e RJ em 01/01/2027
+// (coleta nova somando as categorias certas: ~R$ 73,9 mi). Nenhum em revisão.
+const ESTADOS_EM_REVISAO={};
+const REVISAO_GRAVE=new Set();
 const ESTADOS_MANUAIS=new Set(["AP","MA","RS"]); // portal bloqueia coleta automática
 const ESTADOS_NOTAS={
   RR:"Quase todos os deputados ficam no teto de R$ 50 mil/mês — o ranking discrimina pouco.",
@@ -893,8 +892,8 @@ async function telaDeputadoEstadual(uf,id){
       ])}
       <p class="nota">A linha cinza mistura estados com regras e tetos diferentes
       (e períodos diferentes, como o ES, que só tem dado de ago/2024 em diante) —
-      serve de referência grossa, não de comparação justa. Estados em revisão
-      (RJ) fica fora dela.</p>
+      serve de referência grossa, não de comparação justa. Estado em revisão,
+      se houver, fica fora dela.</p>
       ${ESTADOS_NOTAS[uf]?`<p class="nota">${ESTADOS_NOTAS[uf]}</p>`:""}
       <p class="nota">Fonte oficial: ${esc(e.fonte)}. ${dataColeta(e)}
       <a href="${esc(d.fonte)}" target="_blank" rel="noopener">${e.deputados.some(x=>x.fonte!==d.fonte)
@@ -1074,8 +1073,8 @@ function telaMetodologia(){
     no meio aparecem com o período que têm, avisado no perfil. O Espírito
     Santo só tem série oficial de agosto de 2024 em diante.</p>
     <p><strong>Estados em revisão:</strong> numa auditoria em 29/12/2026 a gente
-    achou erro no número do RJ. Ele fica com o valor
-    escondido até corrigir e validar a coleta nova.
+    achou erro no número de alguns estados; eles ficaram com o valor escondido
+    até corrigir e validar a coleta nova. Hoje nenhum estado está em revisão.
     AC e MT não publicam a verba por deputado, então ficam sem número.</p>
     <p>Os dados federais e de 21 estados são recolhidos todo dia, direto da
     fonte. AP, MA e RS são coletados à mão, porque o portal bloqueia a coleta
