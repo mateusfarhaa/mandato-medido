@@ -1,14 +1,23 @@
 {
-  "gerado_em": "2026-12-31T11:18:54.022258+00:00",
+  "gerado_em": "2027-01-01T12:18:44.820333+00:00",
   "resultados": {
     "MG": {
-      "status": "mantido",
-      "erro": "URLError: <urlopen error timed out>",
-      "coletado_em_anterior": null
+      "status": "ok",
+      "coletado_em": "2027-01-01T11:19:18.033381+00:00",
+      "deputados": 77,
+      "total": 98281241.76,
+      "cobertura_anos": {
+        "2023": 74,
+        "2024": 73,
+        "2025": 75,
+        "2026": 77
+      },
+      "fonte": "API de Dados Abertos da ALMG (dadosabertos.almg.gov.br)",
+      "avisos": []
     },
     "SP": {
       "status": "ok",
-      "coletado_em": "2026-12-31T09:54:14.206979+00:00",
+      "coletado_em": "2027-01-01T11:20:26.808437+00:00",
       "deputados": 94,
       "total": 126536445.07,
       "cobertura_anos": {
@@ -21,22 +30,13 @@
       "avisos": []
     },
     "SC": {
-      "status": "ok",
-      "coletado_em": "2026-12-31T09:54:23.308032+00:00",
-      "deputados": 77,
-      "total": 69427698.82,
-      "cobertura_anos": {
-        "2023": 61,
-        "2024": 50,
-        "2025": 46,
-        "2026": 43
-      },
-      "fonte": "Transparência da Alesc (transparencia.alesc.sc.gov.br)",
-      "avisos": []
+      "status": "mantido",
+      "erro": "URLError: <urlopen error timed out>",
+      "coletado_em_anterior": "2026-12-31T09:54:23.308032+00:00"
     },
     "CE": {
       "status": "ok",
-      "coletado_em": "2026-12-31T09:54:55.068869+00:00",
+      "coletado_em": "2027-01-01T11:33:07.646284+00:00",
       "deputados": 77,
       "total": 23322453.25,
       "cobertura_anos": {
@@ -50,7 +50,7 @@
     },
     "DF": {
       "status": "ok",
-      "coletado_em": "2026-12-31T09:56:34.587435+00:00",
+      "coletado_em": "2027-01-01T11:34:31.213762+00:00",
       "deputados": 21,
       "total": 11321035.59,
       "cobertura_anos": {
@@ -63,13 +63,22 @@
       "avisos": []
     },
     "RJ": {
-      "status": "mantido",
-      "erro": "ValueError: RJ: total novo R$ 73,953,681 abaixo de 90% do anterior R$ 120,500,817 — coleta rejeitada",
-      "coletado_em_anterior": null
+      "status": "ok",
+      "coletado_em": "2027-01-01T12:05:28.196379+00:00",
+      "deputados": 81,
+      "total": 73953681.23,
+      "cobertura_anos": {
+        "2023": 66,
+        "2024": 70,
+        "2025": 73,
+        "2026": 77
+      },
+      "fonte": "API da Alerj (docigp.alerj.rj.gov.br)",
+      "avisos": []
     },
     "BA": {
       "status": "ok",
-      "coletado_em": "2026-12-31T10:00:34.434707+00:00",
+      "coletado_em": "2027-01-01T12:06:08.188132+00:00",
       "deputados": 92,
       "total": 133063174.02,
       "cobertura_anos": {
@@ -85,7 +94,7 @@
     },
     "RO": {
       "status": "ok",
-      "coletado_em": "2026-12-31T10:02:08.387582+00:00",
+      "coletado_em": "2027-01-01T12:07:20.194436+00:00",
       "deputados": 25,
       "total": 100943882.62,
       "cobertura_anos": {
@@ -99,7 +108,7 @@
     },
     "MS": {
       "status": "ok",
-      "coletado_em": "2026-12-31T10:02:18.722118+00:00",
+      "coletado_em": "2027-01-01T12:07:29.330890+00:00",
       "deputados": 33,
       "total": 59074638.76,
       "cobertura_anos": {
@@ -115,7 +124,7 @@
     },
     "PR": {
       "status": "ok",
-      "coletado_em": "2026-12-31T10:13:31.827057+00:00",
+      "coletado_em": "2027-01-01T12:14:08.435353+00:00",
       "deputados": 79,
       "total": 90620325.1,
       "cobertura_anos": {
@@ -134,7 +143,7 @@
     },
     "SE": {
       "status": "ok",
-      "coletado_em": "2026-12-31T10:18:00.966963+00:00",
+      "coletado_em": "2027-01-01T12:18:44.814698+00:00",
       "deputados": 28,
       "total": 39692266.76,
       "cobertura_anos": {
@@ -147,136 +156,34 @@
       "avisos": []
     },
     "GO": {
-      "status": "ok",
-      "coletado_em": "2026-12-31T10:18:40.843987+00:00",
-      "deputados": 71,
-      "total": 69047098.4,
-      "cobertura_anos": {
-        "2023": 64,
-        "2024": 42,
-        "2025": 44,
-        "2026": 44
-      },
-      "fonte": "Transparência da Alego (transparencia.al.go.leg.br)",
-      "avisos": []
+      "status": "pendente"
     },
     "RN": {
-      "status": "ok",
-      "coletado_em": "2026-12-31T10:20:11.372134+00:00",
-      "deputados": 33,
-      "total": 39562783.66,
-      "cobertura_anos": {
-        "2023": 32,
-        "2024": 26,
-        "2025": 24,
-        "2026": 24
-      },
-      "fonte": "Transparência da ALRN (transparencia.al.rn.leg.br)",
-      "avisos": []
+      "status": "pendente"
     },
     "TO": {
-      "status": "ok",
-      "coletado_em": "2026-12-31T10:41:00.067563+00:00",
-      "deputados": 24,
-      "total": 45356663.46,
-      "cobertura_anos": {
-        "2023": 20,
-        "2024": 21,
-        "2025": 21,
-        "2026": 24
-      },
-      "fonte": "Transparência da Aleto (al.to.leg.br)",
-      "avisos": []
+      "status": "pendente"
     },
     "RR": {
-      "status": "ok",
-      "coletado_em": "2026-12-31T10:52:18.486785+00:00",
-      "deputados": 25,
-      "total": 57172839.25,
-      "cobertura_anos": {
-        "2023": 24,
-        "2024": 24,
-        "2025": 24,
-        "2026": 25
-      },
-      "fonte": "Transparência da ALE-RR (transparencia.al.rr.leg.br)",
-      "avisos": []
+      "status": "pendente"
     },
     "ES": {
-      "status": "ok",
-      "coletado_em": "2026-12-31T10:52:42.956285+00:00",
-      "deputados": 30,
-      "total": 5972895.39,
-      "cobertura_anos": {
-        "2024": 16,
-        "2025": 30,
-        "2026": 30
-      },
-      "fonte": "Dados Abertos do Espírito Santo, execução orçamentária SIGEFES (dados.es.gov.br)",
-      "avisos": []
+      "status": "pendente"
     },
     "PA": {
-      "status": "ok",
-      "coletado_em": "2026-12-31T10:52:44.383392+00:00",
-      "deputados": 43,
-      "total": 78185437.92,
-      "cobertura_anos": {
-        "2023": 43,
-        "2024": 42,
-        "2025": 40,
-        "2026": 41
-      },
-      "fonte": "Transparência da Alepa (alepa.pa.gov.br) — dashboard de liquidações (NL) por deputado",
-      "avisos": []
+      "status": "pendente"
     },
     "PI": {
-      "status": "ok",
-      "coletado_em": "2026-12-31T10:54:31.156273+00:00",
-      "deputados": 47,
-      "total": 52451717.37,
-      "cobertura_anos": {
-        "2023": 45,
-        "2024": 39,
-        "2025": 39,
-        "2026": 39
-      },
-      "fonte": "Transparência da ALEPI (transparencia.al.pi.leg.br, grid_transp_publico_gecop)",
-      "avisos": []
+      "status": "pendente"
     },
     "AM": {
-      "status": "mantido",
-      "erro": "URLError: <urlopen error timed out>",
-      "coletado_em_anterior": "2026-12-30T11:39:24.065243+00:00"
+      "status": "pendente"
     },
     "PB": {
-      "status": "ok",
-      "coletado_em": "2026-12-31T11:18:17.597549+00:00",
-      "deputados": 68,
-      "total": 56712089.45,
-      "cobertura_anos": {
-        "2023": 35,
-        "2024": 34,
-        "2025": 42,
-        "2026": 43
-      },
-      "fonte": "ALPB, Transparência > VIAP, planilhas de prestação de contas por deputado/mês (al.pb.leg.br)",
-      "avisos": [
-        "possível duplicado: 'Eduardo Carneiro' x 'Eduardo Carneiro de Brito'"
-      ]
+      "status": "pendente"
     },
     "AL": {
-      "status": "ok",
-      "coletado_em": "2026-12-31T11:18:54.017975+00:00",
-      "deputados": 42,
-      "total": 46065246.46,
-      "cobertura_anos": {
-        "2023": 39,
-        "2024": 31,
-        "2025": 28,
-        "2026": 31
-      },
-      "fonte": "Transparência da ALEAL (al.al.leg.br) — Empenhos e Pagamentos, planilhas CSV mensais, linhas de indenização de gabinete por delegatário/deputado. Nota: empenho de jul/2025 da Fátima Canuto corrigido de R$ 274.068,37 (CSV) para R$ 24.068,37 (PDF VIAP oficial do mês; teto R$ 39.150) — erro de digitação da fonte.",
-      "avisos": []
+      "status": "pendente"
     }
   }
 }
