@@ -221,9 +221,10 @@ def total_uf(entrada):
 
 # Baseline trocada por correção de régua (não é queda de gasto):
 # RJ 31/12/2026 — anterior somava sum_credit (saldo acumulado),
-# novo soma as categorias do Ato 641/2019. Remover após a primeira
-# coleta aceita; a trava volta a valer contra a baseline nova.
-REBASELINE = {"RJ"}
+# novo soma as categorias do Ato 641/2019. RJ removido em 01/01/2027,
+# após a primeira coleta aceita (~R$ 73,9 mi); a trava volta a valer
+# contra a baseline nova.
+REBASELINE = set()
 
 
 def trava_regressao(uf, novo, antigo, limite=0.90):
